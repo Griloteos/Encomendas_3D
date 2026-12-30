@@ -6,6 +6,7 @@ import {
   deleteOpportunity,
   logAutomation,
   runCentralAnalyze,
+  generateCampaignFromOpportunity,
   type Opportunity,
   type OpportunityStatus
 } from '../../lib/central'
@@ -41,6 +42,7 @@ export default function OpportunitiesPage() {
   const [saving, setSaving] = useState(false)
   const [analyzing, setAnalyzing] = useState(false)
   const [analyzeMsg, setAnalyzeMsg] = useState('')
+  const [planMsg, setPlanMsg] = useState<{ tone: 'ok' | 'warn'; text: string } | null>(null)
 
   async function handleAnalyze() {
     try {
@@ -86,6 +88,26 @@ export default function OpportunitiesPage() {
         `oportunidade_${status}`,
         updated.description.slice(0, 80)
       )
+
+      // Fase 7: ao aprovar, gera campanha + plano de tarefas automaticamente
+      if (status === 'aprovada') {
+        try {
+          const plan = await generateCampaignFromOpportunity(updated)
+          setPlanMsg({
+            tone: 'ok',
+            text: plan.reused
+              ? `Campanha existente vinculada: ${plan.campaign.name}`
+              : `🚀 Campanha "${plan.campaign.name}" criada com ${plan.tasks.length} tarefas encadeadas — veja em Campanhas e Tarefas`
+          })
+        } catch (genErr: unknown) {
+          setPlanMsg({
+            tone: 'warn',
+            text: `Oportunidade aprovada, mas a geração da campanha falhou: ${
+              genErr instanceof Error ? genErr.message : 'erro desconhecido'
+            }`
+          })
+        }
+      }
     } catch (err: unknown) {
       alert(err instanceof Error ? err.message : 'Erro ao atualizar')
     }
@@ -166,6 +188,20 @@ export default function OpportunitiesPage() {
           <div className="p-3 bg-blue-500/10 border border-blue-500/30 rounded-lg text-sm text-blue-300 flex items-center justify-between gap-3">
             <span>{analyzeMsg}</span>
             <button onClick={() => setAnalyzeMsg('')} className="text-blue-400 hover:text-white">
+              ✕
+            </button>
+          </div>
+        )}
+        {planMsg && (
+          <div
+            className={`p-3 rounded-lg text-sm flex items-center justify-between gap-3 border ${
+              planMsg.tone === 'ok'
+                ? 'bg-emerald-500/10 border-emerald-500/30 text-emerald-300'
+                : 'bg-amber-500/10 border-amber-500/30 text-amber-300'
+            }`}
+          >
+            <span>{planMsg.text}</span>
+            <button onClick={() => setPlanMsg(null)} className="opacity-70 hover:opacity-100">
               ✕
             </button>
           </div>

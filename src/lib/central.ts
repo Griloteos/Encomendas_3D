@@ -259,6 +259,205 @@ export async function resetRecurringTasks(): Promise<void> {
   if (error) throw error
 }
 
+/** Cria uma dependência: `taskId` só inicia quando `dependsOnTaskId` conclui (§3.2). */
+export async function addTaskDependency(
+  taskId: string,
+  dependsOnTaskId: string
+): Promise<void> {
+  const { error } = await supabase
+    .from('task_dependencies')
+    .insert({ task_id: taskId, depends_on_task_id: dependsOnTaskId })
+  if (error) throw error
+}
+
+// ------------------------------------------------------------
+// Fase 7 — Gerador automático de campanhas a partir de oportunidades (§3.1)
+// ------------------------------------------------------------
+
+/**
+ * Plano-padrão retrocalculado a partir da data do evento (exemplo do §3.1:
+ * evento em 25/12 → pesquisa em 04/10, ..., encerramento em 15/12).
+ * `offsetDays` = dias antes do evento; quando o prazo é curto, os intervalos
+ * são comprimidos proporcionalmente.
+ */
+const PLAN_TEMPLATE: Array<{
+  title: string
+  description: string
+  category: TaskCategory
+  priority: TaskPriority
+  offsetDays: number
+  hours: number
+}> = [
+  {
+    title: 'Pesquisa de produtos',
+    description: 'Pesquisar produtos temáticos com potencial para o evento',
+    category: 'pesquisa',
+    priority: 'media',
+    offsetDays: 82,
+    hours: 1
+  },
+  {
+    title: 'Seleção de produtos',
+    description: 'Escolher os modelos a produzir e definir variedades',
+    category: 'planejamento',
+    priority: 'media',
+    offsetDays: 75,
+    hours: 1
+  },
+  {
+    title: 'Desenvolvimento (modelos e testes)',
+    description: 'Modelar e imprimir testes, validar qualidade e tempo de máquina',
+    category: 'producao',
+    priority: 'alta',
+    offsetDays: 68,
+    hours: 4
+  },
+  {
+    title: 'Precificação e fotografias',
+    description: 'Definir preços, fotografar e preparar os anúncios',
+    category: 'cadastro',
+    priority: 'media',
+    offsetDays: 61,
+    hours: 2
+  },
+  {
+    title: 'Divulgação',
+    description: 'Publicar produtos e divulgar nas redes sociais',
+    category: 'marketing',
+    priority: 'alta',
+    offsetDays: 51,
+    hours: 2
+  },
+  {
+    title: 'Conferência de estoque',
+    description: 'Conferir filamentos e insumos necessários para a produção',
+    category: 'estoque',
+    priority: 'alta',
+    offsetDays: 14,
+    hours: 1
+  },
+  {
+    title: 'Encerramento de encomendas',
+    description: 'Fechar prazos de encomendas para garantir entrega antes do evento',
+    category: 'prazo',
+    priority: 'alta',
+    offsetDays: 10,
+    hours: 0.5
+  }
+]
+
+export interface GeneratedPlan {
+  campaign: Campaign
+  tasks: Task[]
+  /** true se já existia campanha para esta oportunidade (dedup — sem duplicação) */
+  reused: boolean
+}
+
+function addDaysISO(iso: string, days: number): string {
+  const d = new Date(`${iso}T00:00:00Z`)
+  d.setUTCDate(d.getUTCDate() + days)
+  return d.toISOString().split('T')[0]
+}
+
+function daysBetweenISO(from: string, to: string): number {
+  return Math.round(
+    (Date.parse(`${to}T00:00:00Z`) - Date.parse(`${from}T00:00:00Z`)) / 86_400_000
+  )
+}
+
+/**
+ * Gera a campanha + as 7 tarefas do plano (§3.1) para uma oportunidade aprovada.
+ * - Dedup: se já existe campanha vinculada à oportunidade, retorna a existente.
+ * - Com prazo curto, comprime os intervalos proporcionalmente e nunca agenda no passado.
+ * - Tarefas encadeadas por dependência (só inicia quando a anterior conclui).
+ * - Toda geração fica em automation_logs (§3.3 — histórico da IA).
+ */
+export async function generateCampaignFromOpportunity(
+  opp: Opportunity
+): Promise<GeneratedPlan> {
+  // 1. Dedup — lógica: campanha + oportunidade
+  const { data: existing } = await supabase
+    .from('campaigns')
+    .select('*')
+    .eq('opportunity_id', opp.id)
+    .limit(1)
+  if (existing && existing.length > 0) {
+    return { campaign: existing[0] as Campaign, tasks: [], reused: true }
+  }
+
+  // 2. Data âncora: evento vinculado (ou horizonte padrão de 3 semanas)
+  const today = new Date().toISOString().split('T')[0]
+  let anchor = ''
+  let eventName = ''
+  if (opp.event_id) {
+    const { data: ev } = await supabase
+      .from('commercial_events')
+      .select('title, start_date')
+      .eq('id', opp.event_id)
+      .single()
+    if (ev) {
+      anchor = ev.start_date
+      eventName = ev.title
+    }
+  }
+  if (!anchor) {
+    anchor = addDaysISO(today, 21)
+  }
+
+  // 3. Compressão proporcional do plano quando o prazo é curto (§3.1)
+  const daysToEvent = Math.max(daysBetweenISO(today, anchor), 1)
+  const scale = Math.min(1, daysToEvent / PLAN_TEMPLATE[0].offsetDays)
+  const dueDates = PLAN_TEMPLATE.map((tpl) => {
+    const offset = Math.max(1, Math.round(tpl.offsetDays * scale))
+    const due = addDaysISO(anchor, -offset)
+    return due < today ? today : due
+  })
+
+  // 4. Campanha
+  const campaignStart = today < anchor ? today : anchor
+  const campaign = await createCampaign({
+    opportunity_id: opp.id,
+    name: `Campanha ${eventName || opp.description.slice(0, 60)}`,
+    start_date: campaignStart,
+    end_date: anchor,
+    status: 'planejada',
+    budget: 0,
+    goals: `${opp.estimated_demand || `score ${opp.score}/100`} — aprovada em ${new Date().toLocaleDateString('pt-BR')}`
+  })
+
+  // 5. Tarefas encadeadas por dependência
+  const tasks: Task[] = []
+  let previous: Task | null = null
+  for (let i = 0; i < PLAN_TEMPLATE.length; i++) {
+    const tpl = PLAN_TEMPLATE[i]
+    const task = await createTask({
+      campaign_id: campaign.id,
+      title: tpl.title,
+      description: eventName
+        ? `${tpl.description} — evento ${eventName} em ${anchor}`
+        : `${tpl.description} — campanha até ${anchor}`,
+      start_date: dueDates[i],
+      due_date: dueDates[i],
+      priority: tpl.priority,
+      category: tpl.category,
+      recurrence: 'nenhuma',
+      responsible: 'Você',
+      origin: 'ia',
+      estimated_hours: tpl.hours
+    })
+    if (previous) await addTaskDependency(task.id, previous.id)
+    previous = task
+    tasks.push(task)
+  }
+
+  await logAutomation(
+    'campanha_gerada',
+    `${campaign.name} — ${tasks.length} tarefas (âncora ${anchor})`
+  )
+
+  return { campaign, tasks, reused: false }
+}
+
 // ------------------------------------------------------------
 // Logs de automação
 // ------------------------------------------------------------

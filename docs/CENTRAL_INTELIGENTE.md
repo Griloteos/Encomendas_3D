@@ -104,6 +104,14 @@ O plano é recalculado a partir da **data do evento**, retrocalculando marcos co
 intervalos proporcionais — se a data do evento mudar, as tarefas futuras são
 recalculadas preservando as concluídas e sem duplicar.
 
+> ✅ **Implementado** (2026-12-30) em `generateCampaignFromOpportunity()`
+> (`src/lib/central.ts`): acionado automaticamente ao aprovar uma oportunidade na
+> página Oportunidades. Com prazo curto, os intervalos são comprimidos
+> proporcionalmente e nenhuma tarefa é agendada no passado; tarefas são encadeadas
+> por dependência; dedup garante uma campanha por oportunidade; tudo é logado em
+> `automation_logs`. *Pendência: recalcular datas quando o evento muda depois de
+> gerado (ver §10.6).*
+
 ### 3.2 Campos obrigatórios de cada tarefa
 
 - Nome e descrição
@@ -367,8 +375,8 @@ Sem nenhum segredo, feriados e tendências já funcionam.
 
 ### 10.6 Pendências do backend
 
-1. **`central-plan` (gerador de tarefas):** oportunidade aprovada → campanha + tarefas com
-   dependências, retrocalculadas a partir do evento (§3.1).
+1. **Recálculo de campanhas geradas:** quando a data de um evento muda depois de a
+   campanha existir, recalcula as tarefas futuras preservando as concluídas (§3.1).
 2. **Reavaliação semanal:** recalcula score de campanhas ativas e sugere ajustes.
 3. **Aprendizado:** compara `campaigns` × vendas (`orders` criadas no período) e grava
    `trend_observations`/`automation_logs` com o que funcionou.
@@ -387,7 +395,7 @@ Sem nenhum segredo, feriados e tendências já funcionam.
 | 4 | Seed de eventos padrão + checklist semanal recorrente | ✅ Concluído |
 | 5 | Edge functions de coleta (fontes externas) | ✅ Concluído (`central-scan`) |
 | 6 | Análise de IA (score + justificativas) | ✅ Concluído (`central-analyze` — heurística + LLM opcional) |
-| 7 | Gerador automático de campanhas/tarefas | ⏳ Pendente (`central-plan`) |
+| 7 | Gerador automático de campanhas/tarefas | ✅ Concluído (`central-plan` → `generateCampaignFromOpportunity()` no app) |
 | 8 | Aprendizado com resultados e relatório de campanhas | ⏳ Pendente |
 
 ### Banco de dados (já aplicado)

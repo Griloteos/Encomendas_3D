@@ -31416,9 +31416,9 @@
     "semantic_hash": ""
   },
   "src/lib/central.ts": {
-    "mtime": 1798670349.3938904,
-    "seen": 1798670742.768489,
-    "ast_hash": "0ef82ca3e6230ae355c8938f563e9e1d",
+    "mtime": 1798673567.60699,
+    "seen": 1798673685.9794595,
+    "ast_hash": "1a07a62572cca895866c3c0009fbb3ca",
     "semantic_hash": ""
   },
   "src/pages/DashboardPage.tsx": {
@@ -31440,15 +31440,15 @@
     "semantic_hash": ""
   },
   "src/pages/central/CentralOverview.tsx": {
-    "mtime": 1798670388.068093,
-    "seen": 1798670742.7713878,
-    "ast_hash": "797e4774df89196f6d1f00d1bd0df8f6",
+    "mtime": 1798672924.8656986,
+    "seen": 1798673685.9844625,
+    "ast_hash": "3c751d3b95512c9463aea73a37c2a735",
     "semantic_hash": ""
   },
   "src/pages/central/OpportunitiesPage.tsx": {
-    "mtime": 1798670437.3371294,
-    "seen": 1798670742.7713878,
-    "ast_hash": "215717a73a07ce733b4a14ceb30ca61a",
+    "mtime": 1798673589.1551254,
+    "seen": 1798673685.9844625,
+    "ast_hash": "5a9dd7bd80b05dc3bde9bb326945b3a9",
     "semantic_hash": ""
   },
   "src/pages/central/TasksPage.tsx": {
@@ -31458,9 +31458,9 @@
     "semantic_hash": ""
   },
   "docs/CENTRAL_INTELIGENTE.md": {
-    "mtime": 1798670692.3651404,
-    "seen": 1798670742.78201,
-    "ast_hash": "a6894fc28bc8621e5523c78d72ca2cff",
+    "mtime": 1798673658.9521286,
+    "seen": 1798673685.9966276,
+    "ast_hash": "76207636ed3ea5aff9bc2d540131f3eb",
     "semantic_hash": ""
   },
   "supabase/functions/central-analyze/index.ts": {
@@ -31470,9 +31470,9 @@
     "semantic_hash": ""
   },
   "supabase/functions/central-scan/index.ts": {
-    "mtime": 1798670296.9447126,
-    "seen": 1798670742.772391,
-    "ast_hash": "ccdf6219ff1e16ff7cd1946e96c71748",
+    "mtime": 1798672906.2003613,
+    "seen": 1798673685.9859848,
+    "ast_hash": "c08b555ff13e9898e0b73b63315a12e2",
     "semantic_hash": ""
   },
   "package-lock.json": {
