@@ -121,7 +121,7 @@ export default function ColorPicker({ selectedColors, onChange }: ColorPickerPro
           </div>
 
           {showPickerModal && (
-            <div className="pt-3 border-t border-gray-200 space-y-3">
+            <div className="pt-3 border-t border-[var(--color-surface-600)] space-y-3">
               <div className="flex justify-center">
                 <HexColorPicker color={customHex} onChange={setCustomHex} />
               </div>

@@ -168,7 +168,7 @@ export default function ModelFileUpload({
           </div>
         </div>
       ) : (
-        <label className="border-2 border-dashed border-[var(--color-surface-500)] rounded-xl p-4 flex flex-col items-center justify-center cursor-pointer hover:border-indigo-500 hover:bg-[var(--color-surface-700)] transition-colors">
+        <label className="border-2 border-dashed border-[var(--color-surface-500)] rounded-xl p-4 flex flex-col items-center justify-center cursor-pointer hover:border-blue-500 hover:bg-[var(--color-surface-700)] transition-colors">
           <span className="text-sm font-medium text-[var(--color-surface-200)]">
             {uploading ? `Enviando... ${progress}%` : 'Enviar arquivo .3mf'}
           </span>

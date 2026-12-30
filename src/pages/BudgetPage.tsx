@@ -279,7 +279,7 @@ export default function BudgetPage() {
             {calculatedItems.map(({ item, calc }, index) => (
               <div key={item.id} className="bg-[var(--color-surface-700)]/60 border border-[var(--color-surface-600)] rounded-xl p-4 space-y-4">
                 <div className="flex items-center justify-between border-b border-[var(--color-surface-600)] pb-3">
-                  <span className="font-bold text-indigo-400 text-sm">Produto #{index + 1}</span>
+                  <span className="font-bold text-blue-400 text-sm">Produto #{index + 1}</span>
                   {items.length > 1 && (
                     <button
                       onClick={() => removeItem(item.id)}
@@ -393,7 +393,7 @@ export default function BudgetPage() {
                 {/* Resumo do Item Calculado */}
                 <div className="flex flex-wrap items-center justify-between pt-3 border-t border-[var(--color-surface-600)] text-xs text-[var(--color-surface-200)] gap-2 bg-[var(--color-surface-800)] p-3 rounded-xl">
                   <div>Custo Prod./un: <strong className="text-white">{formatBRL(calc.productionCostUnit)}</strong></div>
-                  <div>Desconto Atacado: <strong className="text-indigo-400">{(calc.wholesaleDiscount * 100).toFixed(0)}%</strong></div>
+                  <div>Desconto Atacado: <strong className="text-blue-400">{(calc.wholesaleDiscount * 100).toFixed(0)}%</strong></div>
                   <div>Preço Unitário: <strong className="text-white">{formatBRL(calc.wholesalePriceUnit)}</strong></div>
                   <div className="text-sm font-extrabold text-emerald-400">Total Item: {formatBRL(calc.itemTotal)}</div>
                 </div>
@@ -421,9 +421,9 @@ export default function BudgetPage() {
               <div className="text-xs text-[var(--color-surface-300)] mb-1">Subtotal (c/ Atacado)</div>
               <div className="text-xl font-bold text-white">{formatBRL(subtotal)}</div>
             </div>
-            <div className="bg-indigo-950/80 p-4 rounded-xl border border-indigo-800/60">
-              <div className="text-xs text-indigo-300 mb-1">TOTAL DO PEDIDO</div>
-              <div className="text-2xl font-black text-indigo-400">{formatBRL(totalOrder)}</div>
+            <div className="bg-blue-950/80 p-4 rounded-xl border border-blue-800/60">
+              <div className="text-xs text-blue-300 mb-1">TOTAL DO PEDIDO</div>
+              <div className="text-2xl font-black text-blue-400">{formatBRL(totalOrder)}</div>
             </div>
           </div>
 

@@ -89,7 +89,7 @@ export default function ReminderForm() {
   if (fetching) {
     return (
       <div className="min-h-screen bg-[#0f1117] flex items-center justify-center">
-        <div className="animate-spin rounded-full h-10 w-10 border-b-2 border-indigo-500"></div>
+        <div className="animate-spin rounded-full h-10 w-10 border-b-2 border-blue-500"></div>
       </div>
     )
   }
@@ -229,7 +229,7 @@ export default function ReminderForm() {
             <button
               type="submit"
               disabled={loading}
-              className="flex-1 btn-primary bg-indigo-600 hover:bg-indigo-700 text-white font-semibold"
+              className="flex-1 btn-primary bg-blue-600 hover:bg-blue-700 text-white font-semibold"
             >
               {loading ? 'Salvando...' : 'Salvar Lembrete'}
             </button>

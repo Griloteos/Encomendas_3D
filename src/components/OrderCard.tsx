@@ -9,10 +9,10 @@ interface OrderCardProps {
 }
 
 const statusColors: Record<Order['status'], { label: string; bg: string; text: string }> = {
-  pendente: { label: 'Pendente', bg: 'bg-amber-100', text: 'text-amber-800' },
-  imprimindo: { label: 'Imprimindo', bg: 'bg-blue-100', text: 'text-blue-800' },
-  pronto: { label: 'Pronto', bg: 'bg-emerald-100', text: 'text-emerald-800' },
-  entregue: { label: 'Entregue', bg: 'bg-gray-100', text: 'text-gray-800' }
+  pendente: { label: 'Pendente', bg: 'bg-amber-500/15', text: 'text-amber-400' },
+  imprimindo: { label: 'Imprimindo', bg: 'bg-blue-500/15', text: 'text-blue-400' },
+  pronto: { label: 'Pronto', bg: 'bg-emerald-500/15', text: 'text-emerald-400' },
+  entregue: { label: 'Entregue', bg: 'bg-white/10', text: 'text-[var(--color-surface-200)]' }
 }
 
 export default function OrderCard({ order, onSelect }: OrderCardProps) {
@@ -21,7 +21,7 @@ export default function OrderCard({ order, onSelect }: OrderCardProps) {
   return (
     <div
       onClick={() => onSelect(order)}
-      className="card hover:border-indigo-500/50 transition-all cursor-pointer flex flex-col justify-between gap-3 bg-[var(--color-surface-800)] border border-[var(--color-surface-600)] rounded-xl p-4 shadow-sm"
+      className="card hover:border-blue-500/50 transition-all cursor-pointer flex flex-col justify-between gap-3 bg-[var(--color-surface-800)] border border-[var(--color-surface-600)] rounded-xl p-4 shadow-sm"
     >
       <div className="flex items-start justify-between gap-2">
         <div className="flex-1 min-w-0">
@@ -66,7 +66,7 @@ export default function OrderCard({ order, onSelect }: OrderCardProps) {
       <div className="flex items-center justify-between pt-2 border-t border-[var(--color-surface-700)] text-xs text-[var(--color-surface-300)]">
         <span>Entrega: {formatDate(order.delivery_date)}</span>
         {order.customer_whatsapp && (
-          <span className="text-indigo-400 font-medium">
+          <span className="text-blue-400 font-medium">
             {formatWhatsappForDisplay(order.customer_whatsapp)}
           </span>
         )}

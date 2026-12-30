@@ -46,7 +46,7 @@ export default function GramsFields({ totalGrams, onTotalChange, colors }: Grams
             <button
               type="button"
               onClick={handleUseSum}
-              className="text-xs bg-indigo-600 text-white px-2.5 py-1 rounded-lg hover:bg-indigo-700 transition-colors font-medium"
+              className="text-xs bg-blue-600 text-white px-2.5 py-1 rounded-lg hover:bg-blue-700 transition-colors font-medium"
             >
               Usar soma como total
             </button>

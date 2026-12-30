@@ -96,7 +96,7 @@ export default function ReminderList() {
         <div className="flex items-center gap-2">
           <button
             onClick={() => navigate('/relatorio')}
-            className="text-xs font-medium text-indigo-400 hover:text-indigo-300 px-3 py-1.5 rounded-lg bg-[#282a3a] border border-[#353849] transition-colors"
+            className="text-xs font-medium text-blue-400 hover:text-blue-300 px-3 py-1.5 rounded-lg bg-[#282a3a] border border-[#353849] transition-colors"
             title="Ver relatório de pendências"
           >
             📋 Relatório
@@ -128,7 +128,7 @@ export default function ReminderList() {
           </button>
           <button
             onClick={() => navigate('/lembretes')}
-            className="flex-1 py-2 rounded-lg text-sm font-semibold bg-indigo-600 text-white shadow-sm transition-all"
+            className="flex-1 py-2 rounded-lg text-sm font-semibold bg-blue-600 text-white shadow-sm transition-all"
           >
             📝 Lembretes
           </button>
@@ -140,7 +140,7 @@ export default function ReminderList() {
             onClick={() => setActiveTab('pendentes')}
             className={`flex-1 py-3 text-center font-medium text-sm border-b-2 transition-colors ${
               activeTab === 'pendentes'
-                ? 'border-indigo-500 text-indigo-400 font-semibold'
+                ? 'border-blue-500 text-blue-400 font-semibold'
                 : 'border-transparent text-[#9ca0b0] hover:text-[#c8cad3]'
             }`}
           >
@@ -150,7 +150,7 @@ export default function ReminderList() {
             onClick={() => setActiveTab('concluidos')}
             className={`flex-1 py-3 text-center font-medium text-sm border-b-2 transition-colors ${
               activeTab === 'concluidos'
-                ? 'border-indigo-500 text-indigo-400 font-semibold'
+                ? 'border-blue-500 text-blue-400 font-semibold'
                 : 'border-transparent text-[#9ca0b0] hover:text-[#c8cad3]'
             }`}
           >
@@ -166,7 +166,7 @@ export default function ReminderList() {
               onClick={() => setSelectedCategory(cat)}
               className={`px-3 py-1.5 rounded-full text-xs font-medium whitespace-nowrap transition-colors ${
                 selectedCategory === cat
-                  ? 'bg-indigo-600 text-white'
+                  ? 'bg-blue-600 text-white'
                   : 'bg-[#161822] border border-[#282a3a] text-[#c8cad3] hover:bg-[#1e2030]'
               }`}
             >
@@ -198,7 +198,7 @@ export default function ReminderList() {
               <p className="text-[#9ca0b0] text-base">Nenhum lembrete encontrado.</p>
               <button
                 onClick={() => navigate('/lembretes/novo')}
-                className="mt-4 btn-primary inline-flex items-center gap-2 text-sm bg-indigo-600 hover:bg-indigo-700"
+                className="mt-4 btn-primary inline-flex items-center gap-2 text-sm bg-blue-600 hover:bg-blue-700"
               >
                 + Criar primeiro lembrete
               </button>
@@ -218,7 +218,7 @@ export default function ReminderList() {
                       type="checkbox"
                       checked={reminder.completed}
                       onChange={() => toggleComplete(reminder)}
-                      className="w-5 h-5 text-indigo-600 rounded bg-[#1e2030] border-[#353849] focus:ring-indigo-500 mt-1 cursor-pointer"
+                      className="w-5 h-5 text-blue-600 rounded bg-[#1e2030] border-[#353849] focus:ring-blue-500 mt-1 cursor-pointer"
                     />
                     <div className="space-y-1 min-w-0 flex-1">
                       <div className="flex items-center gap-2 flex-wrap">
@@ -239,7 +239,7 @@ export default function ReminderList() {
                       <div className="flex items-center gap-3 text-xs text-[#6b6f80] pt-1">
                         {reminder.due_date && <span>📅 {formatDate(reminder.due_date)}</span>}
                         {reminder.order_id && (
-                          <span className="text-indigo-400 font-medium">🔗 Vinculado a projeto</span>
+                          <span className="text-blue-400 font-medium">🔗 Vinculado a projeto</span>
                         )}
                       </div>
                     </div>
@@ -250,7 +250,7 @@ export default function ReminderList() {
                       <button
                         type="button"
                         onClick={() => handleConvertToProjectNote(reminder)}
-                        className="text-xs bg-purple-950/80 text-purple-300 border border-purple-800/60 px-2.5 py-1.5 rounded-lg hover:bg-purple-900/80 transition-colors"
+                        className="text-xs bg-blue-950/80 text-blue-300 border border-blue-800/60 px-2.5 py-1.5 rounded-lg hover:bg-blue-900/80 transition-colors"
                         title="Converter em nota/observação de projeto"
                       >
                         Converter p/ Projeto
@@ -279,7 +279,7 @@ export default function ReminderList() {
       {/* Floating Action Button (+) */}
       <button
         onClick={() => navigate('/lembretes/novo')}
-        className="fixed bottom-6 right-6 w-14 h-14 bg-indigo-600 text-white rounded-full shadow-2xl flex items-center justify-center text-3xl hover:bg-indigo-700 focus:ring-4 focus:ring-indigo-500/30 transition-transform active:scale-95 z-20"
+        className="fixed bottom-6 right-6 w-14 h-14 bg-blue-600 text-white rounded-full shadow-2xl flex items-center justify-center text-3xl hover:bg-blue-700 focus:ring-4 focus:ring-blue-500/30 transition-transform active:scale-95 z-20"
         title="Novo lembrete"
       >
         +

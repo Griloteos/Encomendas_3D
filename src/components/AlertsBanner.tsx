@@ -21,12 +21,12 @@ export default function AlertsBanner({ orders, onSelectOrder }: AlertsBannerProp
   const tomorrowCount = alertOrders.filter((i) => i.info.days === 1).length
 
   return (
-    <div className="bg-amber-50 border border-amber-200 rounded-lg p-4 mb-4 space-y-3">
+    <div className="bg-amber-500/10 border border-amber-500/30 rounded-lg p-4 mb-4 space-y-3">
       <div className="flex items-center justify-between">
-        <h3 className="text-sm font-semibold text-amber-900">
+        <h3 className="text-sm font-semibold text-amber-400">
           ⚠️ Alertas de Prazo ({alertOrders.length})
         </h3>
-        <span className="text-xs text-amber-700">
+        <span className="text-xs text-amber-300">
           {[
             overdueCount > 0 ? `${overdueCount} atrasada(s)` : '',
             todayCount > 0 ? `${todayCount} hoje` : '',
@@ -42,7 +42,7 @@ export default function AlertsBanner({ orders, onSelectOrder }: AlertsBannerProp
           <div
             key={order.id}
             onClick={() => onSelectOrder(order)}
-            className="flex items-center justify-between bg-white border border-amber-200 rounded-md p-2.5 cursor-pointer hover:bg-amber-50 transition-colors"
+            className="flex items-center justify-between bg-[var(--color-surface-800)] border border-amber-500/30 rounded-md p-2.5 cursor-pointer hover:bg-[var(--color-surface-700)] transition-colors"
           >
             <div className="flex items-center gap-2 min-w-0">
               <span
@@ -50,15 +50,15 @@ export default function AlertsBanner({ orders, onSelectOrder }: AlertsBannerProp
                   info.days < 0 ? 'bg-red-600' : info.days === 0 ? 'bg-orange-500' : 'bg-yellow-500'
                 }`}
               />
-              <span className="text-sm font-medium text-gray-800 truncate">{order.title}</span>
+              <span className="text-sm font-medium text-[var(--color-surface-100)] truncate">{order.title}</span>
             </div>
             <span
               className={`text-xs px-2 py-0.5 rounded font-medium shrink-0 ${
                 info.days < 0
-                  ? 'bg-red-100 text-red-800'
+                  ? 'bg-red-500/15 text-red-400'
                   : info.days === 0
-                  ? 'bg-orange-100 text-orange-800'
-                  : 'bg-yellow-100 text-yellow-800'
+                  ? 'bg-orange-500/15 text-orange-400'
+                  : 'bg-yellow-500/15 text-yellow-400'
               }`}
             >
               {info.label}

@@ -76,7 +76,7 @@ export default function PhotoUpload({ orderId, photoPaths, onChange }: PhotoUplo
         ))}
 
         {photoPaths.length < 2 && (
-          <label className="w-24 h-24 border-2 border-dashed border-[var(--color-surface-500)] rounded-xl flex flex-col items-center justify-center cursor-pointer hover:border-indigo-500 hover:bg-[var(--color-surface-700)] transition-colors">
+          <label className="w-24 h-24 border-2 border-dashed border-[var(--color-surface-500)] rounded-xl flex flex-col items-center justify-center cursor-pointer hover:border-blue-500 hover:bg-[var(--color-surface-700)] transition-colors">
             <span className="text-2xl text-[var(--color-surface-300)]">+</span>
             <span className="text-[10px] text-[var(--color-surface-300)] mt-1">
               {uploading ? 'Enviando...' : 'Adicionar'}

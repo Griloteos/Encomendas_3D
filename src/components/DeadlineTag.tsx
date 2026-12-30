@@ -5,10 +5,10 @@ interface DeadlineTagProps {
 }
 
 const colorStyles = {
-  red: 'bg-red-100 text-red-800 border-red-200',
-  orange: 'bg-orange-100 text-orange-800 border-orange-200',
-  yellow: 'bg-yellow-100 text-yellow-800 border-yellow-200',
-  blue: 'bg-blue-50 text-blue-700 border-blue-200'
+  red: 'bg-red-500/15 text-red-400 border-red-500/30',
+  orange: 'bg-orange-500/15 text-orange-400 border-orange-500/30',
+  yellow: 'bg-yellow-500/15 text-yellow-400 border-yellow-500/30',
+  blue: 'bg-blue-500/15 text-blue-400 border-blue-500/30'
 }
 
 export default function DeadlineTag({ deliveryDate }: DeadlineTagProps) {

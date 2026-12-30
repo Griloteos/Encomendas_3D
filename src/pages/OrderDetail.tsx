@@ -84,7 +84,7 @@ export default function OrderDetail() {
   if (error || !order) {
     return (
       <div className="min-h-screen flex flex-col items-center justify-center p-4">
-        <p className="text-red-600 font-medium mb-4">{error || 'Encomenda não encontrada'}</p>
+        <p className="text-red-400 font-medium mb-4">{error || 'Encomenda não encontrada'}</p>
         <button onClick={() => navigate('/pedidos')} className="btn-primary">
           Voltar para lista
         </button>
@@ -93,17 +93,17 @@ export default function OrderDetail() {
   }
 
   return (
-    <div className="min-h-screen bg-gray-50 pb-24">
+    <div className="min-h-screen bg-[var(--color-surface-900)] text-[var(--color-surface-100)] pb-24">
       {/* Header */}
-      <header className="bg-white border-b border-gray-200 sticky top-0 z-10 px-4 py-3 flex items-center justify-between">
+      <header className="bg-[var(--color-surface-800)] border-b border-[var(--color-surface-600)] sticky top-0 z-10 px-4 py-3 flex items-center justify-between">
         <div className="flex items-center gap-3">
           <button
             onClick={() => navigate('/pedidos')}
-            className="text-gray-600 hover:text-gray-900 font-medium text-sm"
+            className="text-[var(--color-surface-300)] hover:text-white font-medium text-sm transition-colors"
           >
             ← Voltar
           </button>
-          <h1 className="text-lg font-bold text-gray-800 m-0 truncate max-w-[200px] sm:max-w-md">
+          <h1 className="text-lg font-bold text-white m-0 truncate max-w-[200px] sm:max-w-md">
             {order.title}
           </h1>
         </div>
@@ -132,15 +132,15 @@ export default function OrderDetail() {
                 key={i}
                 src={url}
                 alt="Foto do projeto"
-                className="w-32 h-32 object-cover rounded-lg border border-gray-200 shadow-sm shrink-0"
+                className="w-32 h-32 object-cover rounded-lg border border-[var(--color-surface-600)] shrink-0"
               />
             ))}
           </div>
         )}
 
         {/* Status card */}
-        <div className="card bg-white p-4 space-y-3">
-          <label className="block text-xs font-semibold text-gray-500 uppercase tracking-wider">
+        <div className="card p-4 space-y-3">
+          <label className="block text-xs font-semibold text-[var(--color-surface-300)] uppercase tracking-wider">
             Status da Encomenda
           </label>
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
@@ -156,7 +156,7 @@ export default function OrderDetail() {
                 className={`py-2 px-3 rounded-lg text-xs font-medium transition-colors border ${
                   order.status === s.key
                     ? 'bg-blue-600 text-white border-blue-600'
-                    : 'bg-white text-gray-700 border-gray-200 hover:bg-gray-50'
+                    : 'bg-[var(--color-surface-700)] text-[var(--color-surface-100)] border-[var(--color-surface-500)] hover:bg-[var(--color-surface-600)]'
                 }`}
               >
                 {s.label}
@@ -166,49 +166,49 @@ export default function OrderDetail() {
         </div>
 
         {/* Details card */}
-        <div className="card bg-white p-5 space-y-4">
+        <div className="card p-5 space-y-4">
           <div className="flex justify-between items-start">
             <div>
-              <span className="text-xs text-gray-500">Valor de Venda</span>
-              <p className="text-2xl font-bold text-gray-900">{formatBRL(order.sale_price)}</p>
+              <span className="text-xs text-[var(--color-surface-300)]">Valor de Venda</span>
+              <p className="text-2xl font-bold text-white">{formatBRL(order.sale_price)}</p>
             </div>
             <div className="text-right">
-              <span className="text-xs text-gray-500">Custo</span>
-              <p className="text-lg font-semibold text-gray-600">{formatBRL(order.cost_price)}</p>
+              <span className="text-xs text-[var(--color-surface-300)]">Custo</span>
+              <p className="text-lg font-semibold text-[var(--color-surface-200)]">{formatBRL(order.cost_price)}</p>
             </div>
           </div>
 
-          <div className="border-t border-gray-100 pt-4 grid grid-cols-2 gap-4 text-sm">
+          <div className="border-t border-[var(--color-surface-700)] pt-4 grid grid-cols-2 gap-4 text-sm">
             <div>
-              <span className="text-xs text-gray-500 block">Data de Entrega</span>
-              <strong className="text-gray-800">{formatDate(order.delivery_date)}</strong>
+              <span className="text-xs text-[var(--color-surface-300)] block">Data de Entrega</span>
+              <strong className="text-white">{formatDate(order.delivery_date)}</strong>
             </div>
             {order.filament_grams_total !== null && order.filament_grams_total !== undefined && (
               <div>
-                <span className="text-xs text-gray-500 block">Filamento Total</span>
-                <strong className="text-gray-800">{order.filament_grams_total}g</strong>
+                <span className="text-xs text-[var(--color-surface-300)] block">Filamento Total</span>
+                <strong className="text-white">{order.filament_grams_total}g</strong>
               </div>
             )}
           </div>
 
           {/* Colors */}
           {order.colors && order.colors.length > 0 && (
-            <div className="border-t border-gray-100 pt-4">
-              <span className="text-xs text-gray-500 block mb-2">Cores Utilizadas</span>
+            <div className="border-t border-[var(--color-surface-700)] pt-4">
+              <span className="text-xs text-[var(--color-surface-300)] block mb-2">Cores Utilizadas</span>
               <div className="flex flex-wrap gap-2">
                 {order.colors.map((c, i) => (
                   <div
                     key={i}
-                    className="flex items-center gap-2 bg-gray-50 border border-gray-200 rounded-lg px-2.5 py-1.5 text-xs"
+                    className="flex items-center gap-2 bg-[var(--color-surface-700)] border border-[var(--color-surface-600)] rounded-lg px-2.5 py-1.5 text-xs"
                   >
                     <span
-                      className="w-4 h-4 rounded-full border border-gray-300 shrink-0"
+                      className="w-4 h-4 rounded-full border border-[var(--color-surface-400)] shrink-0"
                       style={{ backgroundColor: c.hex }}
                     />
-                    <span className="font-medium text-gray-800">
+                    <span className="font-medium text-white">
                       {c.name || c.hex}
                     </span>
-                    {c.grams && <span className="text-gray-500">({c.grams}g)</span>}
+                    {c.grams && <span className="text-[var(--color-surface-300)]">({c.grams}g)</span>}
                   </div>
                 ))}
               </div>
@@ -216,7 +216,7 @@ export default function OrderDetail() {
           )}
 
           {/* 3MF Model */}
-          <div className="border-t border-gray-100 pt-4">
+          <div className="border-t border-[var(--color-surface-700)] pt-4">
             <ModelFileUpload
               orderId={order.id}
               modelPath={order.model_3mf_path}
@@ -235,12 +235,12 @@ export default function OrderDetail() {
 
           {/* Customer */}
           {(order.customer_name || order.customer_whatsapp) && (
-            <div className="border-t border-gray-100 pt-4 space-y-2">
-              <span className="text-xs text-gray-500 block">Cliente</span>
-              {order.customer_name && <p className="font-medium text-gray-800">{order.customer_name}</p>}
+            <div className="border-t border-[var(--color-surface-700)] pt-4 space-y-2">
+              <span className="text-xs text-[var(--color-surface-300)] block">Cliente</span>
+              {order.customer_name && <p className="font-medium text-white">{order.customer_name}</p>}
               {order.customer_whatsapp && (
                 <div className="flex items-center gap-3">
-                  <span className="text-sm font-medium text-gray-700">
+                  <span className="text-sm font-medium text-[var(--color-surface-200)]">
                     {formatWhatsappForDisplay(order.customer_whatsapp)}
                   </span>
                   <button

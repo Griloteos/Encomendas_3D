@@ -83,7 +83,7 @@ export default function OrderList() {
           </button>
           <button
             onClick={() => navigate('/relatorio')}
-            className="text-xs font-medium text-indigo-400 hover:text-indigo-300 px-2.5 py-1.5 rounded-lg bg-[#282a3a] border border-[#353849] transition-colors"
+            className="text-xs font-medium text-blue-400 hover:text-blue-300 px-2.5 py-1.5 rounded-lg bg-[#282a3a] border border-[#353849] transition-colors"
             title="Ver relatório de pendências"
           >
             📋 Relatório
@@ -91,7 +91,7 @@ export default function OrderList() {
           <button
             onClick={handleEnablePush}
             disabled={pushLoading}
-            className="text-xs font-medium text-indigo-300 bg-indigo-950/60 hover:bg-indigo-900/60 px-2.5 py-1.5 rounded-lg border border-indigo-800/50 transition-colors"
+            className="text-xs font-medium text-blue-300 bg-blue-950/60 hover:bg-blue-900/60 px-2.5 py-1.5 rounded-lg border border-blue-800/50 transition-colors"
             title="Ativar notificações push diárias às 08:00"
           >
             {pushLoading ? 'Ativando...' : '🔔 Push'}
@@ -110,7 +110,7 @@ export default function OrderList() {
         <div className="flex bg-[#161822] p-1 rounded-xl border border-[#282a3a]">
           <button
             onClick={() => navigate('/pedidos')}
-            className="flex-1 py-2 rounded-lg text-sm font-semibold bg-indigo-600 text-white shadow-sm transition-all"
+            className="flex-1 py-2 rounded-lg text-sm font-semibold bg-blue-600 text-white shadow-sm transition-all"
           >
             📦 Encomendas
           </button>
@@ -131,7 +131,7 @@ export default function OrderList() {
             }}
             className={`flex-1 py-3 text-center font-medium text-sm border-b-2 transition-colors ${
               activeTab === 'ativas'
-                ? 'border-indigo-500 text-indigo-400 font-semibold'
+                ? 'border-blue-500 text-blue-400 font-semibold'
                 : 'border-transparent text-[#9ca0b0] hover:text-[#c8cad3]'
             }`}
           >
@@ -144,7 +144,7 @@ export default function OrderList() {
             }}
             className={`flex-1 py-3 text-center font-medium text-sm border-b-2 transition-colors ${
               activeTab === 'arquivadas'
-                ? 'border-indigo-500 text-indigo-400 font-semibold'
+                ? 'border-blue-500 text-blue-400 font-semibold'
                 : 'border-transparent text-[#9ca0b0] hover:text-[#c8cad3]'
             }`}
           >
@@ -177,7 +177,7 @@ export default function OrderList() {
                     onClick={() => setStatusFilter(filter.key)}
                     className={`px-3 py-1.5 rounded-full text-xs font-medium whitespace-nowrap transition-colors ${
                       statusFilter === filter.key
-                        ? 'bg-indigo-600 text-white'
+                        ? 'bg-blue-600 text-white'
                         : 'bg-[#161822] border border-[#282a3a] text-[#c8cad3] hover:bg-[#1e2030]'
                     }`}
                   >
@@ -210,7 +210,7 @@ export default function OrderList() {
               {activeTab === 'ativas' && (
                 <button
                   onClick={() => navigate('/pedidos/novo')}
-                  className="mt-4 btn-primary inline-flex items-center gap-2 text-sm bg-indigo-600 hover:bg-indigo-700"
+                  className="mt-4 btn-primary inline-flex items-center gap-2 text-sm bg-blue-600 hover:bg-blue-700"
                 >
                   Criar primeira encomenda
                 </button>
@@ -231,7 +231,7 @@ export default function OrderList() {
       {/* Floating Action Button (+) */}
       <button
         onClick={() => navigate('/pedidos/novo')}
-        className="fixed bottom-6 right-6 w-14 h-14 bg-indigo-600 text-white rounded-full shadow-2xl flex items-center justify-center text-3xl hover:bg-indigo-700 focus:ring-4 focus:ring-indigo-500/30 transition-transform active:scale-95 z-20"
+        className="fixed bottom-6 right-6 w-14 h-14 bg-blue-600 text-white rounded-full shadow-2xl flex items-center justify-center text-3xl hover:bg-blue-700 focus:ring-4 focus:ring-blue-500/30 transition-transform active:scale-95 z-20"
         title="Nova encomenda"
       >
         +

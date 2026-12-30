@@ -97,7 +97,7 @@ export default function NotificationSettings() {
                   onClick={() => setChannel(option.value as NotificationChannel)}
                   className={`p-3 rounded-lg border text-sm font-medium transition-colors ${
                     channel === option.value
-                      ? 'bg-indigo-600 border-indigo-500 text-white'
+                      ? 'bg-blue-600 border-blue-500 text-white'
                       : option.available
                       ? 'bg-[#1e2030] border-[#282a3a] text-[#c8cad3] hover:border-[#353849]'
                       : 'bg-[#12141c] border-[#1e2030] text-[#6b6f80] cursor-not-allowed'
@@ -121,7 +121,7 @@ export default function NotificationSettings() {
                 onClick={() => setFrequency('daily')}
                 className={`p-3 rounded-lg border text-sm font-medium transition-colors ${
                   frequency === 'daily'
-                    ? 'bg-indigo-600 border-indigo-500 text-white'
+                    ? 'bg-blue-600 border-blue-500 text-white'
                     : 'bg-[#1e2030] border-[#282a3a] text-[#c8cad3] hover:border-[#353849]'
                 }`}
               >
@@ -132,7 +132,7 @@ export default function NotificationSettings() {
                 onClick={() => setFrequency('weekly')}
                 className={`p-3 rounded-lg border text-sm font-medium transition-colors ${
                   frequency === 'weekly'
-                    ? 'bg-indigo-600 border-indigo-500 text-white'
+                    ? 'bg-blue-600 border-blue-500 text-white'
                     : 'bg-[#1e2030] border-[#282a3a] text-[#c8cad3] hover:border-[#353849]'
                 }`}
               >
@@ -201,7 +201,7 @@ export default function NotificationSettings() {
               type="button"
               onClick={handleSave}
               disabled={saving}
-              className="flex-1 btn-primary bg-indigo-600 hover:bg-indigo-700 text-white"
+              className="flex-1 btn-primary bg-blue-600 hover:bg-blue-700 text-white"
             >
               {saving ? 'Salvando...' : 'Salvar Configuração'}
             </button>
@@ -211,7 +211,7 @@ export default function NotificationSettings() {
           <div className="text-center pt-4 border-t border-[#282a3a]">
             <button
               onClick={() => navigate('/relatorio')}
-              className="text-sm text-indigo-400 hover:text-indigo-300 font-medium"
+              className="text-sm text-blue-400 hover:text-blue-300 font-medium"
             >
               📋 Ver Relatório Agora →
             </button>

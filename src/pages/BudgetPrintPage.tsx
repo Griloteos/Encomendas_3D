@@ -142,10 +142,10 @@ export default function BudgetPrintPage() {
         <div className="print-container avoid-break bg-white text-gray-900 p-6 sm:p-8 rounded-2xl shadow-2xl space-y-6 border border-gray-200 max-w-[210mm] mx-auto">
 
           {/* Cabeçalho */}
-          <div className="avoid-break flex justify-between items-start border-b-2 border-indigo-900 pb-6 gap-4">
+          <div className="avoid-break flex justify-between items-start border-b-2 border-blue-900 pb-6 gap-4">
             <div>
-              <h1 className="text-3xl font-black tracking-tight text-indigo-900">AXIOM 3D</h1>
-              <p className="text-xs text-indigo-700 font-semibold uppercase tracking-widest mt-0.5">Impressão 3D Profissional de Alta Precisão</p>
+              <h1 className="text-3xl font-black tracking-tight text-blue-900">AXIOM 3D</h1>
+              <p className="text-xs text-blue-700 font-semibold uppercase tracking-widest mt-0.5">Impressão 3D Profissional de Alta Precisão</p>
             </div>
             <div className="text-right text-xs text-gray-600 space-y-0.5 shrink-0">
               <p className="font-bold text-gray-800 text-sm">PROPOSTA COMERCIAL</p>
@@ -204,7 +204,7 @@ export default function BudgetPrintPage() {
               <p className="text-[11px] text-gray-500 mt-2">Axiom 3D - Tecnologia e Precisão em Cada Camada.</p>
             </div>
 
-            <div className="w-full md:w-auto text-right space-y-1 bg-indigo-50 p-4 rounded-xl border border-indigo-100 min-w-[260px]">
+            <div className="w-full md:w-auto text-right space-y-1 bg-blue-50 p-4 rounded-xl border border-blue-100 min-w-[260px]">
               <div className="flex justify-between text-xs text-gray-600 gap-6">
                 <span>Subtotal:</span>
                 <span>{formatBRL(data.subtotal)}</span>
@@ -215,9 +215,9 @@ export default function BudgetPrintPage() {
                   <span>- {formatBRL(data.discountAmount)}</span>
                 </div>
               )}
-              <div className="pt-2 border-t border-indigo-200 flex justify-between items-center gap-6">
-                <span className="text-xs font-bold text-indigo-900 uppercase">Total do Pedido:</span>
-                <span className="text-2xl font-black text-indigo-950">{formatBRL(data.totalOrder)}</span>
+              <div className="pt-2 border-t border-blue-200 flex justify-between items-center gap-6">
+                <span className="text-xs font-bold text-blue-900 uppercase">Total do Pedido:</span>
+                <span className="text-2xl font-black text-blue-950">{formatBRL(data.totalOrder)}</span>
               </div>
             </div>
           </div>

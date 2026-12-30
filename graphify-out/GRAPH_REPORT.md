@@ -1,17 +1,17 @@
 # Graph Report - encomendas-3d  (2026-12-30)
 
 ## Corpus Check
-- 5228 files · ~353,296 words
+- 5228 files · ~353,300 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 4 file(s) not represented in the graph (top: (none) 2, .example 1, .canvas 1)
 
 ## Summary
 - 17400 nodes · 23828 edges · 1467 communities (992 shown, 475 thin omitted)
-- Extraction: 100% EXTRACTED · 0% INFERRED · 0% AMBIGUOUS · INFERRED: 4 edges (avg confidence: 0.8)
+- Extraction: 100% EXTRACTED · 0% INFERRED · 0% AMBIGUOUS · INFERRED: 4 edges (avg confidence: 0.81)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `352b4b0c`
+- Built from commit: `3933efe0`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -1490,22 +1490,22 @@
 4. `OrderDetail()` - 15 edges
 5. `OrderForm()` - 15 edges
 6. `compilerOptions` - 15 edges
-7. `App()` - 14 edges
-8. `ReminderList()` - 14 edges
+7. `ReminderList()` - 14 edges
+8. `App()` - 14 edges
 9. `getOrders()` - 12 edges
-10. `useAuth()` - 11 edges
+10. `ReportPage()` - 11 edges
 
 ## Surprising Connections (you probably didn't know these)
 - `handleStatusChange()` --calls--> `updateOrder()`  [EXTRACTED]
   src/pages/OrderDetail.tsx → src/lib/storage.ts
-- `App()` --calls--> `BudgetPage()`  [EXTRACTED]
-  src/App.tsx → src/pages/BudgetPage.tsx
-- `App()` --calls--> `OrderDetail()`  [EXTRACTED]
-  src/App.tsx → src/pages/OrderDetail.tsx
-- `App()` --calls--> `OrderForm()`  [EXTRACTED]
-  src/App.tsx → src/pages/OrderForm.tsx
-- `App()` --calls--> `ReminderForm()`  [EXTRACTED]
-  src/App.tsx → src/pages/ReminderForm.tsx
+- `AlertsBannerProps` --references--> `Order`  [EXTRACTED]
+  src/components/AlertsBanner.tsx → src/lib/supabase.ts
+- `OrderList()` --calls--> `AlertsBanner()`  [EXTRACTED]
+  src/pages/OrderList.tsx → src/components/AlertsBanner.tsx
+- `ColorPickerProps` --references--> `Color`  [EXTRACTED]
+  src/components/ColorPicker.tsx → src/lib/supabase.ts
+- `ColorPicker()` --calls--> `getContrastColor()`  [EXTRACTED]
+  src/components/ColorPicker.tsx → src/components/ColorSwatches.tsx
 
 ## Import Cycles
 - None detected.
@@ -5487,16 +5487,16 @@ Nodes (3): Integração Graphify + Obsidian, Live Query (requires Dataview plugi
 _Questions this graph is uniquely positioned to answer:_
 
 - **Why does `react` connect `App.tsx` to `NotificationService.ts`, `OrderDetail.tsx`, `package.json`, `_COMMUNITY_Community 7.md`, `PhotoUpload.tsx`, `OrderForm.tsx`, `budgetEngine.ts`?**
-  _High betweenness centrality (0.026) - this node is a cross-community bridge._
+  _High betweenness centrality (0.020) - this node is a cross-community bridge._
 - **Should `App.tsx` be split into smaller, more focused modules?**
   _Cohesion score 0.02702702702702703 - nodes in this community are weakly interconnected._
-- **Why does `🐛 Resolução: Problema ao Adicionar Lembretes` connect `🐛 Resolução: Problema ao Adicionar Lembretes` to `00-INICIO.md`?**
-  _High betweenness centrality (0.009) - this node is a cross-community bridge._
+- **Why does `🗺️ Roadmap - Encomendas 3D` connect `🗺️ Roadmap - Encomendas 3D` to `00-INICIO.md`?**
+  _High betweenness centrality (0.005) - this node is a cross-community bridge._
 - **Should `_COMMUNITY__COMMUNITY_Community 12.md` be split into smaller, more focused modules?**
   _Cohesion score 0.02021728861596599 - nodes in this community are weakly interconnected._
-- **Why does `date-fns` connect `package.json` to `_COMMUNITY_AlertsBanner.tsx.md`?**
-  _High betweenness centrality (0.005) - this node is a cross-community bridge._
 - **Should `_COMMUNITY__COMMUNITY_Community 16.md` be split into smaller, more focused modules?**
   _Cohesion score 0.020697167755991286 - nodes in this community are weakly interconnected._
 - **Should `_COMMUNITY__COMMUNITY_Community 14.md` be split into smaller, more focused modules?**
   _Cohesion score 0.022391732283464565 - nodes in this community are weakly interconnected._
+- **Should `_COMMUNITY_Community 2.md` be split into smaller, more focused modules?**
+  _Cohesion score 0.025210084033613446 - nodes in this community are weakly interconnected._

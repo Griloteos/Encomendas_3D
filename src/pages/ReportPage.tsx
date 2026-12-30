@@ -39,7 +39,7 @@ export default function ReportPage() {
     return (
       <div className="min-h-screen bg-[#0f1117] flex items-center justify-center">
         <div className="text-center">
-          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-indigo-500 mx-auto mb-4"></div>
+          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-500 mx-auto mb-4"></div>
           <p className="text-[#c8cad3]">Gerando relatório...</p>
         </div>
       </div>
@@ -101,7 +101,7 @@ export default function ReportPage() {
             </button>
             <button
               onClick={handlePrint}
-              className="text-xs px-3 py-1.5 bg-indigo-600 hover:bg-indigo-700 text-white rounded-lg transition-colors"
+              className="text-xs px-3 py-1.5 bg-blue-600 hover:bg-blue-700 text-white rounded-lg transition-colors"
             >
               🖨️ Imprimir/PDF
             </button>
@@ -113,7 +113,7 @@ export default function ReportPage() {
         {/* Summary Cards */}
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
           <div className="bg-[#161822] border border-[#282a3a] rounded-xl p-4 text-center">
-            <div className="text-3xl font-bold text-indigo-400">{report.summary.totalOrders}</div>
+            <div className="text-3xl font-bold text-blue-400">{report.summary.totalOrders}</div>
             <div className="text-xs text-[#9ca0b0] uppercase mt-1">Pedidos Ativos</div>
           </div>
           <div className="bg-[#161822] border border-[#282a3a] rounded-xl p-4 text-center">
@@ -121,7 +121,7 @@ export default function ReportPage() {
             <div className="text-xs text-[#9ca0b0] uppercase mt-1">Pedidos Urgentes</div>
           </div>
           <div className="bg-[#161822] border border-[#282a3a] rounded-xl p-4 text-center">
-            <div className="text-3xl font-bold text-indigo-400">{report.summary.totalReminders}</div>
+            <div className="text-3xl font-bold text-blue-400">{report.summary.totalReminders}</div>
             <div className="text-xs text-[#9ca0b0] uppercase mt-1">Lembretes Ativos</div>
           </div>
           <div className="bg-[#161822] border border-[#282a3a] rounded-xl p-4 text-center">
