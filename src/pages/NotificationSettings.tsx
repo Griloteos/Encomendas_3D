@@ -50,7 +50,7 @@ export default function NotificationSettings() {
 
   return (
     <div className="min-h-screen bg-[#0f1117] text-[#c8cad3] pb-24">
-      <header className="bg-[#161822] border-b border-[#282a3a] sticky top-0 z-10 px-4 py-3">
+      <header className="bg-[#161822] border-b border-[#282a3a] lg:sticky lg:top-0 z-10 px-4 py-3">
         <div className="max-w-3xl mx-auto flex items-center justify-between">
           <div className="flex items-center gap-3">
             <button

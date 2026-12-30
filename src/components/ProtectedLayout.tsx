@@ -1,5 +1,6 @@
-import { Navigate, Outlet, useLocation } from 'react-router'
+import { Navigate, useLocation } from 'react-router'
 import { useAuth } from '../lib/auth'
+import AppLayout from './AppLayout'
 
 export default function ProtectedLayout() {
   const { session, loading } = useAuth()
@@ -17,5 +18,5 @@ export default function ProtectedLayout() {
     return <Navigate to="/login" state={{ from: location }} replace />
   }
 
-  return <Outlet />
+  return <AppLayout />
 }

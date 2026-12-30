@@ -21,6 +21,18 @@ Aplicativo web progressivo (PWA) de gestão de encomendas para lojas de impress�
 6. **Arquivos:** Fotos (compressão client-side para WebP, máx. 2, URLs assinadas) e arquivos `.3mf` (upload, download, fatiador com protocolos `bambustudio://`, `orcaslicer://`, `prusaslicer://`).
 7. **PWA e Push Diário:** Manifest, service worker customizado (`sw.ts`), Web Push subscriptions e Edge Function `daily-alerts`.
 8. **Deploy e Documentação:** Cloudflare Pages, variáveis de ambiente e README completo.
+9. **Central Inteligente (base):** menu lateral, nova página inicial (Início) e seção Central Inteligente com Calendário, Oportunidades, Tarefas e Campanhas — ver `docs/CENTRAL_INTELIGENTE.md`.
+
+---
+
+## Documentação
+
+| Documento | Conteúdo |
+|---|---|
+| [`docs/CENTRAL_INTELIGENTE.md`](docs/CENTRAL_INTELIGENTE.md) | Especificação completa da Central Inteligente: monitoramento, IA, tarefas, campanhas, autonomia e roadmap |
+| [`docs/ORCAMENTO_MODULO.md`](docs/ORCAMENTO_MODULO.md) | Módulo de orçamento e proposta comercial em PDF |
+| [`docs/IDEIAS_ESTRATEGICAS.md`](docs/IDEIAS_ESTRATEGICAS.md) | Ideias estratégicas e melhorias planejadas |
+| [`docs/BUG_LEMBRETES_RESOLUCAO.md`](docs/BUG_LEMBRETES_RESOLUCAO.md) | Pendência da migration de `reminders` no Supabase |
 
 ---
 

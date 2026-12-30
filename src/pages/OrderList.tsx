@@ -2,13 +2,10 @@ import { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router'
 import { getOrders } from '../lib/storage'
 import { type Order } from '../lib/supabase'
-import { useAuth } from '../lib/auth'
-import { subscribeUserToPush } from '../lib/push'
 import OrderCard from '../components/OrderCard'
 import AlertsBanner from '../components/AlertsBanner'
 
 export default function OrderList() {
-  const { signOut } = useAuth()
   const navigate = useNavigate()
   const [orders, setOrders] = useState<Order[]>([])
   const [loading, setLoading] = useState(true)
@@ -16,7 +13,6 @@ export default function OrderList() {
   const [activeTab, setActiveTab] = useState<'ativas' | 'arquivadas'>('ativas')
   const [statusFilter, setStatusFilter] = useState<string>('todos')
   const [searchQuery, setSearchQuery] = useState('')
-  const [pushLoading, setPushLoading] = useState(false)
 
   useEffect(() => {
     loadOrders()
@@ -31,18 +27,6 @@ export default function OrderList() {
       setError(err instanceof Error ? err.message : 'Erro ao carregar encomendas')
     } finally {
       setLoading(false)
-    }
-  }
-
-  async function handleEnablePush() {
-    try {
-      setPushLoading(true)
-      await subscribeUserToPush()
-      alert('Lembretes diários ativados com sucesso!')
-    } catch (err: unknown) {
-      alert(err instanceof Error ? err.message : 'Erro ao ativar lembretes')
-    } finally {
-      setPushLoading(false)
     }
   }
 
@@ -69,59 +53,13 @@ export default function OrderList() {
   return (
     <div className="min-h-screen bg-[#0f1117] text-[#c8cad3] pb-24">
       {/* Header */}
-      <header className="bg-[#161822] border-b border-[#282a3a] sticky top-0 z-10 px-4 py-3 flex items-center justify-between shadow-sm">
+      <header className="bg-[#161822] border-b border-[#282a3a] lg:sticky lg:top-0 z-10 px-4 py-3 flex items-center justify-between shadow-sm">
         <div className="flex items-center gap-3">
           <h1 className="text-xl font-bold text-white tracking-tight m-0">Encomendas 3D</h1>
         </div>
-        <div className="flex items-center gap-2">
-          <button
-            onClick={() => navigate('/orcamento')}
-            className="text-xs font-medium text-emerald-400 hover:text-emerald-300 px-2.5 py-1.5 rounded-lg bg-[#282a3a] border border-[#353849] transition-colors"
-            title="Calculadora e Orçamento Axiom 3D"
-          >
-            📐 Orçamento
-          </button>
-          <button
-            onClick={() => navigate('/relatorio')}
-            className="text-xs font-medium text-blue-400 hover:text-blue-300 px-2.5 py-1.5 rounded-lg bg-[#282a3a] border border-[#353849] transition-colors"
-            title="Ver relatório de pendências"
-          >
-            📋 Relatório
-          </button>
-          <button
-            onClick={handleEnablePush}
-            disabled={pushLoading}
-            className="text-xs font-medium text-blue-300 bg-blue-950/60 hover:bg-blue-900/60 px-2.5 py-1.5 rounded-lg border border-blue-800/50 transition-colors"
-            title="Ativar notificações push diárias às 08:00"
-          >
-            {pushLoading ? 'Ativando...' : '🔔 Push'}
-          </button>
-          <button
-            onClick={() => signOut()}
-            className="text-xs font-medium text-[#c8cad3] hover:text-white px-3 py-1.5 rounded-lg bg-[#282a3a] border border-[#353849] transition-colors"
-          >
-            Sair
-          </button>
-        </div>
       </header>
 
-      {/* Main Navigation Switcher (Encomendas / Lembretes) */}
       <div className="max-w-3xl mx-auto px-4 pt-4">
-        <div className="flex bg-[#161822] p-1 rounded-xl border border-[#282a3a]">
-          <button
-            onClick={() => navigate('/pedidos')}
-            className="flex-1 py-2 rounded-lg text-sm font-semibold bg-blue-600 text-white shadow-sm transition-all"
-          >
-            📦 Encomendas
-          </button>
-          <button
-            onClick={() => navigate('/lembretes')}
-            className="flex-1 py-2 rounded-lg text-sm font-semibold text-[#9ca0b0] hover:text-white transition-all"
-          >
-            📝 Lembretes ({orders.length > 0 ? '' : ''})
-          </button>
-        </div>
-
         {/* Sub-tabs (Ativas / Arquivadas) */}
         <div className="flex border-b border-[#282a3a] mt-4">
           <button

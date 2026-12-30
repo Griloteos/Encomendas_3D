@@ -95,7 +95,7 @@ export default function OrderDetail() {
   return (
     <div className="min-h-screen bg-[var(--color-surface-900)] text-[var(--color-surface-100)] pb-24">
       {/* Header */}
-      <header className="bg-[var(--color-surface-800)] border-b border-[var(--color-surface-600)] sticky top-0 z-10 px-4 py-3 flex items-center justify-between">
+      <header className="bg-[var(--color-surface-800)] border-b border-[var(--color-surface-600)] lg:sticky lg:top-0 z-10 px-4 py-3 flex items-center justify-between">
         <div className="flex items-center gap-3">
           <button
             onClick={() => navigate('/pedidos')}

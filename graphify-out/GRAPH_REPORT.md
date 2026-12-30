@@ -1,17 +1,17 @@
 # Graph Report - encomendas-3d  (2026-12-30)
 
 ## Corpus Check
-- 5228 files · ~353,300 words
+- 5238 files · ~364,258 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 4 file(s) not represented in the graph (top: (none) 2, .example 1, .canvas 1)
 
 ## Summary
-- 17400 nodes · 23828 edges · 1467 communities (992 shown, 475 thin omitted)
+- 17513 nodes · 24100 edges · 1423 communities (936 shown, 487 thin omitted)
 - Extraction: 100% EXTRACTED · 0% INFERRED · 0% AMBIGUOUS · INFERRED: 4 edges (avg confidence: 0.81)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `3933efe0`
+- Built from commit: `c35d7cb8`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -36,14 +36,14 @@
 - _COMMUNITY_agent-skillsREADME.md
 - _COMMUNITY__COMMUNITY_Community 30.md
 - _COMMUNITY__COMMUNITY_Community 32.md
-- OrderDetail.tsx
+- 00-INICIO.md
 - skill-lint-test.js_1.md
 - _COMMUNITY__COMMUNITY_Community 1.md
 - package.json.md
 - _COMMUNITY_run-evals.js_1.md
 - _COMMUNITY__COMMUNITY_Community 36.md
 - _COMMUNITY_validate-skills.js.md
-- storage.js.md
+- _COMMUNITY_storage.js.md
 - _COMMUNITY_Using agent-skills with GitHub Copilot CLI.md
 - skill-lint.js.md
 - _COMMUNITY_skill-lint-test.js.md
@@ -77,14 +77,14 @@
 - _COMMUNITY_🐛 Bugs Conhecidos.md
 - _COMMUNITY_package.json.md
 - _COMMUNITY_validate-artifact-paths.js.md
-- _COMMUNITY_Community 7.md
+- _COMMUNITY__COMMUNITY_Community 7.md
 - PhotoUpload.tsx
 - _COMMUNITY_Spec-Driven Development_1.md
 - _COMMUNITY__COMMUNITY_Community 41.md
 - _COMMUNITY__COMMUNITY_Community 43.md
 - _COMMUNITY__COMMUNITY_Community 13.md
 - _COMMUNITY__COMMUNITY_Community 2.md
-- OrderForm.tsx
+- OrderDetail.tsx
 - Hardening Controls
 - _COMMUNITY_📝 Template de Reunião.md
 - _COMMUNITY_Source-Driven Development.md
@@ -136,13 +136,13 @@
 - agent-skills.md
 - _COMMUNITY__COMMUNITY_Community 4.md
 - _COMMUNITY_react.md
-- _COMMUNITY_Community 21.md
+- Community 21.md
 - Context Engineering
 - _COMMUNITY_simplify-ignore hook.md
 - _COMMUNITY_sdd-cache-test.sh.md
 - _COMMUNITY_package.json_1.md
 - benchmark.js.md
-- _COMMUNITY__COMMUNITY_Community 7.md
+- central.ts
 - _COMMUNITY_marketplace.json.md
 - Git Workflow and Versioning
 - Optimization Patterns
@@ -181,7 +181,7 @@
 - Security and Hardening.md
 - Security and Hardening_1.md
 - _COMMUNITY_paginate().md
-- OrderDetail.tsx_1.md
+- validate-skills.js.md
 - Documentation and ADRs
 - Incremental Implementation
 - steps
@@ -223,14 +223,14 @@
 - Core Principles_2.md
 - The Five-Axis Review_1.md
 - Worked example Agent Teams for competing-hypothesis debugging.md
-- validate-commands-test.js_1.md
-- main.tsx_1.md
-- OrderForm.tsx.md
+- _COMMUNITY_validate-commands-test.js_1.md
+- Accessibility (WCAG 2.1 AA).md
+- 🧠 Central Inteligente — Documentação Completa
 - deleteOrder()_2.md
-- getOrderById()_2.md
-- updateOrder()_2.md
-- GramsFields()_1.md
-- delete3mf()_3.md
+- Frontend UI Engineering.md
+- Using agent-skills with GitHub Copilot CLI.md
+- Component Architecture.md
+- _COMMUNITY_storage.ts_1.md
 - deadline.ts_1.md
 - Writing Good Tests.md
 - Writing Good Tests_1.md
@@ -259,7 +259,7 @@
 - _COMMUNITY_Deprecation and Migration_1.md
 - _COMMUNITY_floor-guard-reference-test.js_1.md
 - _COMMUNITY_sdd-cache-pre.sh.md
-- _COMMUNITY_storage.ts_1.md
+- getPhotoUrl()_1_1.md
 - _COMMUNITY_webperf.md
 - Using Agent Skills
 - The Five Principles_1.md
@@ -289,7 +289,7 @@
 - Performance Optimization_1.md
 - Source-Driven Development_1.md
 - Community 0.md
-- Community 11.md
+- formatDateShort()_2.md
 - Community 12.md
 - Community 14.md
 - Community 15.md
@@ -450,7 +450,7 @@
 - Confusion Management.md
 - Confusion Management_1.md
 - Database.md
-- ModelFileUpload.tsx_1.md
+- Connections
 - test_ledger.py_1.md
 - 📊 Consequências.md
 - Constraint-Driven Development.md
@@ -484,7 +484,7 @@
 - The DevTools Debugging Workflow_2.md
 - The DevTools Debugging Workflow_3.md
 - Frontend UI Engineering_1.md
-- ModelFileUpload()_1.md
+- handleOpenInSlicer().md
 - Getting Started with agent-skills.md
 - 🆘 Troubleshooting.md
 - TypeScript Interface Patterns.md
@@ -513,7 +513,7 @@
 - Encomendas 3D - PWA para Android + Computador
 - 🏠 Sistema de Encomendas 3D - Início
 - _COMMUNITY_🐛 Resolução Problema ao Adicionar Lembretes.md
-- _COMMUNITY_validate-commands-test.js_1.md
+- keywords.md
 - agent-skillsskillsidea-refinescriptsidea-refine.sh_2.md
 - _COMMUNITY_Performance Checklist.md
 - api-inventory.md
@@ -548,24 +548,24 @@
 - _COMMUNITY_tasksplan.md
 - _COMMUNITY_test-driven-development-ecosystemREADME.md
 - _COMMUNITY_time-pressure.md
-- ModelFileUpload
+- ModelFileUpload.tsx
 - Ideation Frameworks Reference
 - ADR Template_2.md
 - 🔬 Investigação Realizada.md
 - Process_3.md
 - Process_2.md
-- How agent-skills compares.md
+- name_4_1.md
 - Accessibility Checklist.md
 - { after, before, test }_1.md
 - Agent Skills.md
 - Idea Refine.md
-- Using agent-skills with Cursor.md
+- react-router-dom_1.md
 - ⚖️ Alternativas Consideradas.md
 - API Documentation.md
 - API Documentation_1.md
 - 📚 Referências e Links.md
 - Apply entries to a starting balance and return the result. Entries are (kind,…_1.md
-- assert_10_1.md
+- typescript_1.md
 - assert_9_1.md
 - assert_eq()_1_1.md
 - assert_eq()_2.md
@@ -597,11 +597,11 @@
 - 🚀 Como Usar_1.md
 - compilerOptions_1_1.md
 - Component Architecture_1.md
-- How to decide what to use.md
-- OrderStatus_1.md
+- Recommended Configuration.md
+- Lifecycle Workflows.md
 - statusColors_1.md
-- removeColor()_1.md
-- updateColorField()_1.md
+- _asyncOptionalChain().md
+- format.ts_2.md
 - tsBuildInfoFile_1.md
 - createOrder()_1_1.md
 - createReminder()_2.md
@@ -620,26 +620,26 @@
 - upload3mf()_1_1.md
 - handleDelete()_1_1.md
 - loadReminders()_1.md
-- fs_5_1.md
-- makeSandbox()_4.md
-- os_2_1.md
-- path_5_1.md
-- run()_5.md
-- sandboxes_1_1.md
-- SKILL_LINT_1.md
-- { spawnSync }_1_1.md
-- VALIDATOR_3.md
-- description_2.md
+- getOrders()_4.md
+- loadOrdersList()_2.md
+- toggleComplete()_2.md
+- copilot-cli-setup.md
+- storage.js.md
+- Using agent-skills with GitHub Copilot.md
+- AlertsBanner.tsx
+- Community 20
+- Community 21
+- storage.js
 - license_2.md
-- main.md
+- 2. Monitoramento automático de oportunidades
 - oxlint_1.md
 - private_2_1.md
 - tailwindcss_1.md
-- type.md
+- 3. Gerenciador automático de tarefas
 - @typesnode_1.md
 - @typesreact_1.md
 - @typesreact-dom_1.md
-- version_1.md
+- 6. Arquitetura técnica
 - editConstraints()_1.md
 - fs_4_1.md
 - os_1_1.md
@@ -649,9 +649,9 @@
 - plugins_1.md
 - sandboxes_5.md
 - { spawnSync }_6.md
-- formatFileSize()_2.md
-- handleFileChange()_1_1.md
-- handleSlicerChange()_1.md
+- formatFileSize
+- 8. Regras de autonomia da IA
+- Connections
 - oxlint_2.md
 - @tailwindcssvite_2.md
 - @typesnode_2.md
@@ -700,7 +700,7 @@
 - sw.ts_1.md
 - Essential Checks.md
 - 🎯 Contexto.md
-- Path A  Greenfield full lifecycle from day one.md
+- 5. Inteligência para escolher o que vale a pena vender
 - Orchestration Patterns.md
 - The Test Pyramid.md
 - The Test Pyramid_1.md
@@ -714,11 +714,11 @@
 - Idea Refine_1.md
 - Installation.md
 - Interview Me.md
-- What Cursor supports today.md
+- agent-skillsskillsfrontend-ui-engineeringSKILL.md
 - ReOrder Keep Your Regulars Ordering Direct.md
 - ReOrder Keep Your Regulars Ordering Direct_1.md
 - Observability and Instrumentation_1.md
-- Path B  Brownfield incremental, verification-first.md
+- createReminder().md
 - Planning and Task Breakdown.md
 - Spec and task artifacts.md
 - The Process_3.md
@@ -753,8 +753,8 @@
 - ColorPicker
 - 6. Alerting.md
 - 6. Alerting_1.md
-- addColor()_2.md
-- addColorStop()_2.md
+- delete3mf()_1.md
+- deleteOrder()_1.md
 - agent-skillsskillsidea-refineexamples.md
 - agent-skillsskillsperformance-optimizationSKILL.md
 - agent-skillsskillssecurity-and-hardeningSKILL.md
@@ -766,7 +766,7 @@
 - ApplyEntriesTest_2.md
 - Security Checklist.md
 - block_hash()_3.md
-- browser-image-compression_2.md
+- deletePhoto()_1.md
 - Button.md
 - ci-cd-and-automationpackage.json.md
 - ci-cd-and-automationpackage.json_1.md
@@ -777,12 +777,12 @@
 - code-review-stays-quiet/graders/not-fired.md
 - code-review-stays-quiet/prompt.md
 - code-simplify.md
-- Color_2.md
-- COLOR_PALETTE_1.md
-- ColorPicker.tsx_1.md
-- ColorPickerProps_2.md
+- deleteReminder().md
+- getOrderById().md
+- getOrders().md
+- getReminderById().md
 - colorStyles_2.md
-- ColorSwatches.tsx_1.md
+- getReminders()_1.md
 - commands/plan.md
 - commands/test.md
 - commitFile()_2.md
@@ -802,50 +802,50 @@
 - formatBRL()_3.md
 - formatDate()_3.md
 - formatWhatsappForDisplay()_3.md
-- formatWhatsappInput()_2.md
-- handleWhatsappClick()_2.md
-- loadOrder()_3.md
+- getSigned3mfUrl()_1.md
+- Overview_44.md
+- Red Flags_42.md
 - OrderCard.tsx_2.md
-- OrderDetail()_2.md
-- OrderDetail.tsx_2.md
-- OrderForm()_2.md
-- isDarkColor()_2.md
-- isValidHex()_2.md
-- normalizeHex()_2.md
-- react-colorful.md
+- See Also_14.md
+- State Management.md
+- updateOrder().md
+- updateReminder().md
+- upload3mf()_1.md
+- Connections
+- Connections
 - OrderCard()_2.md
 - ReminderForm()_2.md
 - createReminder()_4.md
-- deleteReminder()_4.md
+- _COMMUNITY__COMMUNITY_Community 5.md
 - lint_1.md
-- getReminderById()_4.md
-- getReminders()_4.md
+- Usage.md
+- Verification_41.md
 - handleConvertToProjectNote()_2.md
 - handleSubmit()_6.md
-- loadReminder()_2.md
-- ReminderCategory_2.md
-- ReminderForm.tsx_1.md
-- ReminderList.tsx_1.md
-- updateReminder()_4.md
+- What you get, and what you don't.md
+- When to Use_41.md
+- Connections
+- Connections
+- Connections
 - private.md
-- validate-commands-test.js_2.md
-- writeClaudeCommand()_2.md
-- writeFile()_4.md
-- writeMatchingCommands()_2.md
-- writeTomlCommand()_2.md
+- Connections
+- handleDownload
+- handleRemove
+- handleSubmit
+- Login().md
 - scripts.md
 - test_3.md
 - dot-oxlintrc.json_1.md
 - floor-guard-reference-test.js_2.md
 - git()_2.md
 - reactrules-of-hooks_1.md
-- getSigned3mfUrl()_4.md
-- handleDownload()_2.md
-- handleOpenInSlicer()_2.md
-- ModelFileUpload()_2.md
+- Connections
+- Connections
+- handleOpenInSlicer
+- ModelFileUpload
 - $schema.md
-- storage.ts_2.md
-- upload3mf()_4.md
+- ModelFileUpload().md
+- Connections
 - DeadlineTagProps_2.md
 - Order_2.md
 - OrderCardProps_2.md
@@ -860,10 +860,8 @@
 - hash_cmd()_3.md
 - simplify-ignore.sh_2.md
 - simplify-ignore.sh script_2.md
-- deletePhoto()_4.md
-- getSignedPhotoUrl()_4.md
-- handleRemove()_4.md
-- PhotoThumb()_2.md
+- ModelFileUploadProps
+- ProtectedLayout.tsx
 - dot-test_applies_a_single_credit()_2.md
 - dot-test_applies_multiple_credits_in_order()_2.md
 - test_ledger.py_2.md
@@ -908,7 +906,6 @@
 - Example 2 Feature Idea Within an Existing Product (Codebase-Aware)_1.md
 - Example 3 ProcessWorkflow Idea (Non-Product).md
 - Example 3 ProcessWorkflow Idea (Non-Product)_1.md
-- How agents should use skills.md
 - tsconfig.app.json_2.md
 - tsconfig.node.json_2.md
 - Measurement Commands.md
@@ -922,7 +919,6 @@
 - .oxlintrc.json
 - Accessibility Checklist
 - Agent Skills
-- agent-skills/README.md
 - API and Interface Design
 - App.tsx
 - Browser Testing with DevTools
@@ -943,13 +939,10 @@
 - _COMMUNITY_Community 17.md
 - _COMMUNITY_Community 19.md
 - _COMMUNITY_Community 28.md
-- _COMMUNITY_Community 30.md
-- _COMMUNITY_Community 32.md
 - _COMMUNITY_Community 36.md
 - _COMMUNITY_Community 37.md
 - _COMMUNITY_Community 3.md
 - _COMMUNITY_Community 41.md
-- _COMMUNITY_Community 5.md
 - _COMMUNITY_Community 7.md
 - _COMMUNITY_Community 9.md
 - compilerOptions_1.md
@@ -964,14 +957,12 @@
 - Getting Started with agent-skills
 - Git Workflow and Versioning
 - Hardening Controls
-- How agent-skills compares
 - Idea Refine
 - Incremental Implementation
 - Interview Me
 - lintSkillContent().md
 - loadCommands().md
-- ModelFileUpload.tsx
-- NotificationService.js
+- NotificationService.js.md
 - OpenCode Setup
 - Optimization Patterns
 - package.json
@@ -980,7 +971,6 @@
 - Planning and Task Breakdown
 - Process
 - push.js.md
-- ref_node_fs
 - 🐛 Resolução: Problema ao Adicionar Lembretes
 - 🗺️ Roadmap - Encomendas 3D
 - run-evals.js
@@ -994,7 +984,6 @@
 - storage.ts
 - subscribeUserToPush()_1.md
 - Test-Driven Development
-- Using agent-skills with Cursor
 - Using agent-skills with GitHub Copilot CLI
 - validate-commands-test.js.md
 - validate-reference-links.js.md
@@ -1018,7 +1007,6 @@
 - 6. Honouring an Idempotency Key.md
 - 6. Honouring an Idempotency Key_1.md
 - Accessibility Verification with DevTools_1.md
-- Add as the project grows.md
 - agent-skillsskillscode-review-and-qualitySKILL.md
 - agent-skillsskillscode-simplificationSKILL.md
 - agent-skillsskillsobservability-and-instrumentationSKILL.md
@@ -1026,9 +1014,7 @@
 - allowImportingTsExtensions_3.md
 - allowImportingTsExtensions_4.md
 - 🔗 Arquivos Relacionados.md
-- At a glance.md
 - Authorization.md
-- Brownfield anti-patterns.md
 - Change Descriptions.md
 - Change Sizing.md
 - Change Sizing_1.md
@@ -1036,9 +1022,7 @@
 - Change Summaries_1.md
 - Changelog Maintenance.md
 - Changelog Maintenance_1.md
-- Checklist (new project).md
 - CI Optimization_1.md
-- Combining them.md
 - Commands.md
 - Common Rationalizations.md
 - Common Rationalizations_1.md
@@ -1082,11 +1066,9 @@
 - Cost expectation.md
 - Cross-Skill References.md
 - Data Protection.md
-- Day 0  Define before you build.md
 - Dead Code Hygiene.md
 - Dead Code Hygiene_1.md
 - Define - Clarify what to build.md
-- definition-of-done.md
 - Dependency Discipline.md
 - Dependency Discipline_1.md
 - description_6.md
@@ -1122,7 +1104,6 @@
 - File Location.md
 - Fonts.md
 - Forms.md
-- Greenfield anti-patterns.md
 - Handling Disagreements.md
 - Handling Disagreements_1.md
 - Honesty in Review.md
@@ -1177,10 +1158,8 @@
 - noUnusedLocals_4.md
 - noUnusedParameters_3.md
 - noUnusedParameters_4.md
-- observability-checklist.md
 - Open Questions.md
 - Open Questions_1.md
-- Other hosts.md
 - Output_1.md
 - Output_2.md
 - Output_3.md
@@ -1216,10 +1195,7 @@
 - OWASP Top 10 Quick Reference.md
 - Parallelization Opportunities.md
 - Performance_1.md
-- performance-checklist.md
 - Personal data and privacy.md
-- Phase 2  Tests before change.md
-- Phase 4  Pay down, deprecate, observe.md
 - Plan - Break it down.md
 - Plan Document Template.md
 - Plan Document Template_1.md
@@ -1239,7 +1215,6 @@
 - README Structure_1.md
 - Recommended Direction.md
 - Recommended Direction_1.md
-- Recommended project layout.md
 - 📚 Recursos Adicionais.md
 - Red Flags_13.md
 - Red Flags_14.md
@@ -1285,7 +1260,6 @@
 - See Also_2.md
 - See Also_3.md
 - See Also_4.md
-- See also_5.md
 - See Also_6.md
 - See Also_7.md
 - See Also_8.md
@@ -1294,8 +1268,6 @@
 - skipLibCheck_3.md
 - skipLibCheck_4.md
 - { slugify }
-- Solo vs. team.md
-- Sources.md
 - State Management_1.md
 - Step 1 Hypothesize, with a confidence number_1.md
 - Step 1 Reproduce.md
@@ -1345,11 +1317,8 @@
 - The Save Point Pattern.md
 - The Save Point Pattern_1.md
 - The scenario.md
-- The shared frontier (true of all three).md
 - The Stop-the-Line Rule_1.md
-- Then weight what you actually care about.md
 - Threat Modeling (Start Here).md
-- Troubleshooting_1.md
 - tsBuildInfoFile_4.md
 - types_3.md
 - types_4.md
@@ -1394,7 +1363,6 @@
 - Visual.md
 - 📊 Visão Geral.md
 - vite_4.md
-- What not to do.md
 - When to clean up.md
 - When to Use.md
 - When to Use_1.md
@@ -1450,7 +1418,6 @@
 - AlertsBanner.tsx.md
 - AlertsBannerProps.md
 - ARIA Roles
-- browser-image-compression.md
 - _COMMUNITY_Community 17.md
 - _COMMUNITY_Community 33.md
 - _COMMUNITY_Community 35.md
@@ -1459,19 +1426,10 @@
 - Connections
 - Connections
 - Connections
-- Connections
-- Connections
-- Connections
-- Connections
-- Connections
 - DeadlineTag
-- deletePhoto().md
 - extract_header
 - extract_header().md
 - getDeadlineInfo().md
-- getSignedPhotoUrl().md
-- handleFileChange().md
-- handleFileChange
 - Live Query (requires Dataview plugin)
 - Members
 - Order.md
@@ -1480,45 +1438,43 @@
 - reactonly-export-components.md
 - reactrules-of-hooks.md
 - rules
-- uploadPhoto().md
-- uploadPhoto
 
 ## God Nodes (most connected - your core abstractions)
-1. `compilerOptions` - 18 edges
-2. `react` - 17 edges
-3. `ModelFileUpload()` - 15 edges
-4. `OrderDetail()` - 15 edges
-5. `OrderForm()` - 15 edges
-6. `compilerOptions` - 15 edges
-7. `ReminderList()` - 14 edges
-8. `App()` - 14 edges
-9. `getOrders()` - 12 edges
-10. `ReportPage()` - 11 edges
+1. `react` - 24 edges
+2. `App()` - 20 edges
+3. `compilerOptions` - 18 edges
+4. `TasksPage()` - 16 edges
+5. `OrderDetail()` - 15 edges
+6. `OrderForm()` - 15 edges
+7. `CampaignsPage()` - 15 edges
+8. `ModelFileUpload()` - 15 edges
+9. `getOrders()` - 15 edges
+10. `compilerOptions` - 15 edges
 
 ## Surprising Connections (you probably didn't know these)
-- `handleStatusChange()` --calls--> `updateOrder()`  [EXTRACTED]
-  src/pages/OrderDetail.tsx → src/lib/storage.ts
-- `AlertsBannerProps` --references--> `Order`  [EXTRACTED]
-  src/components/AlertsBanner.tsx → src/lib/supabase.ts
-- `OrderList()` --calls--> `AlertsBanner()`  [EXTRACTED]
-  src/pages/OrderList.tsx → src/components/AlertsBanner.tsx
-- `ColorPickerProps` --references--> `Color`  [EXTRACTED]
-  src/components/ColorPicker.tsx → src/lib/supabase.ts
-- `ColorPicker()` --calls--> `getContrastColor()`  [EXTRACTED]
-  src/components/ColorPicker.tsx → src/components/ColorSwatches.tsx
+- `App()` --calls--> `BudgetPage()`  [EXTRACTED]
+  src/App.tsx → src/pages/BudgetPage.tsx
+- `App()` --calls--> `CalendarPage()`  [EXTRACTED]
+  src/App.tsx → src/pages/central/CalendarPage.tsx
+- `App()` --calls--> `CampaignsPage()`  [EXTRACTED]
+  src/App.tsx → src/pages/central/CampaignsPage.tsx
+- `App()` --calls--> `CentralOverview()`  [EXTRACTED]
+  src/App.tsx → src/pages/central/CentralOverview.tsx
+- `App()` --calls--> `OpportunitiesPage()`  [EXTRACTED]
+  src/App.tsx → src/pages/central/OpportunitiesPage.tsx
 
 ## Import Cycles
 - None detected.
 
-## Communities (1467 total, 475 thin omitted)
+## Communities (1423 total, 487 thin omitted)
 
 ### Community 0 - "App.tsx"
-Cohesion: 0.03
-Nodes (91): App(), Connections, App.tsx, Connections, auth.tsx, Connections, AuthContext, Connections (+83 more)
+Cohesion: 0.04
+Nodes (72): App(), Connections, App.tsx, Connections, auth.tsx, Connections, AuthContext, Connections (+64 more)
 
 ### Community 1 - "_COMMUNITY__COMMUNITY_Community 12.md"
 Cohesion: 0.02
-Nodes (95): App().md, Connections, App(), Connections, App.tsx.md, Connections, App.tsx, Connections (+87 more)
+Nodes (83): App().md, Connections, App(), Connections, App.tsx.md, Connections, App.tsx, Connections (+75 more)
 
 ### Community 2 - "_COMMUNITY__COMMUNITY_Community 16.md"
 Cohesion: 0.02
@@ -1534,11 +1490,11 @@ Nodes (73): buildCorpus().md, Connections, buildCorpus(), Connections, Connectio
 
 ### Community 5 - "run-evals.js_2.md"
 Cohesion: 0.03
-Nodes (74): buildCorpus(), Connections, CASES_DIR, Connections, clearGradingSlot(), Connections, Connections, cosine() (+66 more)
+Nodes (68): buildCorpus(), Connections, CASES_DIR, Connections, clearGradingSlot(), Connections, Connections, cosine() (+60 more)
 
 ### Community 6 - "storage.ts"
 Cohesion: 0.03
-Nodes (72): categoryColors, Connections, checkAndSendScheduledNotifications(), Connections, collectPendingItems(), Connections, Connections, createReminder() (+64 more)
+Nodes (84): browser-image-compression, Connections, categoryColors, Connections, Connections, createReminder(), Connections, deleteOrder() (+76 more)
 
 ### Community 7 - "_COMMUNITY_Community 0.md"
 Cohesion: 0.03
@@ -1546,7 +1502,7 @@ Nodes (72): Connections, Connections, Connections, Connections, Connections, Con
 
 ### Community 8 - "skill-lint-test.js.md"
 Cohesion: 0.03
-Nodes (73): { afterEach, test }, Connections, assert, Connections, Connections to other communities, Live Query (requires Dataview plugin), Members, Top bridge nodes (+65 more)
+Nodes (60): { afterEach, test }, Connections, assert, Connections, Connections to other communities, Live Query (requires Dataview plugin), Members, ref_node_fs (+52 more)
 
 ### Community 9 - "_COMMUNITY_OrderForm.tsx.md"
 Cohesion: 0.03
@@ -1561,16 +1517,16 @@ Cohesion: 0.03
 Nodes (57): assert_13.md, Connections, assert, Connections, Connections to other communities, Live Query (requires Dataview plugin), Members, run-evals-test.js.md (+49 more)
 
 ### Community 12 - "_COMMUNITY__COMMUNITY_Community 5.md"
-Cohesion: 0.04
-Nodes (50): categoryColors, Connections, Connections, Connections, Connections, Connections, Connections, Connections (+42 more)
+Cohesion: 0.07
+Nodes (25): Connections, Connections, createReminder()_1.md, Connections, deleteReminder()_1.md, Connections, getOrders()_1.md, Connections (+17 more)
 
 ### Community 13 - "_COMMUNITY__COMMUNITY_Community 0.md"
 Cohesion: 0.03
 Nodes (53): AGENTS_DIR.md, Connections, AGENTS_DIR, Connections, _COMMUNITY_Community 0.md, Connections to other communities, Live Query (requires Dataview plugin), Members (+45 more)
 
 ### Community 14 - "_COMMUNITY_Frontend UI Engineering.md"
-Cohesion: 0.03
-Nodes (50): Accessibility (WCAG 2.1 AA), Connections, agent-skills/skills/frontend-ui-engineering/SKILL.md, Connections, ARIA Labels, Connections, Avoid the AI Aesthetic, Connections (+42 more)
+Cohesion: 0.13
+Nodes (12): Avoid the AI Aesthetic, Connections, Color, Connections, Connections, Design System Adherence, Connections, Reference-led UI quality (+4 more)
 
 ### Community 15 - "_COMMUNITY_skill-lint.js_1.md"
 Cohesion: 0.03
@@ -1581,20 +1537,20 @@ Cohesion: 0.05
 Nodes (49): checkAndSendScheduledNotifications(), Connections, collectPendingItems(), Connections, Connections to other communities, Live Query (requires Dataview plugin), Members, NotificationService.ts (+41 more)
 
 ### Community 17 - "_COMMUNITY_agent-skillsREADME.md"
-Cohesion: 0.04
-Nodes (29): Connections, Adding or changing a skill, Connections, Connections, agent-skills/README.md, Connections, agents.md, Connections (+21 more)
+Cohesion: 0.03
+Nodes (39): Connections, Adding or changing a skill, Connections, Connections, agent-skills/README.md, Connections, agents.md, Connections (+31 more)
 
 ### Community 18 - "_COMMUNITY__COMMUNITY_Community 30.md"
-Cohesion: 0.04
-Nodes (41): Community 30, Connections, Connections, Connections, Connections, Connections, Connections, Connections (+33 more)
+Cohesion: 0.03
+Nodes (46): Community 30, Connections, Connections, _COMMUNITY_Community 30.md, Connections to other communities, Live Query (requires Dataview plugin), Members, Top bridge nodes (+38 more)
 
 ### Community 19 - "_COMMUNITY__COMMUNITY_Community 32.md"
-Cohesion: 0.04
-Nodes (42): Community 32, Connections, Connections, Connections, Connections, Connections, Connections, Connections (+34 more)
+Cohesion: 0.03
+Nodes (47): Community 32, Connections, Connections, _COMMUNITY_Community 32.md, Connections to other communities, Live Query (requires Dataview plugin), Members, Top bridge nodes (+39 more)
 
-### Community 20 - "OrderDetail.tsx"
-Cohesion: 0.05
-Nodes (51): Connections to other communities, Live Query (requires Dataview plugin), Members, OrderDetail.tsx, Top bridge nodes, Connections, deleteOrder(), Connections (+43 more)
+### Community 20 - "00-INICIO.md"
+Cohesion: 0.04
+Nodes (37): Connections to other communities, Live Query (requires Dataview plugin), Members, OrderDetail.tsx, Top bridge nodes, Connections, formatBRL(), Connections (+29 more)
 
 ### Community 21 - "skill-lint-test.js_1.md"
 Cohesion: 0.04
@@ -1617,16 +1573,16 @@ Cohesion: 0.04
 Nodes (38): build, Connections, Community 36, Connections, Connections, Connections, Connections, Connections (+30 more)
 
 ### Community 26 - "_COMMUNITY_validate-skills.js.md"
-Cohesion: 0.04
-Nodes (43): AGENTS_DIR, Connections, ARTIFACT_ALLOWLIST, Connections, Connections to other communities, Live Query (requires Dataview plugin), Members, Top bridge nodes (+35 more)
+Cohesion: 0.05
+Nodes (33): AGENTS_DIR, Connections, ARTIFACT_ALLOWLIST, Connections, Connections to other communities, Live Query (requires Dataview plugin), Members, Top bridge nodes (+25 more)
 
-### Community 27 - "storage.js.md"
-Cohesion: 0.04
-Nodes (43): _asyncOptionalChain(), Connections, Connections to other communities, Live Query (requires Dataview plugin), Members, storage.js, Top bridge nodes, Connections (+35 more)
+### Community 27 - "_COMMUNITY_storage.js.md"
+Cohesion: 0.29
+Nodes (4): Connections, createOrder(), Connections, getSignedPhotoUrl()
 
 ### Community 28 - "_COMMUNITY_Using agent-skills with GitHub Copilot CLI.md"
-Cohesion: 0.04
-Nodes (38): Agent Personas (*.agent.md), Connections, Connections, Connections, Copilot Instructions, Connections, Connections, Custom Instructions (User Level) (+30 more)
+Cohesion: 0.19
+Nodes (8): Agent Personas (*.agent.md), Connections, Connections, Copilot Instructions, Connections, Custom Instructions (User Level), Connections, Setup
 
 ### Community 29 - "skill-lint.js.md"
 Cohesion: 0.05
@@ -1634,15 +1590,15 @@ Nodes (41): Connections to other communities, Live Query (requires Dataview plug
 
 ### Community 30 - "_COMMUNITY_skill-lint-test.js.md"
 Cohesion: 0.04
-Nodes (39): assert, Connections, Connections to other communities, Live Query (requires Dataview plugin), Members, skill-lint-test.js, Top bridge nodes, Connections (+31 more)
+Nodes (36): assert, Connections, Connections, FENCE_KNOWN, Connections, fmLines(), Connections, fs (+28 more)
 
 ### Community 31 - "_COMMUNITY_supabase.md"
-Cohesion: 0.04
-Nodes (38): auth.tsx.md, Connections, auth.tsx, Connections, AuthContext.md, Connections, AuthContext, Connections (+30 more)
+Cohesion: 0.05
+Nodes (33): auth.tsx.md, Connections, auth.tsx, Connections, AuthContext.md, Connections, AuthContext, Connections (+25 more)
 
 ### Community 32 - "_COMMUNITY_AlertsBanner.tsx.md"
-Cohesion: 0.06
-Nodes (37): AlertsBanner(), Connections, AlertsBanner.tsx, Connections, AlertsBannerProps, Connections, colorStyles, Connections (+29 more)
+Cohesion: 0.04
+Nodes (68): AlertsBanner(), Connections, AlertsBanner.tsx, Connections, AlertsBannerProps, Connections, colorStyles, Connections (+60 more)
 
 ### Community 33 - "run-evals-test.js_1.md"
 Cohesion: 0.05
@@ -1654,11 +1610,11 @@ Nodes (30): Connections, Connections, Connections, Connections, Connections, Con
 
 ### Community 35 - "package.json"
 Cohesion: 0.05
-Nodes (50): Connections, author, dependencies, browser-image-compression@^2.0.2, date-fns@^4.4.0, react@^19.2.8, react-colorful@^5.8.1, react-dom@^19.2.8 (+42 more)
+Nodes (50): author, dependencies, browser-image-compression@^2.0.2, date-fns@^4.4.0, react@^19.2.8, react-colorful@^5.8.1, react-dom@^19.2.8, react-router-dom@^7.18.4 (+42 more)
 
 ### Community 36 - "_COMMUNITY_ref_fs.md"
 Cohesion: 0.05
-Nodes (30): Connections to other communities, Live Query (requires Dataview plugin), Members, ref_fs.md, Top bridge nodes, Connections, Connections, Connections (+22 more)
+Nodes (31): Connections to other communities, Live Query (requires Dataview plugin), Members, ref_fs.md, Top bridge nodes, Connections, Connections, Connections (+23 more)
 
 ### Community 37 - "_COMMUNITY_dbg()_1.md"
 Cohesion: 0.05
@@ -1681,12 +1637,12 @@ Cohesion: 0.05
 Nodes (35): Adding a Host Guide, Connections, Adding a New Skill, Connections, Before proposing a new skill, Connections, Connections to other communities, Contributing to Agent Skills (+27 more)
 
 ### Community 42 - "_COMMUNITY_floor-guard-reference-test.js.md"
-Cohesion: 0.04
-Nodes (35): { after, before, test }, Connections, assert, Connections, cases, Connections, commitFile(), Connections (+27 more)
+Cohesion: 0.05
+Nodes (37): { after, before, test }, Connections, assert, Connections, cases, Connections, commitFile(), Connections (+29 more)
 
 ### Community 43 - "_COMMUNITY_validate-commands-test.js.md"
-Cohesion: 0.04
-Nodes (35): { afterEach, test }, Connections, assert, Connections, Connections to other communities, Live Query (requires Dataview plugin), Members, Top bridge nodes (+27 more)
+Cohesion: 0.05
+Nodes (37): { afterEach, test }, Connections, assert, Connections, Connections to other communities, Live Query (requires Dataview plugin), Members, Top bridge nodes (+29 more)
 
 ### Community 44 - "_COMMUNITY_config-parser.test.js_1.md"
 Cohesion: 0.05
@@ -1705,8 +1661,8 @@ Cohesion: 0.05
 Nodes (33): assert, Connections, assert_7.md, Connections, Connections to other communities, Live Query (requires Dataview plugin), Members, split.test.js.md (+25 more)
 
 ### Community 48 - "_COMMUNITY_run-evals-test.js.md"
-Cohesion: 0.04
-Nodes (35): assert, Connections, behavioralEval(), Connections, Connections to other communities, Live Query (requires Dataview plugin), Members, run-evals-test.js (+27 more)
+Cohesion: 0.05
+Nodes (37): assert, Connections, behavioralEval(), Connections, Connections to other communities, Live Query (requires Dataview plugin), Members, run-evals-test.js (+29 more)
 
 ### Community 49 - "_COMMUNITY_runBehavioral().md"
 Cohesion: 0.05
@@ -1721,8 +1677,8 @@ Cohesion: 0.05
 Nodes (35): Connections to other communities, Live Query (requires Dataview plugin), Members, slug.test.js.md, Top bridge nodes, Connections, Connections, Connections (+27 more)
 
 ### Community 52 - "00-INICIO.md"
-Cohesion: 0.05
-Nodes (29): Connections to other communities, Live Query (requires Dataview plugin), Members, OrderList.tsx, Top bridge nodes, Connections, handleEnablePush(), Connections (+21 more)
+Cohesion: 0.08
+Nodes (21): Connections to other communities, Live Query (requires Dataview plugin), Members, OrderList.tsx, Top bridge nodes, Connections, handleEnablePush(), Connections (+13 more)
 
 ### Community 53 - "_COMMUNITY_Using Agent Skills_1.md"
 Cohesion: 0.05
@@ -1750,19 +1706,19 @@ Nodes (33): 🟢 Baixos, Connections, 🐛 Bugs Conhecidos, Connections, 🐛 Bu
 
 ### Community 59 - "_COMMUNITY_package.json.md"
 Cohesion: 0.05
-Nodes (30): Connections to other communities, Live Query (requires Dataview plugin), Members, package.json.md, Top bridge nodes, Connections, Connections, Connections (+22 more)
+Nodes (29): Connections to other communities, Live Query (requires Dataview plugin), Members, package.json.md, Top bridge nodes, Connections, Connections, Connections (+21 more)
 
 ### Community 60 - "_COMMUNITY_validate-artifact-paths.js.md"
 Cohesion: 0.05
 Nodes (32): Connections to other communities, Live Query (requires Dataview plugin), Members, Top bridge nodes, validate-artifact-paths.js.md, Connections, Connections, Connections (+24 more)
 
-### Community 61 - "_COMMUNITY_Community 7.md"
-Cohesion: 0.07
-Nodes (25): addColor().md, Connections, addColorStop().md, Connections, Color.md, Connections, Connections, ColorPicker().md (+17 more)
+### Community 61 - "_COMMUNITY__COMMUNITY_Community 7.md"
+Cohesion: 0.02
+Nodes (95): addColor().md, Connections, addColor(), Connections, addColorStop().md, Connections, addColorStop(), Connections (+87 more)
 
 ### Community 62 - "PhotoUpload.tsx"
-Cohesion: 0.07
-Nodes (33): browser-image-compression, Connections, Connections to other communities, Live Query (requires Dataview plugin), Members, PhotoUpload.tsx, Top bridge nodes, Connections (+25 more)
+Cohesion: 0.40
+Nodes (5): Connections to other communities, Live Query (requires Dataview plugin), Members, PhotoUpload.tsx, Top bridge nodes
 
 ### Community 63 - "_COMMUNITY_Spec-Driven Development_1.md"
 Cohesion: 0.06
@@ -1777,16 +1733,16 @@ Cohesion: 0.06
 Nodes (27): Community 43, Connections, Connections, _COMMUNITY_Community 43.md, Live Query (requires Dataview plugin), Members, Connections, Connections (+19 more)
 
 ### Community 66 - "_COMMUNITY__COMMUNITY_Community 13.md"
-Cohesion: 0.06
-Nodes (30): Connections, Connections, Connections, Connections, Connections, Connections, Connections, Connections (+22 more)
+Cohesion: 0.02
+Nodes (91): Connections, Connections, Connections, Connections, Connections, Connections, Connections, Connections (+83 more)
 
 ### Community 67 - "_COMMUNITY__COMMUNITY_Community 2.md"
 Cohesion: 0.05
 Nodes (29): CASES_DIR, Connections, Connections, _COMMUNITY_Community 2.md, Connections to other communities, Live Query (requires Dataview plugin), Members, Top bridge nodes (+21 more)
 
-### Community 68 - "OrderForm.tsx"
-Cohesion: 0.09
-Nodes (38): Connections, react.md, @supabase/supabase-js@^2.117.3, @supabase/supabase-js, GramsFields(), subscribeUserToPush(), urlBase64ToUint8Array(), createOrder() (+30 more)
+### Community 68 - "OrderDetail.tsx"
+Cohesion: 0.15
+Nodes (23): GramsFields(), PhotoThumb(), createOrder(), deleteOrder(), getOrderById(), getSignedPhotoUrl(), updateOrder(), OrderStatus (+15 more)
 
 ### Community 69 - "Hardening Controls"
 Cohesion: 0.05
@@ -1810,7 +1766,7 @@ Nodes (29): Adding a new persona, Connections, Agent Personas, Connections, Clau
 
 ### Community 74 - "_COMMUNITY_validate-reference-links-test.js.md"
 Cohesion: 0.05
-Nodes (29): { afterEach, test }, Connections, assert, Connections, Connections to other communities, Live Query (requires Dataview plugin), Members, Top bridge nodes (+21 more)
+Nodes (33): { afterEach, test }, Connections, assert, Connections, Connections to other communities, Live Query (requires Dataview plugin), Members, Top bridge nodes (+25 more)
 
 ### Community 75 - "_COMMUNITY_ref_node_test_1.md"
 Cohesion: 0.06
@@ -1841,8 +1797,8 @@ Cohesion: 0.08
 Nodes (27): block_hash(), Connections, Live Query (requires Dataview plugin), Members, simplify-ignore.sh, Connections, escape_glob(), Connections (+19 more)
 
 ### Community 82 - "_COMMUNITY__COMMUNITY_Community 15.md"
-Cohesion: 0.09
-Nodes (17): Connections, Connections, handleRemove().md, Connections, PhotoThumb().md, Connections, PhotoUpload().md, Connections (+9 more)
+Cohesion: 0.03
+Nodes (61): browser-image-compression.md, Connections, browser-image-compression, Connections, Connections, Connections, Connections, Connections (+53 more)
 
 ### Community 83 - "_COMMUNITY_Review Framework.md"
 Cohesion: 0.06
@@ -1922,7 +1878,7 @@ Nodes (23): format.js, Live Query (requires Dataview plugin), Members, Connectio
 
 ### Community 102 - "_COMMUNITY_ref_node_test.md"
 Cohesion: 0.06
-Nodes (23): assert, Connections, assert, Connections, Connections to other communities, Live Query (requires Dataview plugin), Members, ref_node_test (+15 more)
+Nodes (29): assert, Connections, assert, Connections, Connections to other communities, Live Query (requires Dataview plugin), Members, ref_node_test (+21 more)
 
 ### Community 103 - "_COMMUNITY__COMMUNITY_Community 40.md"
 Cohesion: 0.08
@@ -1989,12 +1945,12 @@ Cohesion: 0.08
 Nodes (20): ARTIFACT_ALLOWLIST, Connections, Connections, _COMMUNITY_Community 4.md, Connections to other communities, Live Query (requires Dataview plugin), Members, Top bridge nodes (+12 more)
 
 ### Community 119 - "_COMMUNITY_react.md"
-Cohesion: 0.08
-Nodes (21): Button.md, Connections, Button, Connections, Button.tsx.md, Connections, Button.tsx, Connections (+13 more)
+Cohesion: 0.05
+Nodes (32): Button.md, Connections, Button, Connections, Button.tsx.md, Connections, Button.tsx, Connections (+24 more)
 
-### Community 120 - "_COMMUNITY_Community 21.md"
-Cohesion: 0.08
-Nodes (21): Community 21, Connections, Community 21, Connections to other communities, Live Query (requires Dataview plugin), Members, Top bridge nodes, Connections (+13 more)
+### Community 120 - "Community 21.md"
+Cohesion: 0.13
+Nodes (10): Community 21, Connections, Connections, Connections to other communities, Connections, Live Query (requires Dataview plugin), Connections, Members (+2 more)
 
 ### Community 121 - "Context Engineering"
 Cohesion: 0.07
@@ -2016,9 +1972,9 @@ Nodes (18): author, Connections, browser-image-compression, Connections, Connect
 Cohesion: 0.08
 Nodes (19): benchmark.js, Connections, benchmark.js, Live Query (requires Dataview plugin), Members, Connections, output, Connections (+11 more)
 
-### Community 126 - "_COMMUNITY__COMMUNITY_Community 7.md"
-Cohesion: 0.09
-Nodes (18): ColorPicker(), Connections, Community 7, Connections, Connections, Connections, Connections, Connections (+10 more)
+### Community 126 - "central.ts"
+Cohesion: 0.07
+Nodes (61): AutomationLog, Campaign, CampaignStatus, CommercialEvent, createCampaign(), createOpportunity(), createTask(), deleteCampaign() (+53 more)
 
 ### Community 127 - "_COMMUNITY_marketplace.json.md"
 Cohesion: 0.09
@@ -2129,8 +2085,8 @@ Cohesion: 0.10
 Nodes (17): app.js.md, Connections, app.js, Connections, Connections to other communities, Live Query (requires Dataview plugin), Members, Top bridge nodes (+9 more)
 
 ### Community 154 - "_COMMUNITY_ref_node_assert.md"
-Cohesion: 0.10
-Nodes (17): assert, Connections, Connections to other communities, Live Query (requires Dataview plugin), Members, ref_node_assert, Top bridge nodes, Connections (+9 more)
+Cohesion: 0.07
+Nodes (24): assert, Connections, Connections to other communities, Live Query (requires Dataview plugin), Members, ref_node_assert, Top bridge nodes, Connections to other communities (+16 more)
 
 ### Community 155 - "config-parser.test.js_2.md"
 Cohesion: 0.10
@@ -2172,9 +2128,9 @@ Nodes (16): Common Rationalizations, Connections, Connections, Overview, Connect
 Cohesion: 0.10
 Nodes (17): Connections to other communities, Live Query (requires Dataview plugin), Members, paginate().md, Top bridge nodes, Connections, Connections, Connections (+9 more)
 
-### Community 165 - "OrderDetail.tsx_1.md"
-Cohesion: 0.12
-Nodes (16): Connections, formatBRL().md, Connections, formatDate().md, Connections, formatWhatsappForDisplay().md, Connections, handleWhatsappClick().md (+8 more)
+### Community 165 - "validate-skills.js.md"
+Cohesion: 0.10
+Nodes (14): Connections, fs, Connections, lintPersona(), Connections, { lintSkill, lintPersona }, main(), Connections (+6 more)
 
 ### Community 166 - "Documentation and ADRs"
 Cohesion: 0.09
@@ -2221,8 +2177,8 @@ Cohesion: 0.11
 Nodes (15): Live Query (requires Dataview plugin), Members, .oxlintrc.json, Connections, .oxlintrc.json, Connections, plugins, Connections (+7 more)
 
 ### Community 177 - "GramsFields.tsx"
-Cohesion: 0.10
-Nodes (14): Connections, Connections, Connections, Connections, Connections, GramsFields.tsx, Connections, Connections (+6 more)
+Cohesion: 0.06
+Nodes (26): Color.md, Connections, Color, Connections, Connections, Connections, Connections, Connections (+18 more)
 
 ### Community 178 - "Claude Code compatibility.md"
 Cohesion: 0.10
@@ -2241,12 +2197,12 @@ Cohesion: 0.11
 Nodes (15): Community 10, Connections, Community 10, Connections to other communities, Live Query (requires Dataview plugin), Members, Top bridge nodes, Connections (+7 more)
 
 ### Community 182 - "_COMMUNITY_Community 13.md"
-Cohesion: 0.11
-Nodes (15): Community 13, Connections, Community 13, Connections to other communities, Live Query (requires Dataview plugin), Members, Top bridge nodes, Connections (+7 more)
+Cohesion: 0.05
+Nodes (33): Community 13, Connections, Community 13, Connections to other communities, Live Query (requires Dataview plugin), Members, Top bridge nodes, Connections (+25 more)
 
 ### Community 183 - "_COMMUNITY_Community 20.md"
-Cohesion: 0.11
-Nodes (15): Community 20, Connections, Community 20, Connections to other communities, Live Query (requires Dataview plugin), Members, Top bridge nodes, Connections (+7 more)
+Cohesion: 0.13
+Nodes (10): Community 20, Connections, Connections, Connections to other communities, Connections, Live Query (requires Dataview plugin), Connections, Members (+2 more)
 
 ### Community 184 - "_COMMUNITY_Community 3.md"
 Cohesion: 0.11
@@ -2340,37 +2296,37 @@ Nodes (12): 1. Correctness, Connections, 2. Readability & Simplicity, Connection
 Cohesion: 0.11
 Nodes (12): Anti-pattern in this scenario, Connections, Connections, Setup (one-time, per-environment), Connections, The trigger prompt, Connections, What happens (+4 more)
 
-### Community 207 - "validate-commands-test.js_1.md"
-Cohesion: 0.16
-Nodes (11): Connections, Connections, validate-commands-test.js.md, Connections, writeClaudeCommand().md, Connections, writeFile().md, Connections (+3 more)
+### Community 207 - "_COMMUNITY_validate-commands-test.js_1.md"
+Cohesion: 0.02
+Nodes (107): { afterEach, test }.md, Connections, { afterEach, test }, Connections, assert_10.md, Connections, assert, Connections (+99 more)
 
-### Community 208 - "main.tsx_1.md"
-Cohesion: 0.11
-Nodes (11): Connections, Connections, Connections, Connections, Connections, main.tsx.md, Connections, main.tsx (+3 more)
+### Community 208 - "Accessibility (WCAG 2.1 AA).md"
+Cohesion: 0.13
+Nodes (10): Accessibility (WCAG 2.1 AA), Connections, ARIA Labels, Connections, Connections, Focus Management, Connections, Keyboard Navigation (+2 more)
 
-### Community 209 - "OrderForm.tsx.md"
-Cohesion: 0.11
-Nodes (11): Connections, Connections, Connections, Connections, Connections, createOrder().md, Connections, createOrder() (+3 more)
+### Community 209 - "🧠 Central Inteligente — Documentação Completa"
+Cohesion: 0.17
+Nodes (12): 10. Próximo passo — backend de automação (Fase 2), 11. Roadmap de implementação, 12. Glossário, 1. Visão geral, 4. Rotina recorrente da empresa, 7.1 Entidades (migration `20261230000001_central_inteligente.sql`), 7.2 Integração com dados reais da Axiom 3D, 7. Estrutura de dados (+4 more)
 
 ### Community 210 - "deleteOrder()_2.md"
 Cohesion: 0.11
 Nodes (12): Connections, Connections, Connections, Connections, Connections, deleteOrder().md, Connections, deleteOrder() (+4 more)
 
-### Community 211 - "getOrderById()_2.md"
-Cohesion: 0.11
-Nodes (12): Connections, Connections, Connections, Connections, Connections, getOrderById().md, Connections, getOrderById() (+4 more)
+### Community 211 - "Frontend UI Engineering.md"
+Cohesion: 0.17
+Nodes (8): Common Rationalizations, Connections, Connections, Frontend UI Engineering, Connections, Loading and Transitions, Connections, Responsive Design
 
-### Community 212 - "updateOrder()_2.md"
-Cohesion: 0.11
-Nodes (12): Connections, Connections, Connections, Connections, Connections, handleStatusChange().md, Connections, handleStatusChange() (+4 more)
+### Community 212 - "Using agent-skills with GitHub Copilot CLI.md"
+Cohesion: 0.17
+Nodes (8): Connections, Install, Connections, Troubleshooting, Connections, Using agent-skills with GitHub Copilot CLI, Connections, Verify
 
-### Community 213 - "GramsFields()_1.md"
-Cohesion: 0.11
-Nodes (12): Connections, Connections, Connections, Connections, Connections, GramsFields().md, Connections, GramsFields() (+4 more)
+### Community 213 - "Component Architecture.md"
+Cohesion: 0.22
+Nodes (6): Component Architecture, Connections, Component Patterns, Connections, Connections, File Structure
 
-### Community 214 - "delete3mf()_3.md"
-Cohesion: 0.11
-Nodes (12): Connections, Connections, Connections, Connections, Connections, delete3mf().md, Connections, delete3mf() (+4 more)
+### Community 214 - "_COMMUNITY_storage.ts_1.md"
+Cohesion: 0.04
+Nodes (50): Connections, Connections, Connections, Connections, Connections, Connections, Connections, Connections (+42 more)
 
 ### Community 215 - "deadline.ts_1.md"
 Cohesion: 0.11
@@ -2437,8 +2393,8 @@ Cohesion: 0.16
 Nodes (10): 1. Clone the repository, Connections, 2. Choose a skill, Connections, 3. Load the skill into your agent, Connections, Connections, Existing projects need no migration (+2 more)
 
 ### Community 231 - "_COMMUNITY_Using agent-skills with Cursor.md"
-Cohesion: 0.16
-Nodes (10): 1. Install skills into `.cursor/skills/`, Connections, 2. Add minimal project rules (optional but useful), Connections, 3. User-level skills (optional), Connections, 4. Verify, Connections (+2 more)
+Cohesion: 0.04
+Nodes (41): 1. Install skills into `.cursor/skills/`, Connections, 2. Add minimal project rules (optional but useful), Connections, 3. User-level skills (optional), Connections, 4. Verify, Connections (+33 more)
 
 ### Community 232 - "_COMMUNITY_OpenCode Setup.md"
 Cohesion: 0.16
@@ -2484,9 +2440,9 @@ Nodes (10): Connections, Connections, Connections, Connections, Connections, CON
 Cohesion: 0.17
 Nodes (11): Live Query (requires Dataview plugin), Members, sdd-cache-pre.sh, Connections, dbg(), Connections, hash_key(), Connections (+3 more)
 
-### Community 243 - "_COMMUNITY_storage.ts_1.md"
-Cohesion: 0.15
-Nodes (10): Connections, Connections, Connections, Connections, Connections, getPhotoUrl(), Connections, ModelFileUploadProps.md (+2 more)
+### Community 243 - "getPhotoUrl()_1_1.md"
+Cohesion: 0.22
+Nodes (6): Connections, Connections, Connections, getPhotoUrl()_1.md, Connections, getPhotoUrl()
 
 ### Community 244 - "_COMMUNITY_webperf.md"
 Cohesion: 0.15
@@ -2604,9 +2560,9 @@ Nodes (10): Common Rationalizations, Connections, Connections, Overview, Connect
 Cohesion: 0.13
 Nodes (10): Community 0, Connections, Connections, Connections to other communities, Connections, Live Query (requires Dataview plugin), Connections, Members (+2 more)
 
-### Community 273 - "Community 11.md"
-Cohesion: 0.13
-Nodes (10): Community 11, Connections, Connections, Connections to other communities, Connections, Live Query (requires Dataview plugin), Connections, Members (+2 more)
+### Community 273 - "formatDateShort()_2.md"
+Cohesion: 0.22
+Nodes (6): Connections, Connections, Connections, formatDateShort().md, Connections, formatDateShort()
 
 ### Community 274 - "Community 12.md"
 Cohesion: 0.13
@@ -2777,8 +2733,8 @@ Cohesion: 0.15
 Nodes (11): Connections to other communities, Live Query (requires Dataview plugin), Members, Top bridge nodes, types_1.md, Connections, Connections, Connections (+3 more)
 
 ### Community 316 - "🔔 Sistema de Notificações e Relatórios - Documentação.md"
-Cohesion: 0.13
-Nodes (9): 🔗 Componentes Relacionados, Connections, Connections, 🔄 Fluxo de Funcionamento, Connections, Connections, 🔔 Sistema de Notificações e Relatórios - Documentação, Connections (+1 more)
+Cohesion: 0.17
+Nodes (8): 🔗 Componentes Relacionados, Connections, Connections, 🔄 Fluxo de Funcionamento, Connections, 🔔 Sistema de Notificações e Relatórios - Documentação, Connections, 📋 Visão Geral
 
 ### Community 317 - "Context Budget Management_1.md"
 Cohesion: 0.13
@@ -2901,12 +2857,12 @@ Cohesion: 0.19
 Nodes (8): Abril, Connections, Connections, Junho, Connections, Maio, Connections, 📅 Q2 2027 (Abr-Jun)
 
 ### Community 347 - "_COMMUNITY_Path A  Greenfield full lifecycle from day one.md"
-Cohesion: 0.19
-Nodes (7): Connections, Adoption Guide: New Projects vs. Established Codebases, Connections, Connections, The two paths converge, Connections, Which path are you on?
+Cohesion: 0.05
+Nodes (31): Add as the project grows, Connections, Connections, Adoption Guide: New Projects vs. Established Codebases, Connections, Brownfield anti-patterns, Connections, Connections (+23 more)
 
 ### Community 348 - "_COMMUNITY_How agent-skills compares.md"
-Cohesion: 0.19
-Nodes (8): agent-skills (this project), Connections, Connections, Matt Pocock's skills, Connections, Superpowers (obra), Connections, The three projects, in their own terms
+Cohesion: 0.05
+Nodes (36): A real head-to-head: Superpowers vs. agent-skills, Connections, agent-skills (this project), Connections, At a glance, Connections, Combining them, Connections (+28 more)
 
 ### Community 349 - "agent-skillsskillsidea-refinescriptsidea-refine.sh_1.md"
 Cohesion: 0.17
@@ -3248,10 +3204,6 @@ Nodes (8): Confusion Management, Connections, Connections, The Inline Planning P
 Cohesion: 0.17
 Nodes (8): Connection pooling, Connections, Connections, Database, Connections, Index strategy, Connections, Query plans
 
-### Community 434 - "ModelFileUpload.tsx_1.md"
-Cohesion: 0.17
-Nodes (8): Connections, Connections, Connections, ModelFileUpload.tsx.md, Connections, ModelFileUpload.tsx, Connections, upload3mf().md
-
 ### Community 435 - "test_ledger.py_1.md"
 Cohesion: 0.17
 Nodes (7): Connections, Connections, Connections, test_ledger.py.md, Connections, unittest, Connections
@@ -3384,10 +3336,6 @@ Nodes (8): Connections, For Network Issues, Connections, For Performance Issues,
 Cohesion: 0.17
 Nodes (8): Connections, Frontend UI Engineering, Connections, Loading and Transitions, Connections, Responsive Design, Connections, Verification
 
-### Community 468 - "ModelFileUpload()_1.md"
-Cohesion: 0.20
-Nodes (8): Connections, getSigned3mfUrl().md, Connections, handleDownload().md, Connections, handleOpenInSlicer().md, Connections, ModelFileUpload().md
-
 ### Community 469 - "Getting Started with agent-skills.md"
 Cohesion: 0.17
 Nodes (8): Connections, Getting Started with agent-skills, Connections, Skill Anatomy, Connections, Tips, Connections, Using Commands
@@ -3486,7 +3434,7 @@ Nodes (8): Connections, Step 4: Restate intent in the user's own words, Connecti
 
 ### Community 494 - "Encomendas 3D - PWA para Android + Computador"
 Cohesion: 0.18
-Nodes (10): Como Instalar no Android, Como Rodar Localmente, Comportamento do "Abrir no Fatiador", Configuração do Supabase, Deploy no Cloudflare Pages, Encomendas 3D - PWA para Android + Computador, Fases Concluídas, Sugestões (Não implementadas nesta versão) (+2 more)
+Nodes (11): Como Instalar no Android, Como Rodar Localmente, Comportamento do "Abrir no Fatiador", Configuração do Supabase, Deploy no Cloudflare Pages, Documentação, Encomendas 3D - PWA para Android + Computador, Fases Concluídas (+3 more)
 
 ### Community 495 - "🏠 Sistema de Encomendas 3D - Início"
 Cohesion: 0.20
@@ -3496,9 +3444,9 @@ Nodes (10): 🚀 Comandos Úteis, 🔑 Componentes Principais, 📈 Estatística
 Cohesion: 0.24
 Nodes (6): 1. Melhorias na mensagem de erro, Connections, 2. Banner informativo na lista, Connections, Connections, 🔧 Correções Implementadas
 
-### Community 497 - "_COMMUNITY_validate-commands-test.js_1.md"
-Cohesion: 0.24
-Nodes (6): { afterEach, test }.md, Connections, { afterEach, test }, Connections, Connections, Connections
+### Community 497 - "keywords.md"
+Cohesion: 0.22
+Nodes (5): Connections, Connections, Connections, keywords, Connections
 
 ### Community 498 - "agent-skillsskillsidea-refinescriptsidea-refine.sh_2.md"
 Cohesion: 0.22
@@ -3636,9 +3584,9 @@ Nodes (7): Live Query (requires Dataview plugin), Members, test-driven-developme
 Cohesion: 0.22
 Nodes (6): Live Query (requires Dataview plugin), Members, time-pressure.md, Connections, Incident pressure, Connections
 
-### Community 532 - "ModelFileUpload"
-Cohesion: 0.31
-Nodes (9): ModelFileUpload(), handleDownload(), handleFileChange(), handleOpenInSlicer(), handleRemove(), delete3mf(), getSigned3mfUrl(), upload3mf() (+1 more)
+### Community 532 - "ModelFileUpload.tsx"
+Cohesion: 0.06
+Nodes (39): Connections to other communities, Live Query (requires Dataview plugin), Members, ModelFileUpload.tsx, Top bridge nodes, Connections, delete3mf(), Connections (+31 more)
 
 ### Community 533 - "Ideation Frameworks Reference"
 Cohesion: 0.22
@@ -3660,9 +3608,9 @@ Nodes (6): 1. Define "working" before instrumenting, Connections, 7. Verify the 
 Cohesion: 0.22
 Nodes (6): 3. Structured logging, Connections, 7. Verify the telemetry itself, Connections, Connections, Process
 
-### Community 538 - "How agent-skills compares.md"
+### Community 538 - "name_4_1.md"
 Cohesion: 0.22
-Nodes (5): A real head-to-head: Superpowers vs. agent-skills, Connections, Connections, Connections, How agent-skills compares
+Nodes (6): Connections, Connections, Connections, name_4.md, Connections, name
 
 ### Community 539 - "Accessibility Checklist.md"
 Cohesion: 0.22
@@ -3680,9 +3628,9 @@ Nodes (6): Agent Skills, Connections, Connections, Project Structure, Connection
 Cohesion: 0.22
 Nodes (6): agent-skills/skills/idea-refine/SKILL.md, Connections, Connections, Idea Refine, Connections, Verification
 
-### Community 543 - "Using agent-skills with Cursor.md"
+### Community 543 - "react-router-dom_1.md"
 Cohesion: 0.22
-Nodes (6): `agents/` directory, Connections, Connections, Context tips, Connections, Using agent-skills with Cursor
+Nodes (5): Connections, Connections, Connections, Connections, react-router-dom
 
 ### Community 544 - "⚖️ Alternativas Consideradas.md"
 Cohesion: 0.22
@@ -3704,9 +3652,9 @@ Nodes (6): APIs Recomendadas, Connections, Connections, Documentação, Connecti
 Cohesion: 0.22
 Nodes (6): Apply entries to a starting balance and return the result. Entries are (kind,….md, Connections, Apply entries to a starting balance and return the result. Entries are (kind,…, Connections, Connections, Connections
 
-### Community 549 - "assert_10_1.md"
+### Community 549 - "typescript_1.md"
 Cohesion: 0.22
-Nodes (6): assert_10.md, Connections, assert, Connections, Connections, Connections
+Nodes (5): Connections, Connections, Connections, Connections, typescript
 
 ### Community 550 - "assert_9_1.md"
 Cohesion: 0.22
@@ -3832,25 +3780,25 @@ Nodes (6): compilerOptions_1.md, Connections, compilerOptions, Connections, Conn
 Cohesion: 0.22
 Nodes (6): Component Architecture, Connections, Component Patterns, Connections, Connections, File Structure
 
-### Community 581 - "How to decide what to use.md"
+### Community 581 - "Recommended Configuration.md"
 Cohesion: 0.22
-Nodes (6): Concrete scenarios, Connections, Connections, How to decide what to use, Connections, Start with the shape of your work
+Nodes (6): Connections, .github/copilot-instructions.md, Connections, Recommended Configuration, Connections, Specialized Agents
 
-### Community 582 - "OrderStatus_1.md"
+### Community 582 - "Lifecycle Workflows.md"
 Cohesion: 0.22
-Nodes (6): Connections, Connections, Connections, OrderStatus.md, Connections, OrderStatus
+Nodes (6): Connections, If the skill slash commands don't appear, Connections, Lifecycle Workflows, Connections, Optional: short `/spec`-style aliases
 
 ### Community 583 - "statusColors_1.md"
 Cohesion: 0.22
 Nodes (6): Connections, Connections, Connections, statusColors.md, Connections, statusColors
 
-### Community 584 - "removeColor()_1.md"
-Cohesion: 0.22
-Nodes (6): Connections, Connections, Connections, removeColor().md, Connections, removeColor()
+### Community 584 - "_asyncOptionalChain().md"
+Cohesion: 0.33
+Nodes (4): _asyncOptionalChain(), Connections, Connections, uploadPhoto()
 
-### Community 585 - "updateColorField()_1.md"
-Cohesion: 0.22
-Nodes (6): Connections, Connections, Connections, updateColorField().md, Connections, updateColorField()
+### Community 585 - "format.ts_2.md"
+Cohesion: 0.33
+Nodes (4): Connections, Connections, Connections, format.ts
 
 ### Community 586 - "tsBuildInfoFile_1.md"
 Cohesion: 0.22
@@ -3924,53 +3872,49 @@ Nodes (6): Connections, Connections, Connections, handleDelete()_1.md, Connectio
 Cohesion: 0.22
 Nodes (6): Connections, Connections, Connections, loadReminders().md, Connections, loadReminders()
 
-### Community 604 - "fs_5_1.md"
-Cohesion: 0.22
-Nodes (6): Connections, Connections, Connections, fs, Connections, fs_5.md
+### Community 604 - "getOrders()_4.md"
+Cohesion: 0.33
+Nodes (4): Connections, Connections, Connections, getOrders()
 
-### Community 605 - "makeSandbox()_4.md"
-Cohesion: 0.22
-Nodes (6): Connections, Connections, Connections, makeSandbox().md, Connections, makeSandbox()
+### Community 605 - "loadOrdersList()_2.md"
+Cohesion: 0.33
+Nodes (4): Connections, Connections, Connections, loadOrdersList()
 
-### Community 606 - "os_2_1.md"
-Cohesion: 0.22
-Nodes (6): Connections, Connections, Connections, os_2.md, Connections, os
+### Community 606 - "toggleComplete()_2.md"
+Cohesion: 0.33
+Nodes (4): Connections, Connections, Connections, toggleComplete()
 
-### Community 607 - "path_5_1.md"
-Cohesion: 0.22
-Nodes (6): Connections, Connections, Connections, path, Connections, path_5.md
+### Community 608 - "storage.js.md"
+Cohesion: 0.33
+Nodes (4): Connections, getPhotoUrl(), Connections, storage.js
 
-### Community 608 - "run()_5.md"
-Cohesion: 0.22
-Nodes (6): Connections, Connections, Connections, run().md, Connections, run()
+### Community 609 - "Using agent-skills with GitHub Copilot.md"
+Cohesion: 0.33
+Nodes (4): Connections, Usage Tips, Connections, Using agent-skills with GitHub Copilot
 
-### Community 609 - "sandboxes_1_1.md"
-Cohesion: 0.22
-Nodes (6): Connections, Connections, Connections, sandboxes_1.md, Connections, sandboxes
+### Community 610 - "AlertsBanner.tsx"
+Cohesion: 0.40
+Nodes (5): AlertsBanner.tsx, Connections to other communities, Live Query (requires Dataview plugin), Members, Top bridge nodes
 
-### Community 610 - "SKILL_LINT_1.md"
-Cohesion: 0.22
-Nodes (6): Connections, Connections, Connections, SKILL_LINT.md, Connections, SKILL_LINT
+### Community 611 - "Community 20"
+Cohesion: 0.40
+Nodes (5): Community 20, Connections to other communities, Live Query (requires Dataview plugin), Members, Top bridge nodes
 
-### Community 611 - "{ spawnSync }_1_1.md"
-Cohesion: 0.22
-Nodes (6): Connections, Connections, Connections, { spawnSync }_1.md, Connections, { spawnSync }
+### Community 612 - "Community 21"
+Cohesion: 0.40
+Nodes (5): Community 21, Connections to other communities, Live Query (requires Dataview plugin), Members, Top bridge nodes
 
-### Community 612 - "VALIDATOR_3.md"
-Cohesion: 0.22
-Nodes (6): Connections, Connections, Connections, VALIDATOR.md, Connections, VALIDATOR
-
-### Community 613 - "description_2.md"
-Cohesion: 0.22
-Nodes (5): Connections, Connections, Connections, Connections, description
+### Community 613 - "storage.js"
+Cohesion: 0.40
+Nodes (5): Connections to other communities, Live Query (requires Dataview plugin), Members, storage.js, Top bridge nodes
 
 ### Community 614 - "license_2.md"
 Cohesion: 0.22
 Nodes (6): Connections, Connections, Connections, license.md, Connections, license
 
-### Community 615 - "main.md"
-Cohesion: 0.22
-Nodes (5): Connections, Connections, Connections, main, Connections
+### Community 615 - "2. Monitoramento automático de oportunidades"
+Cohesion: 0.50
+Nodes (4): 2.1 Categorias monitoradas, 2.2 Fontes de informação, 2.3 Frequência de atualização, 2. Monitoramento automático de oportunidades
 
 ### Community 616 - "oxlint_1.md"
 Cohesion: 0.22
@@ -3984,9 +3928,9 @@ Nodes (6): Connections, Connections, Connections, private_2.md, Connections, pri
 Cohesion: 0.22
 Nodes (5): Connections, Connections, Connections, Connections, tailwindcss
 
-### Community 619 - "type.md"
-Cohesion: 0.22
-Nodes (5): Connections, Connections, Connections, type, Connections
+### Community 619 - "3. Gerenciador automático de tarefas"
+Cohesion: 0.50
+Nodes (4): 3.1 Geração a partir de oportunidades, 3.2 Campos obrigatórios de cada tarefa, 3.3 Regras essenciais, 3. Gerenciador automático de tarefas
 
 ### Community 620 - "@typesnode_1.md"
 Cohesion: 0.22
@@ -4000,9 +3944,9 @@ Nodes (5): Connections, Connections, Connections, Connections, @types/react
 Cohesion: 0.22
 Nodes (5): Connections, Connections, Connections, Connections, @types/react-dom
 
-### Community 623 - "version_1.md"
-Cohesion: 0.22
-Nodes (5): Connections, Connections, Connections, Connections, version
+### Community 623 - "6. Arquitetura técnica"
+Cohesion: 0.50
+Nodes (4): 6.1 Componentes, 6.2 Stack, 6.3 Fluxo de dados, 6. Arquitetura técnica
 
 ### Community 624 - "editConstraints()_1.md"
 Cohesion: 0.22
@@ -4040,17 +3984,9 @@ Nodes (6): Connections, Connections, Connections, sandboxes.md, Connections, san
 Cohesion: 0.22
 Nodes (6): Connections, Connections, Connections, { spawnSync }.md, Connections, { spawnSync }
 
-### Community 633 - "formatFileSize()_2.md"
-Cohesion: 0.22
-Nodes (6): Connections, Connections, Connections, formatFileSize().md, Connections, formatFileSize()
-
-### Community 634 - "handleFileChange()_1_1.md"
-Cohesion: 0.22
-Nodes (6): Connections, Connections, Connections, handleFileChange()_1.md, Connections, handleFileChange()
-
-### Community 635 - "handleSlicerChange()_1.md"
-Cohesion: 0.22
-Nodes (6): Connections, Connections, Connections, handleSlicerChange().md, Connections, handleSlicerChange()
+### Community 634 - "8. Regras de autonomia da IA"
+Cohesion: 0.50
+Nodes (4): 8.1 Automático (sem aprovação), 8.2 Requer aprovação (o usuário autoriza), 8.3 Não deve executar (proibido sem autorização específica), 8. Regras de autonomia da IA
 
 ### Community 636 - "oxlint_2.md"
 Cohesion: 0.22
@@ -4244,9 +4180,9 @@ Nodes (6): Connections, Content, Connections, Essential Checks, Connections, Scr
 Cohesion: 0.22
 Nodes (6): Connections, 🎯 Contexto, Connections, Investigação Prévia, Connections, Problema
 
-### Community 684 - "Path A  Greenfield full lifecycle from day one.md"
-Cohesion: 0.22
-Nodes (6): Connections, Day 0 | Install and wire up, Connections, From the start, treat these as always-on, Connections, Path A | Greenfield: full lifecycle from day one
+### Community 684 - "5. Inteligência para escolher o que vale a pena vender"
+Cohesion: 0.67
+Nodes (3): 5.1 Pontuação 0–100, 5.2 Justificativas da IA, 5. Inteligência para escolher o que vale a pena vender
 
 ### Community 685 - "Orchestration Patterns.md"
 Cohesion: 0.22
@@ -4300,10 +4236,6 @@ Nodes (6): Connections, Installation, Connections, Option 1: Install with `npx s
 Cohesion: 0.22
 Nodes (6): Connections, Interview Me, Connections, Red Flags, Connections, When to Use
 
-### Community 698 - "What Cursor supports today.md"
-Cohesion: 0.22
-Nodes (6): Connections, Legacy (avoid for new setups), Connections, Rules vs skills, Connections, What Cursor supports today
-
 ### Community 699 - "ReOrder Keep Your Regulars Ordering Direct.md"
 Cohesion: 0.22
 Nodes (6): Connections, Not Doing (and Why), Connections, ReOrder: Keep Your Regulars Ordering Direct, Connections, What to Notice in These Examples
@@ -4315,10 +4247,6 @@ Nodes (6): Connections, Not Doing (and Why), Connections, ReOrder: Keep Your Reg
 ### Community 701 - "Observability and Instrumentation_1.md"
 Cohesion: 0.22
 Nodes (6): Connections, Observability and Instrumentation, Connections, Red Flags, Connections, Verification
-
-### Community 702 - "Path B  Brownfield incremental, verification-first.md"
-Cohesion: 0.22
-Nodes (6): Connections, Path B | Brownfield: incremental, verification-first, Connections, Phase 1 | Context and read-only skills, Connections, Phase 3 | New work runs the full lifecycle
 
 ### Community 703 - "Planning and Task Breakdown.md"
 Cohesion: 0.22
@@ -4341,11 +4269,11 @@ Cohesion: 0.25
 Nodes (7): Common questions, It's working if, The round, the frontier, and who decides, What it does, What lives here and what lives in the wrappers, When to reach for it, Where it fits
 
 ### Community 708 - "Ideias Estratégicas de Produtividade para a Oficina 3D"
-Cohesion: 0.29
+Cohesion: 0.20
 Nodes (6): 1. Modo "Fila de Impressão" (Kanban por Máquina), 2. Alerta de Fim de Bobina (Controle de Estoque de Filamento), 3. Calculadora de Custo de Falha de Impressão (Taxa de Refugo), 4. Widget de Orçamento Relâmpago (Calculadora Rápida), 5. Integração com Calculadora de Custos da Planilha (Alternativa B), Ideias Estratégicas de Produtividade para a Oficina 3D
 
 ### Community 709 - "📐 Sistema de Orçamento e Precificação (Axiom 3D)"
-Cohesion: 0.29
+Cohesion: 0.33
 Nodes (6): 📄 Geração de Proposta Comercial para Cliente (`/orcamento/proposta`), ⚠️ Nota: artefatos `.js` duplicados removidos, 🖨️ Refinamentos de Impressão/PDF (2026-12-30), ⚙️ Regras de Cálculo Implementadas, 📐 Sistema de Orçamento e Precificação (Axiom 3D), 📋 Visão Geral
 
 ### Community 710 - "_COMMUNITY_API and Interface Design_1.md"
@@ -4456,14 +4384,6 @@ Nodes (4): 6. Alerting, Connections, Connections, Writing Runbooks
 Cohesion: 0.33
 Nodes (4): 6. Alerting, Connections, Connections, Writing Runbooks
 
-### Community 737 - "addColor()_2.md"
-Cohesion: 0.33
-Nodes (4): addColor(), Connections, Connections, Connections
-
-### Community 738 - "addColorStop()_2.md"
-Cohesion: 0.33
-Nodes (4): addColorStop(), Connections, Connections, Connections
-
 ### Community 739 - "agent-skillsskillsidea-refineexamples.md"
 Cohesion: 0.33
 Nodes (4): agent-skills/skills/idea-refine/examples.md, Connections, Connections, Ideation Session Examples
@@ -4508,10 +4428,6 @@ Nodes (4): Authentication, Connections, Connections, Security Checklist
 Cohesion: 0.33
 Nodes (4): block_hash(), Connections, Connections, Connections
 
-### Community 750 - "browser-image-compression_2.md"
-Cohesion: 0.33
-Nodes (4): browser-image-compression, Connections, Connections, Connections
-
 ### Community 751 - "Button.md"
 Cohesion: 0.33
 Nodes (4): Button, Connections, Button.tsx, Connections
@@ -4548,29 +4464,9 @@ Nodes (4): code-review-stays-quiet/prompt.md, code-review-stays-quiet/prompt.md,
 Cohesion: 0.33
 Nodes (3): code-simplify.md, Live Query (requires Dataview plugin), Members
 
-### Community 761 - "Color_2.md"
-Cohesion: 0.33
-Nodes (4): Color, Connections, Connections, Connections
-
-### Community 762 - "COLOR_PALETTE_1.md"
-Cohesion: 0.33
-Nodes (4): COLOR_PALETTE, Connections, Connections, Connections
-
-### Community 763 - "ColorPicker.tsx_1.md"
-Cohesion: 0.33
-Nodes (4): ColorPicker.tsx, Connections, Connections, Connections
-
-### Community 764 - "ColorPickerProps_2.md"
-Cohesion: 0.33
-Nodes (4): ColorPickerProps, Connections, Connections, Connections
-
 ### Community 765 - "colorStyles_2.md"
 Cohesion: 0.33
 Nodes (4): colorStyles, Connections, Connections, Connections
-
-### Community 766 - "ColorSwatches.tsx_1.md"
-Cohesion: 0.33
-Nodes (4): ColorSwatches.tsx, Connections, Connections, Connections
 
 ### Community 767 - "commands/plan.md"
 Cohesion: 0.33
@@ -4648,49 +4544,9 @@ Nodes (4): Connections, Connections, Connections, formatDate()
 Cohesion: 0.33
 Nodes (4): Connections, Connections, Connections, formatWhatsappForDisplay()
 
-### Community 786 - "formatWhatsappInput()_2.md"
-Cohesion: 0.33
-Nodes (4): Connections, Connections, Connections, formatWhatsappInput()
-
-### Community 787 - "handleWhatsappClick()_2.md"
-Cohesion: 0.33
-Nodes (4): Connections, Connections, Connections, handleWhatsappClick()
-
-### Community 788 - "loadOrder()_3.md"
-Cohesion: 0.33
-Nodes (4): Connections, Connections, Connections, loadOrder()
-
 ### Community 789 - "OrderCard.tsx_2.md"
 Cohesion: 0.33
 Nodes (4): Connections, Connections, Connections, OrderCard.tsx
-
-### Community 790 - "OrderDetail()_2.md"
-Cohesion: 0.33
-Nodes (4): Connections, Connections, Connections, OrderDetail()
-
-### Community 791 - "OrderDetail.tsx_2.md"
-Cohesion: 0.33
-Nodes (4): Connections, Connections, Connections, OrderDetail.tsx
-
-### Community 792 - "OrderForm()_2.md"
-Cohesion: 0.33
-Nodes (4): Connections, Connections, Connections, OrderForm()
-
-### Community 793 - "isDarkColor()_2.md"
-Cohesion: 0.33
-Nodes (4): Connections, Connections, Connections, isDarkColor()
-
-### Community 794 - "isValidHex()_2.md"
-Cohesion: 0.33
-Nodes (4): Connections, Connections, Connections, isValidHex()
-
-### Community 795 - "normalizeHex()_2.md"
-Cohesion: 0.33
-Nodes (4): Connections, Connections, Connections, normalizeHex()
-
-### Community 796 - "react-colorful.md"
-Cohesion: 0.33
-Nodes (4): Connections, Connections, Connections, react-colorful
 
 ### Community 797 - "OrderCard()_2.md"
 Cohesion: 0.33
@@ -4704,21 +4560,13 @@ Nodes (4): Connections, Connections, Connections, ReminderForm()
 Cohesion: 0.33
 Nodes (4): Connections, Connections, Connections, createReminder()
 
-### Community 800 - "deleteReminder()_4.md"
-Cohesion: 0.33
-Nodes (4): Connections, Connections, Connections, deleteReminder()
+### Community 800 - "_COMMUNITY__COMMUNITY_Community 5.md"
+Cohesion: 0.03
+Nodes (46): categoryColors, Connections, Connections, _COMMUNITY_Community 5.md, Connections to other communities, Live Query (requires Dataview plugin), Members, Top bridge nodes (+38 more)
 
 ### Community 801 - "lint_1.md"
 Cohesion: 0.33
 Nodes (4): Connections, Connections, Connections, lint
-
-### Community 802 - "getReminderById()_4.md"
-Cohesion: 0.33
-Nodes (4): Connections, Connections, Connections, getReminderById()
-
-### Community 803 - "getReminders()_4.md"
-Cohesion: 0.33
-Nodes (4): Connections, Connections, Connections, getReminders()
 
 ### Community 804 - "handleConvertToProjectNote()_2.md"
 Cohesion: 0.33
@@ -4728,49 +4576,9 @@ Nodes (4): Connections, Connections, Connections, handleConvertToProjectNote()
 Cohesion: 0.33
 Nodes (4): Connections, Connections, Connections, handleSubmit()
 
-### Community 806 - "loadReminder()_2.md"
-Cohesion: 0.33
-Nodes (4): Connections, Connections, Connections, loadReminder()
-
-### Community 807 - "ReminderCategory_2.md"
-Cohesion: 0.33
-Nodes (4): Connections, Connections, Connections, ReminderCategory
-
-### Community 808 - "ReminderForm.tsx_1.md"
-Cohesion: 0.33
-Nodes (4): Connections, Connections, Connections, ReminderForm.tsx
-
-### Community 809 - "ReminderList.tsx_1.md"
-Cohesion: 0.33
-Nodes (4): Connections, Connections, Connections, ReminderList.tsx
-
-### Community 810 - "updateReminder()_4.md"
-Cohesion: 0.33
-Nodes (4): Connections, Connections, Connections, updateReminder()
-
 ### Community 811 - "private.md"
 Cohesion: 0.33
 Nodes (4): Connections, Connections, Connections, private
-
-### Community 812 - "validate-commands-test.js_2.md"
-Cohesion: 0.33
-Nodes (4): Connections, Connections, Connections, validate-commands-test.js
-
-### Community 813 - "writeClaudeCommand()_2.md"
-Cohesion: 0.33
-Nodes (4): Connections, Connections, Connections, writeClaudeCommand()
-
-### Community 814 - "writeFile()_4.md"
-Cohesion: 0.33
-Nodes (4): Connections, Connections, Connections, writeFile()
-
-### Community 815 - "writeMatchingCommands()_2.md"
-Cohesion: 0.33
-Nodes (4): Connections, Connections, Connections, writeMatchingCommands()
-
-### Community 816 - "writeTomlCommand()_2.md"
-Cohesion: 0.33
-Nodes (4): Connections, Connections, Connections, writeTomlCommand()
 
 ### Community 817 - "scripts.md"
 Cohesion: 0.33
@@ -4796,33 +4604,9 @@ Nodes (4): Connections, Connections, Connections, git()
 Cohesion: 0.33
 Nodes (4): Connections, Connections, Connections, react/rules-of-hooks
 
-### Community 823 - "getSigned3mfUrl()_4.md"
-Cohesion: 0.33
-Nodes (4): Connections, Connections, Connections, getSigned3mfUrl()
-
-### Community 824 - "handleDownload()_2.md"
-Cohesion: 0.33
-Nodes (4): Connections, Connections, Connections, handleDownload()
-
-### Community 825 - "handleOpenInSlicer()_2.md"
-Cohesion: 0.33
-Nodes (4): Connections, Connections, Connections, handleOpenInSlicer()
-
-### Community 826 - "ModelFileUpload()_2.md"
-Cohesion: 0.33
-Nodes (4): Connections, Connections, Connections, ModelFileUpload()
-
 ### Community 827 - "$schema.md"
 Cohesion: 0.33
 Nodes (4): Connections, Connections, Connections, $schema
-
-### Community 828 - "storage.ts_2.md"
-Cohesion: 0.33
-Nodes (4): Connections, Connections, Connections, storage.ts
-
-### Community 829 - "upload3mf()_4.md"
-Cohesion: 0.33
-Nodes (4): Connections, Connections, Connections, upload3mf()
 
 ### Community 830 - "DeadlineTagProps_2.md"
 Cohesion: 0.33
@@ -4879,22 +4663,6 @@ Nodes (4): Connections, Connections, Connections, simplify-ignore.sh
 ### Community 843 - "simplify-ignore.sh script_2.md"
 Cohesion: 0.33
 Nodes (4): Connections, Connections, Connections, simplify-ignore.sh script
-
-### Community 844 - "deletePhoto()_4.md"
-Cohesion: 0.33
-Nodes (4): Connections, Connections, Connections, deletePhoto()
-
-### Community 845 - "getSignedPhotoUrl()_4.md"
-Cohesion: 0.33
-Nodes (4): Connections, Connections, Connections, getSignedPhotoUrl()
-
-### Community 846 - "handleRemove()_4.md"
-Cohesion: 0.33
-Nodes (4): Connections, Connections, Connections, handleRemove()
-
-### Community 847 - "PhotoThumb()_2.md"
-Cohesion: 0.33
-Nodes (4): Connections, Connections, Connections, PhotoThumb()
 
 ### Community 848 - "dot-test_applies_a_single_credit()_2.md"
 Cohesion: 0.33
@@ -5068,10 +4836,6 @@ Nodes (4): Connections, Example 3: Process/Workflow Idea (Non-Product), Connecti
 Cohesion: 0.33
 Nodes (4): Connections, Example 3: Process/Workflow Idea (Non-Product), Connections, Phase 1: Understand & Expand
 
-### Community 892 - "How agents should use skills.md"
-Cohesion: 0.33
-Nodes (4): Connections, How agents should use skills, Connections, Phase → skill (quick map)
-
 ### Community 893 - "tsconfig.app.json_2.md"
 Cohesion: 0.33
 Nodes (4): Connections, include, Connections, tsconfig.app.json
@@ -5119,10 +4883,6 @@ Nodes (5): Accessibility Checklist, Connections to other communities, Live Query
 ### Community 905 - "Agent Skills"
 Cohesion: 0.40
 Nodes (5): Agent Skills, Connections to other communities, Live Query (requires Dataview plugin), Members, Top bridge nodes
-
-### Community 906 - "agent-skills/README.md"
-Cohesion: 0.40
-Nodes (5): agent-skills/README.md, Connections to other communities, Live Query (requires Dataview plugin), Members, Top bridge nodes
 
 ### Community 907 - "API and Interface Design"
 Cohesion: 0.40
@@ -5204,14 +4964,6 @@ Nodes (5): _COMMUNITY_Community 19.md, Connections to other communities, Live Qu
 Cohesion: 0.40
 Nodes (5): _COMMUNITY_Community 28.md, Connections to other communities, Live Query (requires Dataview plugin), Members, Top bridge nodes
 
-### Community 927 - "_COMMUNITY_Community 30.md"
-Cohesion: 0.40
-Nodes (5): _COMMUNITY_Community 30.md, Connections to other communities, Live Query (requires Dataview plugin), Members, Top bridge nodes
-
-### Community 928 - "_COMMUNITY_Community 32.md"
-Cohesion: 0.40
-Nodes (5): _COMMUNITY_Community 32.md, Connections to other communities, Live Query (requires Dataview plugin), Members, Top bridge nodes
-
 ### Community 929 - "_COMMUNITY_Community 36.md"
 Cohesion: 0.40
 Nodes (5): _COMMUNITY_Community 36.md, Connections to other communities, Live Query (requires Dataview plugin), Members, Top bridge nodes
@@ -5227,10 +4979,6 @@ Nodes (5): _COMMUNITY_Community 3.md, Connections to other communities, Live Que
 ### Community 932 - "_COMMUNITY_Community 41.md"
 Cohesion: 0.40
 Nodes (5): _COMMUNITY_Community 41.md, Connections to other communities, Live Query (requires Dataview plugin), Members, Top bridge nodes
-
-### Community 933 - "_COMMUNITY_Community 5.md"
-Cohesion: 0.40
-Nodes (5): _COMMUNITY_Community 5.md, Connections to other communities, Live Query (requires Dataview plugin), Members, Top bridge nodes
 
 ### Community 934 - "_COMMUNITY_Community 7.md"
 Cohesion: 0.40
@@ -5288,10 +5036,6 @@ Nodes (5): Connections to other communities, Git Workflow and Versioning, Live Q
 Cohesion: 0.40
 Nodes (5): Connections to other communities, Hardening Controls, Live Query (requires Dataview plugin), Members, Top bridge nodes
 
-### Community 948 - "How agent-skills compares"
-Cohesion: 0.40
-Nodes (5): Connections to other communities, How agent-skills compares, Live Query (requires Dataview plugin), Members, Top bridge nodes
-
 ### Community 949 - "Idea Refine"
 Cohesion: 0.40
 Nodes (5): Connections to other communities, Idea Refine, Live Query (requires Dataview plugin), Members, Top bridge nodes
@@ -5312,13 +5056,9 @@ Nodes (5): Connections to other communities, lintSkillContent().md, Live Query (
 Cohesion: 0.40
 Nodes (5): Connections to other communities, Live Query (requires Dataview plugin), loadCommands().md, Members, Top bridge nodes
 
-### Community 954 - "ModelFileUpload.tsx"
-Cohesion: 0.40
-Nodes (5): Connections to other communities, Live Query (requires Dataview plugin), Members, ModelFileUpload.tsx, Top bridge nodes
-
-### Community 955 - "NotificationService.js"
-Cohesion: 0.40
-Nodes (5): Connections to other communities, Live Query (requires Dataview plugin), Members, NotificationService.js, Top bridge nodes
+### Community 955 - "NotificationService.js.md"
+Cohesion: 0.07
+Nodes (27): checkAndSendScheduledNotifications(), Connections, collectPendingItems(), Connections, Connections to other communities, Live Query (requires Dataview plugin), Members, NotificationService.js (+19 more)
 
 ### Community 956 - "OpenCode Setup"
 Cohesion: 0.40
@@ -5351,10 +5091,6 @@ Nodes (5): Connections to other communities, Live Query (requires Dataview plugi
 ### Community 963 - "push.js.md"
 Cohesion: 0.40
 Nodes (5): Connections to other communities, Live Query (requires Dataview plugin), Members, push.js.md, Top bridge nodes
-
-### Community 964 - "ref_node_fs"
-Cohesion: 0.40
-Nodes (5): Connections to other communities, Live Query (requires Dataview plugin), Members, ref_node_fs, Top bridge nodes
 
 ### Community 965 - "🐛 Resolução: Problema ao Adicionar Lembretes"
 Cohesion: 0.40
@@ -5407,10 +5143,6 @@ Nodes (5): Connections to other communities, Live Query (requires Dataview plugi
 ### Community 977 - "Test-Driven Development"
 Cohesion: 0.40
 Nodes (5): Connections to other communities, Live Query (requires Dataview plugin), Members, Test-Driven Development, Top bridge nodes
-
-### Community 978 - "Using agent-skills with Cursor"
-Cohesion: 0.40
-Nodes (5): Connections to other communities, Live Query (requires Dataview plugin), Members, Top bridge nodes, Using agent-skills with Cursor
 
 ### Community 979 - "Using agent-skills with GitHub Copilot CLI"
 Cohesion: 0.40
@@ -5481,22 +5213,22 @@ Cohesion: 0.67
 Nodes (3): Integração Graphify + Obsidian, Live Query (requires Dataview plugin), Members
 
 ## Knowledge Gaps
-- **475 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **487 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `react` connect `App.tsx` to `NotificationService.ts`, `OrderDetail.tsx`, `package.json`, `_COMMUNITY_Community 7.md`, `PhotoUpload.tsx`, `OrderForm.tsx`, `budgetEngine.ts`?**
-  _High betweenness centrality (0.020) - this node is a cross-community bridge._
+- **Why does `react` connect `App.tsx` to `storage.ts`, `NotificationService.ts`, `_COMMUNITY_AlertsBanner.tsx.md`, `package.json`, `_COMMUNITY__COMMUNITY_Community 7.md`, `_COMMUNITY__COMMUNITY_Community 13.md`, `OrderDetail.tsx`, `central.ts`, `budgetEngine.ts`, `ModelFileUpload.tsx`?**
+  _High betweenness centrality (0.026) - this node is a cross-community bridge._
 - **Should `App.tsx` be split into smaller, more focused modules?**
-  _Cohesion score 0.02702702702702703 - nodes in this community are weakly interconnected._
-- **Why does `🗺️ Roadmap - Encomendas 3D` connect `🗺️ Roadmap - Encomendas 3D` to `00-INICIO.md`?**
+  _Cohesion score 0.035082458770614694 - nodes in this community are weakly interconnected._
+- **Why does `date-fns` connect `package.json` to `_COMMUNITY_AlertsBanner.tsx.md`?**
   _High betweenness centrality (0.005) - this node is a cross-community bridge._
 - **Should `_COMMUNITY__COMMUNITY_Community 12.md` be split into smaller, more focused modules?**
-  _Cohesion score 0.02021728861596599 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.022668611828077657 - nodes in this community are weakly interconnected._
+- **Why does `BudgetPage()` connect `budgetEngine.ts` to `App.tsx`, `OrderDetail.tsx`?**
+  _High betweenness centrality (0.004) - this node is a cross-community bridge._
 - **Should `_COMMUNITY__COMMUNITY_Community 16.md` be split into smaller, more focused modules?**
   _Cohesion score 0.020697167755991286 - nodes in this community are weakly interconnected._
 - **Should `_COMMUNITY__COMMUNITY_Community 14.md` be split into smaller, more focused modules?**
   _Cohesion score 0.022391732283464565 - nodes in this community are weakly interconnected._
-- **Should `_COMMUNITY_Community 2.md` be split into smaller, more focused modules?**
-  _Cohesion score 0.025210084033613446 - nodes in this community are weakly interconnected._

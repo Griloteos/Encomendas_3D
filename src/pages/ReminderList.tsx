@@ -2,7 +2,6 @@ import { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router'
 import { getReminders, updateReminder, deleteReminder, getOrders, updateOrder } from '../lib/storage'
 import { type Reminder, type ReminderCategory } from '../lib/supabase'
-import { useAuth } from '../lib/auth'
 import { formatDate } from '../utils/format'
 
 const categoryColors: Record<ReminderCategory, { bg: string; text: string }> = {
@@ -13,7 +12,6 @@ const categoryColors: Record<ReminderCategory, { bg: string; text: string }> = {
 }
 
 export default function ReminderList() {
-  const { signOut } = useAuth()
   const navigate = useNavigate()
   const [reminders, setReminders] = useState<Reminder[]>([])
   const [loading, setLoading] = useState(true)
@@ -89,51 +87,13 @@ export default function ReminderList() {
   return (
     <div className="min-h-screen bg-[#0f1117] text-[#c8cad3] pb-24">
       {/* Header */}
-      <header className="bg-[#161822] border-b border-[#282a3a] sticky top-0 z-10 px-4 py-3 flex items-center justify-between shadow-sm">
+      <header className="bg-[#161822] border-b border-[#282a3a] lg:sticky lg:top-0 z-10 px-4 py-3 flex items-center justify-between shadow-sm">
         <div className="flex items-center gap-3">
           <h1 className="text-xl font-bold text-white tracking-tight m-0">Lembretes & Tarefas</h1>
         </div>
-        <div className="flex items-center gap-2">
-          <button
-            onClick={() => navigate('/relatorio')}
-            className="text-xs font-medium text-blue-400 hover:text-blue-300 px-3 py-1.5 rounded-lg bg-[#282a3a] border border-[#353849] transition-colors"
-            title="Ver relatório de pendências"
-          >
-            📋 Relatório
-          </button>
-          <button
-            onClick={() => navigate('/notificacoes')}
-            className="text-xs font-medium text-amber-400 hover:text-amber-300 px-3 py-1.5 rounded-lg bg-[#282a3a] border border-[#353849] transition-colors"
-            title="Configurar notificações automáticas"
-          >
-            🔔 Notificações
-          </button>
-          <button
-            onClick={() => signOut()}
-            className="text-xs font-medium text-[#c8cad3] hover:text-white px-3 py-1.5 rounded-lg bg-[#282a3a] border border-[#353849] transition-colors"
-          >
-            Sair
-          </button>
-        </div>
       </header>
 
-      {/* Main Navigation Switcher (Encomendas / Lembretes) */}
       <div className="max-w-3xl mx-auto px-4 pt-4">
-        <div className="flex bg-[#161822] p-1 rounded-xl border border-[#282a3a]">
-          <button
-            onClick={() => navigate('/pedidos')}
-            className="flex-1 py-2 rounded-lg text-sm font-semibold text-[#9ca0b0] hover:text-white transition-all"
-          >
-            📦 Encomendas
-          </button>
-          <button
-            onClick={() => navigate('/lembretes')}
-            className="flex-1 py-2 rounded-lg text-sm font-semibold bg-blue-600 text-white shadow-sm transition-all"
-          >
-            📝 Lembretes
-          </button>
-        </div>
-
         {/* Tabs (Pendentes / Concluídos) */}
         <div className="flex border-b border-[#282a3a] mt-4">
           <button

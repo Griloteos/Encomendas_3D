@@ -2,6 +2,7 @@ import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router'
 import { AuthProvider } from './lib/auth'
 import Login from './pages/Login'
 import ProtectedLayout from './components/ProtectedLayout'
+import DashboardPage from './pages/DashboardPage'
 import OrderList from './pages/OrderList'
 import OrderForm from './pages/OrderForm'
 import OrderDetail from './pages/OrderDetail'
@@ -11,6 +12,11 @@ import ReportPage from './pages/ReportPage'
 import NotificationSettings from './pages/NotificationSettings'
 import BudgetPage from './pages/BudgetPage'
 import BudgetPrintPage from './pages/BudgetPrintPage'
+import CentralOverview from './pages/central/CentralOverview'
+import CalendarPage from './pages/central/CalendarPage'
+import OpportunitiesPage from './pages/central/OpportunitiesPage'
+import TasksPage from './pages/central/TasksPage'
+import CampaignsPage from './pages/central/CampaignsPage'
 import './App.css'
 
 export default function App() {
@@ -20,6 +26,10 @@ export default function App() {
         <Routes>
           <Route path="/login" element={<Login />} />
           <Route element={<ProtectedLayout />}>
+            {/* Página principal */}
+            <Route path="/" element={<DashboardPage />} />
+
+            {/* Ferramentas */}
             <Route path="/pedidos" element={<OrderList />} />
             <Route path="/pedidos/novo" element={<OrderForm />} />
             <Route path="/pedidos/:id" element={<OrderDetail />} />
@@ -31,7 +41,13 @@ export default function App() {
             <Route path="/notificacoes" element={<NotificationSettings />} />
             <Route path="/orcamento" element={<BudgetPage />} />
             <Route path="/orcamento/proposta" element={<BudgetPrintPage />} />
-            <Route path="/" element={<Navigate to="/pedidos" replace />} />
+
+            {/* Central Inteligente */}
+            <Route path="/central" element={<CentralOverview />} />
+            <Route path="/central/calendario" element={<CalendarPage />} />
+            <Route path="/central/oportunidades" element={<OpportunitiesPage />} />
+            <Route path="/central/tarefas" element={<TasksPage />} />
+            <Route path="/central/campanhas" element={<CampaignsPage />} />
           </Route>
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
