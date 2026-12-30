@@ -357,64 +357,122 @@ function trafficToInterest(raw: string): number {
   return Math.max(10, Math.min(100, Math.round(10 + 15 * Math.log10(Math.max(value, 100) / 100))))
 }
 
-async function scanTrends(service: SupabaseClient, userId: string): Promise<ScanOutcome> {
-  const res = await fetch(
-    'https://trends.google.com/trends/api/dailytrends?hl=pt-BR&geo=BR&ns=15'
-  )
-  if (!res.ok) throw new Error(`Google Trends respondeu ${res.status}`)
+// Endpoints candidatos: JSON principal e RSS legado (o Google mudou/quebrou o
+// dailytrends em alguns anos — tenta os dois com UA de navegador antes de falhar)
+const TREND_ENDPOINTS = [
+  { label: 'dailytrends', url: 'https://trends.google.com/trends/api/dailytrends?hl=pt-BR&geo=BR&ns=15', kind: 'json' },
+  { label: 'rss', url: 'https://trends.google.com/trends/trendingsearches/rss?geo=BR', kind: 'rss' }
+] as const
 
-  const text = await res.text()
-  // A API prefixa a resposta com )]}'
+const BROWSER_UA =
+  'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36'
+
+type TrendTopic = { subject: string; traffic: string }
+
+function parseDailyTrends(text: string): TrendTopic[] {
+  // A API JSON prefixa a resposta com )]}'
   const jsonStart = text.indexOf('{')
-  if (jsonStart < 0) throw new Error('Google Trends: resposta sem JSON')
-  const payload = JSON.parse(text.slice(jsonStart)) as {
-    default?: {
-      topics?: Array<{ title?: { query?: string } | string; formattedTraffic?: string }>
+  if (jsonStart < 0) return []
+  try {
+    const payload = JSON.parse(text.slice(jsonStart)) as {
+      default?: {
+        topics?: Array<{ title?: { query?: string } | string; formattedTraffic?: string }>
+      }
+    }
+    return (payload.default?.topics ?? []).map((t) => ({
+      subject: typeof t.title === 'string' ? t.title : (t.title?.query ?? ''),
+      traffic: t.formattedTraffic ?? ''
+    }))
+  } catch {
+    return []
+  }
+}
+
+function parseTrendsRss(text: string): TrendTopic[] {
+  const items = text.split('<item>').slice(1)
+  const out: TrendTopic[] = []
+  for (const item of items) {
+    const title = /<title>(?:<!\[CDATA\[)?([\s\S]*?)(?:\]\]>)?<\/title>/.exec(item)
+    const traffic = /<ht:approx_traffic>(?:<!\[CDATA\[)?([\s\S]*?)(?:\]\]>)?<\/ht:approx_traffic>/.exec(item)
+    if (title && title[1].trim()) {
+      out.push({ subject: title[1].trim(), traffic: traffic?.[1]?.trim() ?? '' })
     }
   }
+  return out
+}
 
-  const topics = payload.default?.topics ?? []
-  if (topics.length === 0) throw new Error('Google Trends: nenhum tópico retornado')
+async function scanTrends(service: SupabaseClient, userId: string): Promise<ScanOutcome> {
+  const failures: string[] = []
 
-  // Dedup: não repete assunto observado nas últimas 26h
-  const since = new Date(Date.now() - 26 * HOUR_MS).toISOString()
-  const { data: recent } = await service
-    .from('trend_observations')
-    .select('subject')
-    .eq('user_id', userId)
-    .gte('observed_at', since)
-  const seen = new Set((recent ?? []).map((t) => normalize(t.subject)))
+  for (const endpoint of TREND_ENDPOINTS) {
+    try {
+      const res = await fetch(endpoint.url, {
+        headers: {
+          'User-Agent': BROWSER_UA,
+          'Accept-Language': 'pt-BR,pt;q=0.9'
+        }
+      })
+      if (!res.ok) {
+        failures.push(`${endpoint.label}=${res.status}`)
+        continue
+      }
 
-  const rows: Array<{
-    user_id: string
-    subject: string
-    source: string
-    interest_level: number
-    evidence: string | null
-  }> = []
+      const text = await res.text()
+      const topics =
+        endpoint.kind === 'json' ? parseDailyTrends(text) : parseTrendsRss(text)
+      if (topics.length === 0) {
+        failures.push(`${endpoint.label}=vazio`)
+        continue
+      }
 
-  for (const t of topics) {
-    const subject = typeof t.title === 'string' ? t.title : (t.title?.query ?? '')
-    const clean = subject.trim()
-    if (clean.length < 4 || seen.has(normalize(clean))) continue
-    rows.push({
-      user_id: userId,
-      subject: clean,
-      source: 'google_trends',
-      interest_level: trafficToInterest(t.formattedTraffic ?? ''),
-      evidence: t.formattedTraffic ?? null,
-    })
-  }
+      // Dedup: não repete assunto observado nas últimas 26h
+      const since = new Date(Date.now() - 26 * HOUR_MS).toISOString()
+      const { data: recent } = await service
+        .from('trend_observations')
+        .select('subject')
+        .eq('user_id', userId)
+        .gte('observed_at', since)
+      const seen = new Set((recent ?? []).map((t) => normalize(t.subject)))
 
-  if (rows.length > 0) {
-    const { error } = await service.from('trend_observations').insert(rows)
-    if (error) throw error
+      const rows: Array<{
+        user_id: string
+        subject: string
+        source: string
+        interest_level: number
+        evidence: string | null
+      }> = []
+
+      for (const t of topics) {
+        const clean = t.subject.trim()
+        if (clean.length < 4 || seen.has(normalize(clean))) continue
+        rows.push({
+          user_id: userId,
+          subject: clean,
+          source: 'google_trends',
+          interest_level: trafficToInterest(t.traffic),
+          evidence: t.traffic || null
+        })
+      }
+
+      if (rows.length > 0) {
+        const { error } = await service.from('trend_observations').insert(rows)
+        if (error) throw error
+      }
+
+      return {
+        source: 'trends',
+        status: 'ok',
+        inserted: rows.length,
+        detail: `${topics.length} tendências via ${endpoint.label}`
+      }
+    } catch (err) {
+      failures.push(`${endpoint.label}=${err instanceof Error ? err.message : 'erro'}`)
+    }
   }
 
   return {
     source: 'trends',
-    status: 'ok',
-    inserted: rows.length,
-    detail: `${topics.length} tendências verificadas`,
+    status: 'error',
+    detail: `Google Trends indisponível (${failures.join('; ')})`
   }
 }

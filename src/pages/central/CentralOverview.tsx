@@ -9,6 +9,7 @@ import {
   getLastScanAt,
   runCentralScan,
   runCentralAnalyze,
+  type ScanOutcome,
   type Opportunity,
   type Task,
   type Campaign,
@@ -31,6 +32,7 @@ export default function CentralOverview() {
   const [automation, setAutomation] = useState<{
     status: 'idle' | 'running' | 'done' | 'error'
     detail?: string
+    outcomes?: ScanOutcome[]
   }>({ status: 'idle' })
 
   useEffect(() => {
@@ -46,12 +48,13 @@ export default function CentralOverview() {
         if (last && Date.now() - new Date(last).getTime() < 23 * 3_600_000) return
       }
       setAutomation({ status: 'running' })
-      await runCentralScan()
+      const outcomes = await runCentralScan()
       const created = await runCentralAnalyze()
       setAutomation({
         status: 'done',
         detail:
-          created > 0 ? `${created} nova(s) oportunidade(s) em análise` : 'fontes atualizadas'
+          created > 0 ? `${created} nova(s) oportunidade(s) em análise` : 'fontes atualizadas',
+        outcomes
       })
       await loadAll()
     } catch (err: unknown) {
@@ -117,7 +120,29 @@ export default function CentralOverview() {
             </p>
           )}
           {automation.status === 'done' && (
-            <p className="text-xs text-emerald-400 mt-1.5">✅ {automation.detail}</p>
+            <div className="text-xs mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-1">
+              <span className="text-emerald-400">✅ {automation.detail}</span>
+              {automation.outcomes?.map((o) => (
+                <span
+                  key={o.source}
+                  title={o.detail}
+                  className={`px-1.5 py-0.5 rounded border ${
+                    o.status === 'ok'
+                      ? 'bg-emerald-500/10 border-emerald-500/30 text-emerald-300'
+                      : o.status === 'skipped'
+                        ? 'bg-[var(--color-surface-700)] border-[var(--color-surface-600)] text-[var(--color-surface-300)]'
+                        : 'bg-amber-500/10 border-amber-500/30 text-amber-300'
+                  }`}
+                >
+                  {o.source}{' '}
+                  {o.status === 'ok'
+                    ? `✓ ${o.inserted ?? 0}`
+                    : o.status === 'skipped'
+                      ? '⏭'
+                      : '⚠'}
+                </span>
+              ))}
+            </div>
           )}
           {automation.status === 'error' && (
             <p className="text-xs text-amber-400 mt-1.5" title={automation.detail}>
