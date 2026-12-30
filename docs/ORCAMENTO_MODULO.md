@@ -44,3 +44,25 @@ A nova página dedicada `/orcamento/proposta` oferece:
 - **Gerenciamento de Itens**: Adição rápida de até 8 produtos com nome, quantidade e peso.
 - **Visualização A4 Limpa**: Um layout em papel branco corporativo contendo cabeçalho institucional, dados do cliente, tabela de itens detalhada, totais consolidados e espaço para assinatura.
 - **Impressão Direta**: Botão dedicado para disparar a impressão nativa do navegador ou salvamento em PDF, ocultando automaticamente todos os controles interativos através de regras `@media print`.
+
+---
+
+## 🖨️ Refinamentos de Impressão/PDF (2026-12-30)
+
+Melhorias aplicadas em `src/pages/BudgetPrintPage.tsx` para garantir saída profissional:
+
+1. **Página A4 real**: regra `@page { size: A4; margin: 10mm }` — a impressão sai em A4 com margens uniformes, independentemente da configuração do navegador.
+2. **Cores preservadas**: `print-color-adjust: exact` no cartão da proposta — os tons de cinza e o destaque indigo dos totais são impressos mesmo com "gráficos de fundo" desativados.
+3. **Nome do arquivo PDF**: o `document.title` é definido como `Proposta-AXIOM-3D-{cliente}-{AAAA-MM-DD}` — ao escolher "Salvar como PDF", o arquivo já sai com nome adequado (em vez de "index.html" ou o título do app).
+4. **Controle de quebra de página**: classe `avoid-break` em cabeçalho, linhas da tabela, bloco de totais e assinatura — evita cortes feios entre páginas.
+5. **WYSIWYG no editor**: o cartão é limitado a `210mm` (largura do A4) na tela, então o que se vê corresponde ao que sai na impressão.
+6. **Wrapper escuro neutralizado na impressão**: o fundo dark da UI não vaza para o papel.
+7. **Responsivo**: barra superior e dados do cliente empilham corretamente em telas pequenas (Android).
+
+---
+
+## ⚠️ Nota: artefatos `.js` duplicados removidos
+
+Historicamente existiam cópias type-stripped dos módulos TypeScript em `src/` (`budgetEngine.js`, `storage.js`, `push.js`, `supabase.js`, `format.js`, `deadline.js`, `sw.js`, `NotificationService.js`), geradas por uma ferramenta de remoção de tipos.
+
+**O Vite resolve `.js` antes de `.ts`**, então o runtime usava essas cópias — edições nos arquivos `.ts` eram silenciosamente ignoradas. Todos os 8 pares foram verificados como equivalentes e os `.js` foram **removidos** (2026-12-30). O código agora executa diretamente das fontes `.ts`. Não recrie esses arquivos.
