@@ -420,9 +420,9 @@
     "semantic_hash": ""
   },
   "docs/BUG_LEMBRETES_RESOLUCAO.md": {
-    "mtime": 1792463228.2112992,
-    "seen": 1792463257.4783652,
-    "ast_hash": "0df99804cc8c88756b30e12da2411e61",
+    "mtime": 1798669537.9944801,
+    "seen": 1798670742.78201,
+    "ast_hash": "03afbc6731bb7d2545c63af42019b768",
     "semantic_hash": ""
   },
   "docs/NOTIFICACOES_SISTEMA.md": {
@@ -31397,12 +31397,6 @@
     "ast_hash": "ccc51f64c195cc789e96a512a1340c68",
     "semantic_hash": ""
   },
-  "plug_design.json": {
-    "mtime": 1794279737.6251073,
-    "seen": 1798664802.8433664,
-    "ast_hash": "8393be767a30d788ddf652179e074cb8",
-    "semantic_hash": ""
-  },
   "src/App.css": {
     "mtime": 1792017286.8121574,
     "seen": 1798664802.8433664,
@@ -31422,9 +31416,9 @@
     "semantic_hash": ""
   },
   "src/lib/central.ts": {
-    "mtime": 1798667401.7157712,
-    "seen": 1798668188.9467573,
-    "ast_hash": "4b006c6a517cb8e4c7f9e2ff054028ba",
+    "mtime": 1798670349.3938904,
+    "seen": 1798670742.768489,
+    "ast_hash": "0ef82ca3e6230ae355c8938f563e9e1d",
     "semantic_hash": ""
   },
   "src/pages/DashboardPage.tsx": {
@@ -31446,15 +31440,15 @@
     "semantic_hash": ""
   },
   "src/pages/central/CentralOverview.tsx": {
-    "mtime": 1798668015.6648068,
-    "seen": 1798668188.9477572,
-    "ast_hash": "0571244fe13fa8341c4cbe56661713a6",
+    "mtime": 1798670388.068093,
+    "seen": 1798670742.7713878,
+    "ast_hash": "797e4774df89196f6d1f00d1bd0df8f6",
     "semantic_hash": ""
   },
   "src/pages/central/OpportunitiesPage.tsx": {
-    "mtime": 1798667720.9466474,
-    "seen": 1798668188.9477572,
-    "ast_hash": "d3c5cd070473253a328b964c6aaff2ba",
+    "mtime": 1798670437.3371294,
+    "seen": 1798670742.7713878,
+    "ast_hash": "215717a73a07ce733b4a14ceb30ca61a",
     "semantic_hash": ""
   },
   "src/pages/central/TasksPage.tsx": {
@@ -31464,9 +31458,21 @@
     "semantic_hash": ""
   },
   "docs/CENTRAL_INTELIGENTE.md": {
-    "mtime": 1798667346.08854,
-    "seen": 1798668188.9573011,
-    "ast_hash": "ff4520f2ca6406da71853327a817fd08",
+    "mtime": 1798670692.3651404,
+    "seen": 1798670742.78201,
+    "ast_hash": "a6894fc28bc8621e5523c78d72ca2cff",
+    "semantic_hash": ""
+  },
+  "supabase/functions/central-analyze/index.ts": {
+    "mtime": 1798670296.9447126,
+    "seen": 1798670742.772391,
+    "ast_hash": "e817b3e5ed3fcf106188f719549e51a9",
+    "semantic_hash": ""
+  },
+  "supabase/functions/central-scan/index.ts": {
+    "mtime": 1798670296.9447126,
+    "seen": 1798670742.772391,
+    "ast_hash": "ccdf6219ff1e16ff7cd1946e96c71748",
     "semantic_hash": ""
   },
   "package-lock.json": {

@@ -6,6 +6,9 @@ import {
   getCampaigns,
   getEvents,
   getAutomationLogs,
+  getLastScanAt,
+  runCentralScan,
+  runCentralAnalyze,
   type Opportunity,
   type Task,
   type Campaign,
@@ -25,10 +28,39 @@ export default function CentralOverview() {
   const [logs, setLogs] = useState<AutomationLog[]>([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
+  const [automation, setAutomation] = useState<{
+    status: 'idle' | 'running' | 'done' | 'error'
+    detail?: string
+  }>({ status: 'idle' })
 
   useEffect(() => {
-    loadAll()
+    loadAll().then(() => maybeAutomate(false))
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
+
+  // Fase 5/6: coleta + análise automática (no máximo 1x por dia, §2.3)
+  async function maybeAutomate(force: boolean) {
+    try {
+      if (!force) {
+        const last = await getLastScanAt()
+        if (last && Date.now() - new Date(last).getTime() < 23 * 3_600_000) return
+      }
+      setAutomation({ status: 'running' })
+      await runCentralScan()
+      const created = await runCentralAnalyze()
+      setAutomation({
+        status: 'done',
+        detail:
+          created > 0 ? `${created} nova(s) oportunidade(s) em análise` : 'fontes atualizadas'
+      })
+      await loadAll()
+    } catch (err: unknown) {
+      setAutomation({
+        status: 'error',
+        detail: err instanceof Error ? err.message : 'erro desconhecido'
+      })
+    }
+  }
 
   async function loadAll() {
     try {
@@ -73,11 +105,34 @@ export default function CentralOverview() {
 
   return (
     <div className="min-h-screen pb-24">
-      <header className="px-4 sm:px-6 pt-6 pb-1 max-w-5xl mx-auto">
-        <h1 className="text-2xl sm:text-3xl font-black text-white tracking-tight">🧠 Central Inteligente</h1>
-        <p className="text-sm text-[var(--color-surface-300)] mt-1">
-          Oportunidades, campanhas e tarefas da Axiom 3D em um só lugar.
-        </p>
+      <header className="px-4 sm:px-6 pt-6 pb-1 max-w-5xl mx-auto flex items-start justify-between gap-4">
+        <div>
+          <h1 className="text-2xl sm:text-3xl font-black text-white tracking-tight">🧠 Central Inteligente</h1>
+          <p className="text-sm text-[var(--color-surface-300)] mt-1">
+            Oportunidades, campanhas e tarefas da Axiom 3D em um só lugar.
+          </p>
+          {automation.status === 'running' && (
+            <p className="text-xs text-blue-300 mt-1.5 animate-pulse">
+              🔄 Verificando fontes externas (tendências, lançamentos, feriados)…
+            </p>
+          )}
+          {automation.status === 'done' && (
+            <p className="text-xs text-emerald-400 mt-1.5">✅ {automation.detail}</p>
+          )}
+          {automation.status === 'error' && (
+            <p className="text-xs text-amber-400 mt-1.5" title={automation.detail}>
+              ⚠️ Coleta automática indisponível — você pode tentar de novo
+            </p>
+          )}
+        </div>
+        <button
+          onClick={() => maybeAutomate(true)}
+          disabled={automation.status === 'running'}
+          className="btn-secondary text-xs py-2 px-3 shrink-0 disabled:opacity-50"
+          title="Consulta as fontes externas e gera oportunidades na hora"
+        >
+          {automation.status === 'running' ? '⏳ Verificando…' : '🔄 Verificar agora'}
+        </button>
       </header>
 
       <div className="max-w-5xl mx-auto px-4 sm:px-6 space-y-6 mt-4">

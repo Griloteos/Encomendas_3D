@@ -51,14 +51,14 @@ Em resumo, o sistema:
 
 ### 2.2 Fontes de informação
 
-| Fonte | Uso | Tipo de acesso |
-|---|---|---|
-| Google Trends | Crescimento de pesquisas e interesse | API / scraping próprio |
-| TMDB | Filmes, séries, estreias | API REST (chave própria) |
-| RAWG | Lançamentos de videogames | API REST (chave própria) |
-| CBF | Calendário do futebol brasileiro | Fonte oficial / RSS |
-| FIFA | Competições internacionais | Fonte oficial / RSS |
-| Governo Federal | Feriados e datas oficiais (INR) | API aberta |
+| Fonte | Uso | Tipo de acesso | Status (2026-12-30) |
+|---|---|---|---|
+| Google Trends | Crescimento de pesquisas e interesse | API diária | ✅ implementada (sem chave, pode bloquear) |
+| TMDB | Filmes, séries, estreias | API REST (chave própria) | ✅ implementada (requer `TMDB_API_KEY`) |
+| RAWG | Lançamentos de videogames | API REST (chave própria) | ✅ implementada (requer `RAWG_API_KEY`) |
+| CBF | Calendário do futebol brasileiro | Fonte oficial / RSS | ⏳ sem API pública estável |
+| FIFA | Competições internacionais | Fonte oficial / RSS | ⏳ sem API pública estável |
+| Feriados nacionais (nager.at) | Datas oficiais BR (substitui INR) | API aberta | ✅ implementada (sem chave) |
 
 **Regra:** usar API quando disponível; fontes oficiais ou RSS quando não houver API adequada.
 Cada registro guardado leva `source`, `source_url`, `date_confidence` e `last_verified_at`
@@ -313,19 +313,66 @@ ferramentas: Início, Encomendas, Lembretes, Orçamento, Relatório, Notificaç�
 
 ---
 
-## 10. Próximo passo — backend de automação (Fase 2)
+## 10. Backend de automação (Fase 5 + 6) — implementado
 
-1. **`central-scan` (Edge Function + cron):** coleta diária/semanal das fontes da §2.2,
-   deduplicação e gravação com `last_verified_at`.
-2. **`central-analyze` (Edge Function + LLM):** recebe eventos novos + estado real da loja
-   (pedidos, custos, estoque) e produz `opportunities` com score, breakdown e notas.
-3. **`central-plan` (gerador de tarefas):** oportunidade aprovada → campanha + tarefas com
+### 10.1 `central-scan` (Edge Function — coleta) ✅
+
+- **Fontes:** feriados BR (`nager.at`, sem chave), TMDB (filmes/séries), RAWG (games),
+  Google Trends (tendências). CBF/FIFA ficam para iteração futura (RSS oficial).
+- **Frequência (§2.3):** feriados semanalmente; demais fontes diariamente — controlada
+  pela última execução registrada em `automation_logs` (`scan:<fonte>`).
+- **Deduplicação:** índice único `(user_id, source, title, start_date)` + comparação com
+  eventos de qualquer fonte (não duplica o seed de datas). Reexecução atualiza
+  `last_verified_at`.
+- **Robustez:** fonte sem chave ou fora do ar é registrada como `skipped`/`error` sem
+  derrubar as demais.
+
+### 10.2 `central-analyze` (Edge Function — IA) ✅
+
+- **Modo determinístico (padrão):** aplica os pesos da §5.1 sobre dados reais — tendências
+  recentes (procura), perfil da categoria (margem/alcance), encomendas e tarefas de
+  produção em aberto (capacidade) e dias até o evento (tempo). Gera justificativas da §5.2.
+- **Modo LLM (opcional):** se `LLM_API_KEY` estiver definida, envia o contexto para o
+  modelo pedindo o mesmo JSON de score; em falha volta ao modo determinístico.
+- **Regras:** máximo de 5 oportunidades novas por execução, dedup por evento, histórico
+  em `automation_logs` (`central_analyze`).
+
+### 10.3 Autenticação das duas funções
+
+| Modo | Credencial | Escopo |
+|---|---|---|
+| Usuário | JWT do usuário logado (gatilho do app) | só os dados dele |
+| Cron | `Authorization: Bearer <CRON_SECRET>` | todos os usuários |
+
+Sem credencial → `401`. `verify_jwt` fica desligado porque a função valida por conta própria
+(mesmo padrão da `daily-alerts`).
+
+### 10.4 Gatilho de execução
+
+O app dispara **scan + analyze automaticamente** na abertura da Visão Geral da Central
+(no máximo 1x por dia) e oferece os botões **"🔄 Verificar agora"** e **"🧠 Analisar agora"**.
+Para execução programada em servidor (cron do Supabase Dashboard), basta agendar a função
+e definir `CRON_SECRET`.
+
+### 10.5 Segredos (Supabase Dashboard → Edge Functions → Secrets)
+
+| Segredo | Necessário? | O que habilita |
+|---|---|---|
+| `TMDB_API_KEY` | opcional | estreias de filmes/séries |
+| `RAWG_API_KEY` | opcional | lançamentos de games |
+| `LLM_API_KEY` (+ `LLM_BASE_URL`, `LLM_MODEL`) | opcional | score via IA em vez da heurística |
+| `CRON_SECRET` | opcional | execução programada fora do app |
+
+Sem nenhum segredo, feriados e tendências já funcionam.
+
+### 10.6 Pendências do backend
+
+1. **`central-plan` (gerador de tarefas):** oportunidade aprovada → campanha + tarefas com
    dependências, retrocalculadas a partir do evento (§3.1).
-4. **Reavaliação semanal:** recalcula score de campanhas ativas e sugere ajustes.
-5. **Aprendizado:** compara `campaigns` × vendas (`orders` criadas no período) e grava
+2. **Reavaliação semanal:** recalcula score de campanhas ativas e sugere ajustes.
+3. **Aprendizado:** compara `campaigns` × vendas (`orders` criadas no período) e grava
    `trend_observations`/`automation_logs` com o que funcionou.
-6. **Segredos:** `TMDB_API_KEY`, `RAWG_API_KEY`, `OPENAI_API_KEY` (ou equivalente) no
-   Supabase Secrets — nunca no bundle do navegador.
+4. **CBF/FIFA:** adicionar quando houver RSS/API estável.
 
 ---
 
@@ -338,17 +385,17 @@ ferramentas: Início, Encomendas, Lembretes, Orçamento, Relatório, Notificaç�
 | 2 | Menu lateral + nova página principal (Início) | ✅ Concluído |
 | 3 | Central Inteligente: 5 páginas + CRUD | ✅ Concluído |
 | 4 | Seed de eventos padrão + checklist semanal recorrente | ✅ Concluído |
-| 5 | Edge functions de coleta (fontes externas) | ⏳ Pendente |
-| 6 | Análise de IA (score + justificativas) | ⏳ Pendente |
-| 7 | Gerador automático de campanhas/tarefas | ⏳ Pendente |
+| 5 | Edge functions de coleta (fontes externas) | ✅ Concluído (`central-scan`) |
+| 6 | Análise de IA (score + justificativas) | ✅ Concluído (`central-analyze` — heurística + LLM opcional) |
+| 7 | Gerador automático de campanhas/tarefas | ⏳ Pendente (`central-plan`) |
 | 8 | Aprendizado com resultados e relatório de campanhas | ⏳ Pendente |
 
-### Como habilitar (importante)
+### Banco de dados (já aplicado)
 
-As tabelas novas precisam da migration executada no Supabase Dashboard
-(SQL Editor → colar `supabase/migrations/20261230000001_central_inteligente.sql` → Run),
-**mesmo processo da migration de `reminders`** (ver `docs/BUG_LEMBRETES_RESOLUCAO.md`).
-Até lá, as páginas da Central mostrarão o estado vazio com instrução.
+As migrations de `reminders` e `central_inteligente` **já foram aplicadas no banco de
+produção** (2026-12-30, via Supabase MCP) — 10 tabelas com RLS de dono ativo e policies
+otimizadas com `(select auth.uid())`. Os arquivos em `supabase/migrations/` ficam no
+repositório como histórico (idempotentes: `if not exists`).
 
 ---
 

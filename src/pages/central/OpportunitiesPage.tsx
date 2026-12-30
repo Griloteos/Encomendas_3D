@@ -5,6 +5,7 @@ import {
   updateOpportunity,
   deleteOpportunity,
   logAutomation,
+  runCentralAnalyze,
   type Opportunity,
   type OpportunityStatus
 } from '../../lib/central'
@@ -38,6 +39,26 @@ export default function OpportunitiesPage() {
   const [showForm, setShowForm] = useState(false)
   const [form, setForm] = useState({ description: '', notes: '', score: 50, products: '' })
   const [saving, setSaving] = useState(false)
+  const [analyzing, setAnalyzing] = useState(false)
+  const [analyzeMsg, setAnalyzeMsg] = useState('')
+
+  async function handleAnalyze() {
+    try {
+      setAnalyzing(true)
+      setAnalyzeMsg('')
+      const created = await runCentralAnalyze()
+      setAnalyzeMsg(
+        created > 0
+          ? `${created} nova(s) oportunidade(s) encontrada(s)`
+          : 'Nada novo — todos os eventos já foram analisados'
+      )
+      await loadOpps()
+    } catch (err: unknown) {
+      setAnalyzeMsg(err instanceof Error ? err.message : 'Erro ao analisar')
+    } finally {
+      setAnalyzing(false)
+    }
+  }
 
   useEffect(() => {
     loadOpps()
@@ -122,15 +143,33 @@ export default function OpportunitiesPage() {
             tempo (15%).
           </p>
         </div>
-        <button
-          onClick={() => setShowForm(!showForm)}
-          className="btn-primary text-xs py-2 px-3 shrink-0"
-        >
-          {showForm ? 'Cancelar' : '+ Nova'}
-        </button>
+        <div className="flex gap-2 shrink-0">
+          <button
+            onClick={handleAnalyze}
+            disabled={analyzing}
+            className="btn-secondary text-xs py-2 px-3 disabled:opacity-50"
+            title="Roda a IA sobre os eventos futuros e sugere novas oportunidades"
+          >
+            {analyzing ? '⏳ Analisando…' : '🧠 Analisar agora'}
+          </button>
+          <button
+            onClick={() => setShowForm(!showForm)}
+            className="btn-primary text-xs py-2 px-3 shrink-0"
+          >
+            {showForm ? 'Cancelar' : '+ Nova'}
+          </button>
+        </div>
       </header>
 
       <div className="max-w-4xl mx-auto px-4 sm:px-6 space-y-5 mt-4">
+        {analyzeMsg && (
+          <div className="p-3 bg-blue-500/10 border border-blue-500/30 rounded-lg text-sm text-blue-300 flex items-center justify-between gap-3">
+            <span>{analyzeMsg}</span>
+            <button onClick={() => setAnalyzeMsg('')} className="text-blue-400 hover:text-white">
+              ✕
+            </button>
+          </div>
+        )}
         {error && (
           <div className="p-3 bg-amber-500/10 border border-amber-500/30 rounded-lg text-sm text-amber-300">
             {error}

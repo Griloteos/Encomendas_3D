@@ -282,6 +282,43 @@ export async function logAutomation(action: string, result?: string): Promise<vo
 }
 
 // ------------------------------------------------------------
+// Motor de automação (edge functions central-scan / central-analyze)
+// ------------------------------------------------------------
+
+/** Última varredura bem-sucedida (ação `scan:*`), ou null se nunca rodou. */
+export async function getLastScanAt(): Promise<string | null> {
+  const { data, error } = await supabase
+    .from('automation_logs')
+    .select('executed_at')
+    .like('action', 'scan:%')
+    .order('executed_at', { ascending: false })
+    .limit(1)
+  if (error) throw error
+  return data?.[0]?.executed_at ?? null
+}
+
+export interface ScanOutcome {
+  source: string
+  status: 'ok' | 'skipped' | 'error'
+  inserted?: number
+  detail?: string
+}
+
+/** Dispara a coleta das fontes externas (Fase 5). */
+export async function runCentralScan(): Promise<ScanOutcome[]> {
+  const { data, error } = await supabase.functions.invoke('central-scan')
+  if (error) throw new Error(error.message || 'Falha ao executar central-scan')
+  return (data?.outcomes ?? []) as ScanOutcome[]
+}
+
+/** Dispara a análise de oportunidades (Fase 6). Retorna o nº de oportunidades criadas. */
+export async function runCentralAnalyze(): Promise<number> {
+  const { data, error } = await supabase.functions.invoke('central-analyze')
+  if (error) throw new Error(error.message || 'Falha ao executar central-analyze')
+  return (data?.created?.[0]?.opportunities ?? 0) as number
+}
+
+// ------------------------------------------------------------
 // Seeds padrão (executados uma única vez, do cliente)
 // ------------------------------------------------------------
 
