@@ -31446,9 +31446,9 @@
     "semantic_hash": ""
   },
   "src/pages/central/OpportunitiesPage.tsx": {
-    "mtime": 1798673589.1551254,
-    "seen": 1798673685.9844625,
-    "ast_hash": "5a9dd7bd80b05dc3bde9bb326945b3a9",
+    "mtime": 1798674327.98058,
+    "seen": 1798674393.6201916,
+    "ast_hash": "8ef6c1f928b42076af022219e42621c8",
     "semantic_hash": ""
   },
   "src/pages/central/TasksPage.tsx": {

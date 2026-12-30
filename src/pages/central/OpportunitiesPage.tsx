@@ -7,6 +7,7 @@ import {
   logAutomation,
   runCentralAnalyze,
   generateCampaignFromOpportunity,
+  getCampaigns,
   type Opportunity,
   type OpportunityStatus
 } from '../../lib/central'
@@ -43,6 +44,8 @@ export default function OpportunitiesPage() {
   const [analyzing, setAnalyzing] = useState(false)
   const [analyzeMsg, setAnalyzeMsg] = useState('')
   const [planMsg, setPlanMsg] = useState<{ tone: 'ok' | 'warn'; text: string } | null>(null)
+  const [pendingGen, setPendingGen] = useState<Opportunity[]>([])
+  const [generating, setGenerating] = useState(false)
 
   async function handleAnalyze() {
     try {
@@ -68,7 +71,21 @@ export default function OpportunitiesPage() {
 
   async function loadOpps() {
     try {
-      setOpps(await getOpportunities())
+      const list = await getOpportunities()
+      setOpps(list)
+      // Recuperação: oportunidades aprovadas sem campanha vinculada (ex.: aprovadas
+      // antes da Fase 7 ou quando a geração falhou) — §3.1
+      try {
+        const campaigns = await getCampaigns()
+        const withCampaign = new Set(
+          campaigns.map((c) => c.opportunity_id).filter(Boolean)
+        )
+        setPendingGen(
+          list.filter((o) => o.status === 'aprovada' && !withCampaign.has(o.id))
+        )
+      } catch {
+        setPendingGen([])
+      }
     } catch (err: unknown) {
       setError(
         err instanceof Error
@@ -93,6 +110,7 @@ export default function OpportunitiesPage() {
       if (status === 'aprovada') {
         try {
           const plan = await generateCampaignFromOpportunity(updated)
+          setPendingGen((prev) => prev.filter((o) => o.id !== id))
           setPlanMsg({
             tone: 'ok',
             text: plan.reused
@@ -151,6 +169,30 @@ export default function OpportunitiesPage() {
     }
   }
 
+  async function handleGeneratePending() {
+    if (pendingGen.length === 0) return
+    setGenerating(true)
+    let ok = 0
+    let fail = 0
+    for (const opp of pendingGen) {
+      try {
+        await generateCampaignFromOpportunity(opp)
+        ok++
+      } catch {
+        fail++
+      }
+    }
+    setGenerating(false)
+    setPlanMsg({
+      tone: fail === 0 ? 'ok' : 'warn',
+      text:
+        fail === 0
+          ? `🚀 ${ok} campanha(s) gerada(s) com plano de tarefas — veja em Campanhas`
+          : `${ok} campanha(s) gerada(s), ${fail} falha(ram) — tente novamente`
+    })
+    await loadOpps()
+  }
+
   const visible = opps.filter((o) => o.status === tab)
 
   return (
@@ -189,6 +231,21 @@ export default function OpportunitiesPage() {
             <span>{analyzeMsg}</span>
             <button onClick={() => setAnalyzeMsg('')} className="text-blue-400 hover:text-white">
               ✕
+            </button>
+          </div>
+        )}
+        {pendingGen.length > 0 && (
+          <div className="p-3 bg-blue-500/10 border border-blue-500/30 rounded-lg text-sm text-blue-200 flex items-center justify-between gap-3">
+            <span>
+              🚀 {pendingGen.length} oportunidade(s) aprovada(s) ainda sem campanha —
+              gerar o plano de tarefas agora?
+            </span>
+            <button
+              onClick={handleGeneratePending}
+              disabled={generating}
+              className="btn-primary text-xs py-1.5 px-3 shrink-0 disabled:opacity-50"
+            >
+              {generating ? '⏳ Gerando…' : 'Gerar campanhas'}
             </button>
           </div>
         )}
