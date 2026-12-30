@@ -28,3 +28,6 @@ dist-ssr
 .claude/skills/agent-skills/
 .claude/skills/web-quality/
 
+
+# Artefato local de design (não versionar)
+plug_design.json

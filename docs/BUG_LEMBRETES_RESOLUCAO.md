@@ -1,8 +1,15 @@
 # 🐛 Resolução: Problema ao Adicionar Lembretes
 
 **Data**: 2026-10-20  
-**Status**: ✅ Investigado  
+**Status**: ✅ **RESOLVIDO (2026-12-30)** — tabela `reminders` confirmada no banco de produção  
 **Componentes**: [[ReminderForm]], [[createReminder]], [[storage]], [[supabase]]
+
+> **Atualização 2026-12-30:** verificado via Supabase MCP que a tabela `reminders`
+> **já existe no banco de produção** com RLS habilitado — a migration foi aplicada em
+> algum momento e este documento está desatualizado. Nenhuma ação é mais necessária.
+> Nessa mesma verificação, as policies de todas as 10 tabelas foram otimizadas para
+> `(select auth.uid())` (recomendação de performance da Supabase) e a função
+> `set_updated_at` recebeu `search_path` fixo.
 
 ---
 
@@ -226,13 +233,13 @@ Após seguir os passos:
 |------------|--------|------------|
 | ReminderForm.tsx | ✅ OK | Validação implementada |
 | storage.ts → createReminder | ✅ OK | Função correta |
-| Migration SQL | ✅ OK | Schema completo |
-| RLS Policies | ✅ OK | Política configurada |
+| Migration SQL | ✅ **APLICADA** | Tabela `reminders` existe no banco de produção (verificado 2026-12-30) |
+| RLS Policies | ✅ **APLICADA** | "owner full access" ativa + otimizada com `(select auth.uid())` |
 | Mensagens de erro | ✅ OK | Informativas |
 
-**Causa provável**: Tabela `reminders` não foi criada no banco de dados do Supabase.
+**Causa provável (histórica)**: Tabela `reminders` não foi criada no banco de dados do Supabase.
 
-**Solução**: Executar a migration SQL no Supabase Dashboard.
+**Solução**: ~~Executar a migration SQL no Supabase Dashboard.~~ **Já resolvido — tabela confirmada em produção.**
 
 ---
 
@@ -246,4 +253,4 @@ Após seguir os passos:
 ---
 
 **Documentado em**: 2026-10-20  
-**Atualizado em**: 2026-10-20
+**Atualizado em**: 2026-12-30 (migration confirmada em produção + otimização RLS)
