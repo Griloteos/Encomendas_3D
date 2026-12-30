@@ -1,0 +1,39 @@
+{
+  "directed": false,
+  "multigraph": false,
+  "graph": {},
+  "nodes": [
+    {
+      "id": "plug_design.json",
+      "label": "plug_design.json",
+      "community": 0,
+      "file_type": "concept",
+      "norm_label": "plug_design.json",
+      "source_file": "plug_design.json",
+      "type": "file",
+      "val": 10
+    },
+    {
+      "id": "src_app_tsx",
+      "label": "App.tsx",
+      "community": 0,
+      "file_type": "concept",
+      "norm_label": "app.tsx",
+      "source_file": "src/App.tsx",
+      "type": "file",
+      "val": 10
+    }
+  ],
+  "links": [
+    {
+      "source": "src_app_tsx",
+      "target": "plug_design.json",
+      "relation": "imports",
+      "confidence_score": 1.0,
+      "source_file": "src/App.tsx",
+      "type": "EXTRACTED"
+    }
+  ],
+  "hyperedges": [],
+  "built_at_commit": "352b4b0c96fcf29727b21485f60b92805b1a1132"
+}

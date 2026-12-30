@@ -1,0 +1,29 @@
+{
+  "nodes": [
+    {
+      "id": "App.tsx",
+      "type": "file",
+      "val": 10,
+      "label": "App.tsx",
+      "source_file": "src/App.tsx"
+    },
+    {
+      "id": "plug_design.json",
+      "type": "file",
+      "val": 10,
+      "label": "plug_design.json",
+      "source_file": "plug_design.json"
+    }
+  ],
+  "edges": [
+    {
+      "source": "App.tsx",
+      "target": "plug_design.json",
+      "relation": "imports",
+      "type": "EXTRACTED"
+    }
+  ],
+  "hyperedges": [],
+  "input_tokens": 0,
+  "output_tokens": 0
+}
