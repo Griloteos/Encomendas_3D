@@ -202,7 +202,11 @@ export default function TasksPage() {
 
       <div className="max-w-4xl mx-auto px-4 sm:px-6 space-y-4 mt-4">
         {error && (
-          <div className="p-3 bg-amber-500/10 border border-amber-500/30 rounded-lg text-sm text-amber-300">
+          <div
+            role="status"
+            aria-live="polite"
+            className="p-3 bg-amber-500/10 border border-amber-500/30 rounded-lg text-sm text-amber-300"
+          >
             {error}
           </div>
         )}
@@ -218,6 +222,7 @@ export default function TasksPage() {
               value={form.title}
               onChange={(e) => setForm({ ...form, title: e.target.value })}
               placeholder="Ex.: Fotografar produtos novos"
+              aria-label="Título da tarefa"
               className="input-field text-sm"
               required
               maxLength={200}
@@ -226,6 +231,7 @@ export default function TasksPage() {
               value={form.description}
               onChange={(e) => setForm({ ...form, description: e.target.value })}
               placeholder="Descrição (opcional)"
+              aria-label="Descrição da tarefa"
               className="input-field text-sm"
               rows={2}
             />
@@ -235,6 +241,7 @@ export default function TasksPage() {
                 <input
                   type="date"
                   value={form.due_date}
+                  aria-label="Data de vencimento"
                   onChange={(e) => setForm({ ...form, due_date: e.target.value })}
                   className="input-field text-sm"
                 />
@@ -243,6 +250,7 @@ export default function TasksPage() {
                 <label className="text-xs text-[var(--color-surface-300)]">Prioridade</label>
                 <select
                   value={form.priority}
+                  aria-label="Prioridade da tarefa"
                   onChange={(e) => setForm({ ...form, priority: e.target.value as TaskPriority })}
                   className="input-field text-sm"
                 >
@@ -255,6 +263,7 @@ export default function TasksPage() {
                 <label className="text-xs text-[var(--color-surface-300)]">Categoria</label>
                 <select
                   value={form.category}
+                  aria-label="Categoria da tarefa"
                   onChange={(e) => setForm({ ...form, category: e.target.value as TaskCategory })}
                   className="input-field text-sm"
                 >

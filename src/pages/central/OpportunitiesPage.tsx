@@ -298,7 +298,11 @@ export default function OpportunitiesPage() {
           </div>
         )}
         {error && (
-          <div className="p-3 bg-amber-500/10 border border-amber-500/30 rounded-lg text-sm text-amber-300">
+          <div
+            role="status"
+            aria-live="polite"
+            className="p-3 bg-amber-500/10 border border-amber-500/30 rounded-lg text-sm text-amber-300"
+          >
             {error}
           </div>
         )}
@@ -314,6 +318,7 @@ export default function OpportunitiesPage() {
               value={form.description}
               onChange={(e) => setForm({ ...form, description: e.target.value })}
               placeholder="Ex.: Porta-troféus para times do Brasileirão"
+              aria-label="Descrição da oportunidade"
               className="input-field text-sm"
               required
               maxLength={500}
@@ -330,6 +335,7 @@ export default function OpportunitiesPage() {
                   value={form.score}
                   onChange={(e) => setForm({ ...form, score: Number(e.target.value) })}
                   className="w-full accent-blue-600"
+                  aria-label="Pontuação de 0 a 100"
                 />
               </div>
               <div>
@@ -341,6 +347,7 @@ export default function OpportunitiesPage() {
                   value={form.products}
                   onChange={(e) => setForm({ ...form, products: e.target.value })}
                   placeholder="chaveiro, bandeija"
+              aria-label="Produtos sugeridos separados por vírgula"
                   className="input-field text-sm"
                 />
               </div>
@@ -349,6 +356,7 @@ export default function OpportunitiesPage() {
               value={form.notes}
               onChange={(e) => setForm({ ...form, notes: e.target.value })}
               placeholder="Justificativa / observações (ex.: margem pode ser baixa, evento muito próximo...)"
+              aria-label="Justificativas e observações"
               className="input-field text-sm"
               rows={2}
             />

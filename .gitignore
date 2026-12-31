@@ -31,3 +31,6 @@ dist-ssr
 
 # Artefato local de design (não versionar)
 plug_design.json
+
+# Screenshots do smoke test (tests/smoke_central.py)
+tests/shots/

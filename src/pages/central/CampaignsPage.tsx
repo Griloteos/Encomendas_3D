@@ -171,7 +171,11 @@ export default function CampaignsPage() {
 
       <div className="max-w-4xl mx-auto px-4 sm:px-6 space-y-5 mt-4">
         {error && (
-          <div className="p-3 bg-amber-500/10 border border-amber-500/30 rounded-lg text-sm text-amber-300">
+          <div
+            role="status"
+            aria-live="polite"
+            className="p-3 bg-amber-500/10 border border-amber-500/30 rounded-lg text-sm text-amber-300"
+          >
             {error}
           </div>
         )}
@@ -231,6 +235,7 @@ export default function CampaignsPage() {
               value={form.name}
               onChange={(e) => setForm({ ...form, name: e.target.value })}
               placeholder="Ex.: Campanha de Natal 2026"
+              aria-label="Nome da campanha"
               className="input-field text-sm"
               required
               maxLength={200}
@@ -241,6 +246,7 @@ export default function CampaignsPage() {
                 <input
                   type="date"
                   value={form.start_date}
+                  aria-label="Data de início da campanha"
                   onChange={(e) => setForm({ ...form, start_date: e.target.value })}
                   className="input-field text-sm"
                   required
@@ -251,6 +257,7 @@ export default function CampaignsPage() {
                 <input
                   type="date"
                   value={form.end_date}
+                  aria-label="Data de fim da campanha"
                   onChange={(e) => setForm({ ...form, end_date: e.target.value })}
                   className="input-field text-sm"
                   required
@@ -263,6 +270,7 @@ export default function CampaignsPage() {
                   min="0"
                   step="0.01"
                   value={form.budget}
+                  aria-label="Orçamento em reais"
                   onChange={(e) => setForm({ ...form, budget: e.target.value })}
                   className="input-field text-sm"
                 />
@@ -274,6 +282,7 @@ export default function CampaignsPage() {
                   value={form.goals}
                   onChange={(e) => setForm({ ...form, goals: e.target.value })}
                   placeholder="Ex.: 20 vendas, R$ 2.000"
+                  aria-label="Metas da campanha"
                   className="input-field text-sm"
                 />
               </div>

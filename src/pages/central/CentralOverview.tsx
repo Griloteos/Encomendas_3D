@@ -162,7 +162,11 @@ export default function CentralOverview() {
 
       <div className="max-w-5xl mx-auto px-4 sm:px-6 space-y-6 mt-4">
         {error && (
-          <div className="p-3 bg-amber-500/10 border border-amber-500/30 rounded-lg text-sm text-amber-300">
+          <div
+            role="status"
+            aria-live="polite"
+            className="p-3 bg-amber-500/10 border border-amber-500/30 rounded-lg text-sm text-amber-300"
+          >
             {error}
           </div>
         )}
