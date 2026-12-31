@@ -34,3 +34,6 @@ plug_design.json
 
 # Screenshots do smoke test (tests/smoke_central.py)
 tests/shots/
+
+# Transpilados gerados por ferramentas (fonte e o .ts em src/)
+src/**/*.js
