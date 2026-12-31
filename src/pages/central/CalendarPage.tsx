@@ -4,9 +4,13 @@ import {
   ensureDefaultEvents,
   updateEvent,
   recalculateCampaignsForEvent,
+  getTasks,
   type CommercialEvent,
-  type EventCategory
+  type EventCategory,
+  type Task
 } from '../../lib/central'
+import { getOrders } from '../../lib/storage'
+import type { Order } from '../../lib/supabase'
 
 const CATEGORY_LABELS: Record<EventCategory, { label: string; color: string }> = {
   cinema_series: { label: 'Cinema e séries', color: 'bg-rose-500/15 text-rose-300 border-rose-500/30' },
@@ -21,6 +25,8 @@ const CATEGORY_LABELS: Record<EventCategory, { label: string; color: string }> =
   empresarial: { label: 'Empresarial', color: 'bg-sky-500/15 text-sky-300 border-sky-500/30' }
 }
 
+const WEEKDAYS = ['D', 'S', 'T', 'Q', 'Q', 'S', 'S']
+
 function daysUntil(dateStr: string): number {
   const today = new Date()
   today.setHours(0, 0, 0, 0)
@@ -28,8 +34,30 @@ function daysUntil(dateStr: string): number {
   return Math.round((target.getTime() - today.getTime()) / 86400000)
 }
 
+/** Chave local 'yyyy-mm-dd' de um Date (sem UTC shift). */
+function dayKey(d: Date): string {
+  const m = String(d.getMonth() + 1).padStart(2, '0')
+  const day = String(d.getDate()).padStart(2, '0')
+  return `${d.getFullYear()}-${m}-${day}`
+}
+
+function formatLong(key: string): string {
+  return dateFromKey(key).toLocaleDateString('pt-BR', {
+    weekday: 'long',
+    day: '2-digit',
+    month: 'long',
+    year: 'numeric'
+  })
+}
+
+function dateFromKey(key: string): Date {
+  return new Date(key + 'T12:00:00')
+}
+
 export default function CalendarPage() {
   const [events, setEvents] = useState<CommercialEvent[]>([])
+  const [tasks, setTasks] = useState<Task[]>([])
+  const [orders, setOrders] = useState<Order[]>([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
   const [category, setCategory] = useState<EventCategory | 'todas'>('todas')
@@ -38,9 +66,16 @@ export default function CalendarPage() {
   const [editingDate, setEditingDate] = useState('')
   const [saving, setSaving] = useState(false)
   const [notice, setNotice] = useState('')
+  // Visão mês (padrão) ou lista + navegação do grid
+  const [view, setView] = useState<'mes' | 'lista'>('mes')
+  const [cursor, setCursor] = useState(() => {
+    const n = new Date()
+    return new Date(n.getFullYear(), n.getMonth(), 1)
+  })
+  const [selected, setSelected] = useState<string | null>(null)
 
   useEffect(() => {
-    loadEvents()
+    loadData()
   }, [])
 
   async function handleSaveDate(id: string) {
@@ -57,7 +92,7 @@ export default function CalendarPage() {
           : 'Data do evento atualizada (sem campanha vinculada para recalcular).'
       )
       setEditingId(null)
-      await loadEvents()
+      await loadData()
     } catch (err: unknown) {
       setError(err instanceof Error ? err.message : 'Erro ao atualizar o evento.')
     } finally {
@@ -65,16 +100,22 @@ export default function CalendarPage() {
     }
   }
 
-  async function loadEvents() {
+  async function loadData() {
     try {
       await ensureDefaultEvents().catch(() => false)
-      const data = await getEvents()
-      setEvents(data)
+      const [ev, tk, od] = await Promise.all([
+        getEvents(),
+        getTasks().catch(() => [] as Task[]),
+        getOrders().catch(() => [] as Order[])
+      ])
+      setEvents(ev)
+      setTasks(tk)
+      setOrders(od)
     } catch (err: unknown) {
       setError(
         err instanceof Error
           ? `${err.message}. Verifique se a migration central_inteligente foi executada no Supabase Dashboard.`
-          : 'Erro ao carregar eventos.'
+          : 'Erro ao carregar o calendário.'
       )
     } finally {
       setLoading(false)
@@ -85,6 +126,60 @@ export default function CalendarPage() {
     () => (category === 'todas' ? events : events.filter((e) => e.category === category)),
     [events, category]
   )
+
+  // Índices por dia para o grid do mês
+  const eventsByDay = useMemo(() => {
+    const m = new Map<string, CommercialEvent[]>()
+    for (const e of filtered) {
+      const k = e.start_date
+      if (!m.has(k)) m.set(k, [])
+      m.get(k)!.push(e)
+    }
+    return m
+  }, [filtered])
+
+  const tasksByDay = useMemo(() => {
+    const m = new Map<string, Task[]>()
+    for (const t of tasks) {
+      if (!t.due_date || t.status === 'concluida' || t.status === 'cancelada') continue
+      if (!m.has(t.due_date)) m.set(t.due_date, [])
+      m.get(t.due_date)!.push(t)
+    }
+    return m
+  }, [tasks])
+
+  const ordersByDay = useMemo(() => {
+    const m = new Map<string, Order[]>()
+    for (const o of orders) {
+      if (!o.delivery_date || o.status === 'entregue') continue
+      if (!m.has(o.delivery_date)) m.set(o.delivery_date, [])
+      m.get(o.delivery_date)!.push(o)
+    }
+    return m
+  }, [orders])
+
+  // Grade do mês: células nulas no início/final para alinhar na semana
+  const gridCells = useMemo(() => {
+    const year = cursor.getFullYear()
+    const month = cursor.getMonth()
+    const first = new Date(year, month, 1)
+    const daysInMonth = new Date(year, month + 1, 0).getDate()
+    const cells: (string | null)[] = Array.from({ length: first.getDay() }, () => null)
+    for (let d = 1; d <= daysInMonth; d++) cells.push(dayKey(new Date(year, month, d)))
+    while (cells.length % 7 !== 0) cells.push(null)
+    return cells
+  }, [cursor])
+
+  const todayKey = dayKey(new Date())
+
+  const selectedItems = useMemo(() => {
+    if (!selected) return null
+    return {
+      events: eventsByDay.get(selected) ?? [],
+      orders: ordersByDay.get(selected) ?? [],
+      tasks: tasksByDay.get(selected) ?? []
+    }
+  }, [selected, eventsByDay, ordersByDay, tasksByDay])
 
   const grouped = useMemo(() => {
     const map = new Map<string, CommercialEvent[]>()
@@ -103,6 +198,28 @@ export default function CalendarPage() {
     () => Array.from(new Set(events.map((e) => e.category))),
     [events]
   )
+
+  function moveMonth(delta: number) {
+    setCursor((c) => new Date(c.getFullYear(), c.getMonth() + delta, 1))
+    setSelected(null)
+  }
+
+  function goToday() {
+    const n = new Date()
+    setCursor(new Date(n.getFullYear(), n.getMonth(), 1))
+    setSelected(dayKey(n))
+  }
+
+  function describeDay(key: string): string {
+    const parts: string[] = []
+    const ev = eventsByDay.get(key)?.length ?? 0
+    const od = ordersByDay.get(key)?.length ?? 0
+    const tk = tasksByDay.get(key)?.length ?? 0
+    if (ev) parts.push(`${ev} evento(s)`)
+    if (od) parts.push(`${od} encomenda(s)`)
+    if (tk) parts.push(`${tk} tarefa(s)`)
+    return parts.length ? `${key}: ${parts.join(', ')}` : `${key}: sem itens`
+  }
 
   return (
     <div className="min-h-screen pb-24">
@@ -133,31 +250,62 @@ export default function CalendarPage() {
           </div>
         )}
 
-        {/* Filtro por categoria */}
-        <div className="flex gap-2 overflow-x-auto pb-1 no-scrollbar">
-          <button
-            onClick={() => setCategory('todas')}
-            className={`px-3 py-1.5 rounded-full text-xs font-medium whitespace-nowrap transition-colors ${
-              category === 'todas'
-                ? 'bg-blue-600 text-white'
-                : 'bg-[var(--color-surface-800)] border border-[var(--color-surface-600)] text-[var(--color-surface-200)] hover:bg-[var(--color-surface-700)]'
-            }`}
+        {/* Alternância Mês / Lista + filtro de categoria */}
+        <div className="flex items-center gap-3 flex-wrap">
+          <div
+            className="inline-flex rounded-lg border border-[var(--color-surface-600)] overflow-hidden"
+            role="group"
+            aria-label="Modo de visualização do calendário"
           >
-            Todas ({events.length})
-          </button>
-          {usedCategories.map((c) => (
             <button
-              key={c}
-              onClick={() => setCategory(c)}
+              onClick={() => setView('mes')}
+              aria-pressed={view === 'mes'}
+              className={`px-3 py-1.5 text-xs font-semibold transition-colors ${
+                view === 'mes'
+                  ? 'bg-blue-600 text-white'
+                  : 'bg-[var(--color-surface-800)] text-[var(--color-surface-200)] hover:bg-[var(--color-surface-700)]'
+              }`}
+            >
+              🗓️ Mês
+            </button>
+            <button
+              onClick={() => setView('lista')}
+              aria-pressed={view === 'lista'}
+              className={`px-3 py-1.5 text-xs font-semibold transition-colors ${
+                view === 'lista'
+                  ? 'bg-blue-600 text-white'
+                  : 'bg-[var(--color-surface-800)] text-[var(--color-surface-200)] hover:bg-[var(--color-surface-700)]'
+              }`}
+            >
+              📋 Lista
+            </button>
+          </div>
+
+          <div className="flex gap-2 overflow-x-auto pb-1 no-scrollbar flex-1 min-w-0">
+            <button
+              onClick={() => setCategory('todas')}
               className={`px-3 py-1.5 rounded-full text-xs font-medium whitespace-nowrap transition-colors ${
-                category === c
+                category === 'todas'
                   ? 'bg-blue-600 text-white'
                   : 'bg-[var(--color-surface-800)] border border-[var(--color-surface-600)] text-[var(--color-surface-200)] hover:bg-[var(--color-surface-700)]'
               }`}
             >
-              {CATEGORY_LABELS[c].label}
+              Todas ({events.length})
             </button>
-          ))}
+            {usedCategories.map((c) => (
+              <button
+                key={c}
+                onClick={() => setCategory(c)}
+                className={`px-3 py-1.5 rounded-full text-xs font-medium whitespace-nowrap transition-colors ${
+                  category === c
+                    ? 'bg-blue-600 text-white'
+                    : 'bg-[var(--color-surface-800)] border border-[var(--color-surface-600)] text-[var(--color-surface-200)] hover:bg-[var(--color-surface-700)]'
+                }`}
+              >
+                {CATEGORY_LABELS[c].label}
+              </button>
+            ))}
+          </div>
         </div>
 
         {loading ? (
@@ -166,6 +314,177 @@ export default function CalendarPage() {
               <div key={n} className="h-20 skeleton rounded-xl" />
             ))}
           </div>
+        ) : view === 'mes' ? (
+          /* ---------- VISÃO MÊS ---------- */
+          <section className="card p-3 sm:p-4" aria-label="Calendário mensal">
+            <div className="flex items-center justify-between gap-2 mb-3">
+              <button
+                onClick={() => moveMonth(-1)}
+                aria-label="Mês anterior"
+                className="px-2.5 py-1.5 rounded-lg text-sm text-[var(--color-surface-200)] hover:bg-[var(--color-surface-700)] transition-colors"
+              >
+                ◀
+              </button>
+              <div className="flex items-center gap-2">
+                <h2 className="text-sm font-bold text-white">
+                  {(() => {
+                    const label = cursor.toLocaleDateString('pt-BR', {
+                      month: 'long',
+                      year: 'numeric'
+                    })
+                    return label.charAt(0).toUpperCase() + label.slice(1)
+                  })()}
+                </h2>
+                <button
+                  onClick={goToday}
+                  className="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-blue-600/15 border border-blue-500/40 text-blue-300 hover:bg-blue-600/25 transition-colors"
+                >
+                  Hoje
+                </button>
+              </div>
+              <button
+                onClick={() => moveMonth(1)}
+                aria-label="Próximo mês"
+                className="px-2.5 py-1.5 rounded-lg text-sm text-[var(--color-surface-200)] hover:bg-[var(--color-surface-700)] transition-colors"
+              >
+                ▶
+              </button>
+            </div>
+
+            <div className="grid grid-cols-7 gap-1 mb-1">
+              {WEEKDAYS.map((d, i) => (
+                <div
+                  key={i}
+                  className="text-center text-[10px] font-bold text-[var(--color-surface-400)] uppercase"
+                >
+                  {d}
+                </div>
+              ))}
+            </div>
+
+            <div className="grid grid-cols-7 gap-1">
+              {gridCells.map((key, i) => {
+                if (key === null) return <div key={`e${i}`} aria-hidden="true" />
+                const dayEvents = eventsByDay.get(key) ?? []
+                const dayOrders = ordersByDay.get(key) ?? []
+                const dayTasks = tasksByDay.get(key) ?? []
+                const hasItems =
+                  dayEvents.length + dayOrders.length + dayTasks.length > 0
+                const isToday = key === todayKey
+                const isSelected = key === selected
+                return (
+                  <button
+                    key={key}
+                    onClick={() => setSelected(isSelected ? null : key)}
+                    aria-label={describeDay(key)}
+                    aria-pressed={isSelected}
+                    className={`relative min-h-[52px] sm:min-h-[60px] rounded-lg border p-1 flex flex-col items-center justify-start gap-1 transition-colors ${
+                      isSelected
+                        ? 'border-blue-500 bg-blue-600/20'
+                        : isToday
+                          ? 'border-blue-500/60 bg-blue-600/10'
+                          : hasItems
+                            ? 'border-[var(--color-surface-600)] bg-[var(--color-surface-800)] hover:border-blue-500/40'
+                            : 'border-transparent hover:bg-[var(--color-surface-800)]'
+                    }`}
+                  >
+                    <span
+                      className={`text-xs leading-none ${
+                        isToday
+                          ? 'font-black text-blue-300'
+                          : 'font-semibold text-[var(--color-surface-200)]'
+                      }`}
+                    >
+                      {dateFromKey(key).getDate()}
+                    </span>
+                    <span className="flex gap-0.5" aria-hidden="true">
+                      {dayEvents.length > 0 && (
+                        <i className="w-1.5 h-1.5 rounded-full bg-blue-500" />
+                      )}
+                      {dayOrders.length > 0 && (
+                        <i className="w-1.5 h-1.5 rounded-full bg-orange-500" />
+                      )}
+                      {dayTasks.length > 0 && (
+                        <i className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
+                      )}
+                    </span>
+                  </button>
+                )
+              })}
+            </div>
+
+            {/* Legenda */}
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-1 mt-3 text-[11px] text-[var(--color-surface-300)]">
+              <span className="flex items-center gap-1.5">
+                <i className="w-2 h-2 rounded-full bg-blue-500" /> Eventos
+              </span>
+              <span className="flex items-center gap-1.5">
+                <i className="w-2 h-2 rounded-full bg-orange-500" /> Encomendas
+              </span>
+              <span className="flex items-center gap-1.5">
+                <i className="w-2 h-2 rounded-full bg-emerald-500" /> Tarefas
+              </span>
+            </div>
+
+            {/* Painel do dia selecionado */}
+            {selected && selectedItems && (
+              <div
+                role="status"
+                aria-live="polite"
+                className="mt-3 pt-3 border-t border-[var(--color-surface-700)]"
+              >
+                <h3 className="text-xs font-bold text-[var(--color-surface-400)] uppercase tracking-wider mb-2 capitalize">
+                  {formatLong(selected)}
+                </h3>
+                {selectedItems.events.length === 0 &&
+                selectedItems.orders.length === 0 &&
+                selectedItems.tasks.length === 0 ? (
+                  <p className="text-sm text-[var(--color-surface-400)]">
+                    Nada agendado para este dia.
+                  </p>
+                ) : (
+                  <ul className="space-y-1.5">
+                    {selectedItems.events.map((e) => (
+                      <li key={`ev-${e.id}`} className="flex items-center gap-2 text-sm">
+                        <span className="w-2 h-2 rounded-full bg-blue-500 shrink-0" />
+                        <span className="text-white truncate">{e.title}</span>
+                        <span className="text-[10px] px-1.5 py-0.5 rounded border bg-blue-500/10 text-blue-300 border-blue-500/30 shrink-0">
+                          evento
+                        </span>
+                        <span className="text-[10px] text-[var(--color-surface-400)] shrink-0">
+                          {CATEGORY_LABELS[e.category].label}
+                        </span>
+                      </li>
+                    ))}
+                    {selectedItems.orders.map((o) => (
+                      <li key={`od-${o.id}`} className="flex items-center gap-2 text-sm">
+                        <span className="w-2 h-2 rounded-full bg-orange-500 shrink-0" />
+                        <span className="text-white truncate">{o.title}</span>
+                        <span className="text-[10px] px-1.5 py-0.5 rounded border bg-orange-500/10 text-orange-300 border-orange-500/30 shrink-0">
+                          encomenda
+                        </span>
+                        <span className="text-[10px] text-[var(--color-surface-400)] shrink-0">
+                          {o.customer_name || o.status}
+                        </span>
+                      </li>
+                    ))}
+                    {selectedItems.tasks.map((t) => (
+                      <li key={`tk-${t.id}`} className="flex items-center gap-2 text-sm">
+                        <span className="w-2 h-2 rounded-full bg-emerald-500 shrink-0" />
+                        <span className="text-white truncate">{t.title}</span>
+                        <span className="text-[10px] px-1.5 py-0.5 rounded border bg-emerald-500/10 text-emerald-300 border-emerald-500/30 shrink-0">
+                          tarefa
+                        </span>
+                        <span className="text-[10px] text-[var(--color-surface-400)] shrink-0">
+                          {t.status === 'em_andamento' ? 'em andamento' : t.status}
+                        </span>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </div>
+            )}
+          </section>
         ) : grouped.length === 0 ? (
           <div className="card text-center py-10">
             <p className="text-4xl mb-2">🗓️</p>
@@ -174,6 +493,7 @@ export default function CalendarPage() {
             </p>
           </div>
         ) : (
+          /* ---------- VISÃO LISTA (agrupada por mês) ---------- */
           grouped.map(([month, monthEvents]) => (
             <section key={month}>
               <h2 className="text-xs font-bold text-[var(--color-surface-400)] uppercase tracking-wider mb-2 px-1">
