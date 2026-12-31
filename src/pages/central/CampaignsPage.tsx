@@ -6,8 +6,11 @@ import {
   updateCampaign,
   deleteCampaign,
   logAutomation,
+  getCampaignResults,
+  learnFromCampaigns,
   type Campaign,
   type CampaignStatus,
+  type CampaignResult,
   type Task
 } from '../../lib/central'
 
@@ -22,9 +25,16 @@ function fmt(dateStr: string) {
   return new Date(dateStr + 'T12:00:00').toLocaleDateString('pt-BR')
 }
 
+function brl(v: number) {
+  return v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })
+}
+
 export default function CampaignsPage() {
   const [campaigns, setCampaigns] = useState<Campaign[]>([])
   const [tasks, setTasks] = useState<Task[]>([])
+  const [results, setResults] = useState<CampaignResult[]>([])
+  const [learning, setLearning] = useState(false)
+  const [learnMsg, setLearnMsg] = useState<{ tone: 'ok' | 'warn'; text: string } | null>(null)
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
   const [showForm, setShowForm] = useState(false)
@@ -43,12 +53,14 @@ export default function CampaignsPage() {
 
   async function loadAll() {
     try {
-      const [c, t] = await Promise.all([
+      const [c, t, r] = await Promise.all([
         getCampaigns(),
-        getTasks().catch(() => [] as Task[])
+        getTasks().catch(() => [] as Task[]),
+        getCampaignResults().catch(() => [] as CampaignResult[])
       ])
       setCampaigns(c)
       setTasks(t)
+      setResults(r)
     } catch (err: unknown) {
       setError(
         err instanceof Error
@@ -76,6 +88,7 @@ export default function CampaignsPage() {
       await deleteCampaign(campaign.id)
       setCampaigns((prev) => prev.filter((c) => c.id !== campaign.id))
       setTasks((prev) => prev.filter((t) => t.campaign_id !== campaign.id))
+      setResults((prev) => prev.filter((r) => r.campaign.id !== campaign.id))
     } catch (err: unknown) {
       alert(err instanceof Error ? err.message : 'Erro ao excluir')
     }
@@ -101,11 +114,33 @@ export default function CampaignsPage() {
       setCampaigns((prev) => [...prev, created])
       setShowForm(false)
       setForm({ name: '', start_date: '', end_date: '', budget: '', goals: '' })
+      setResults(await getCampaignResults().catch(() => [] as CampaignResult[]))
       await logAutomation('campanha_criada', created.name)
     } catch (err: unknown) {
       alert(err instanceof Error ? err.message : 'Erro ao criar campanha')
     } finally {
       setSaving(false)
+    }
+  }
+
+  async function handleLearn() {
+    if (results.length === 0) return
+    setLearning(true)
+    setLearnMsg(null)
+    try {
+      const outcomes = await learnFromCampaigns(results)
+      const withSales = outcomes.filter((o) => !o.summary.startsWith('0 '))
+      setLearnMsg({
+        tone: 'ok',
+        text: `📈 ${outcomes.length} campanha(s) avaliada(s) — ${withSales.length} com vendas no período. O que funcionou foi gravado e passa a alimentar o score de novas oportunidades.`
+      })
+    } catch (err: unknown) {
+      setLearnMsg({
+        tone: 'warn',
+        text: err instanceof Error ? err.message : 'Erro ao calcular aprendizado'
+      })
+    } finally {
+      setLearning(false)
     }
   }
 
@@ -138,6 +173,50 @@ export default function CampaignsPage() {
         {error && (
           <div className="p-3 bg-amber-500/10 border border-amber-500/30 rounded-lg text-sm text-amber-300">
             {error}
+          </div>
+        )}
+
+        {/* Relatório de resultados (Fase 8) */}
+        {!loading && campaigns.length > 0 && (
+          <div className="card p-4">
+            <div className="flex items-center justify-between gap-3 flex-wrap">
+              <div>
+                <p className="text-xs font-bold text-[var(--color-surface-400)] uppercase tracking-wider">
+                  📊 Resultados &amp; Aprendizado
+                </p>
+                <p className="text-xs text-[var(--color-surface-300)] mt-1">
+                  {results.length} campanha(s) ·{' '}
+                  {results.reduce((s, r) => s + r.orders, 0)} pedido(s) no período ·{' '}
+                  {brl(results.reduce((s, r) => s + r.revenue, 0))} faturado ·{' '}
+                  <span
+                    className={
+                      results.reduce((s, r) => s + r.profit, 0) >= 0
+                        ? 'text-emerald-400'
+                        : 'text-red-400'
+                    }
+                  >
+                    {brl(results.reduce((s, r) => s + r.profit, 0))} de lucro
+                  </span>
+                </p>
+              </div>
+              <button
+                onClick={handleLearn}
+                disabled={learning}
+                className="btn-secondary text-xs py-2 px-3 shrink-0 disabled:opacity-50"
+                title="Compara cada campanha com as vendas reais do período e grava o aprendizado"
+              >
+                {learning ? '⏳ Calculando…' : '📈 Atualizar aprendizado'}
+              </button>
+            </div>
+            {learnMsg && (
+              <p
+                className={`text-xs mt-2 ${
+                  learnMsg.tone === 'ok' ? 'text-emerald-400' : 'text-amber-300'
+                }`}
+              >
+                {learnMsg.text}
+              </p>
+            )}
           </div>
         )}
 
@@ -252,6 +331,25 @@ export default function CampaignsPage() {
                           🎯 {c.goals}
                         </p>
                       )}
+                      {(() => {
+                        const r = results.find((x) => x.campaign.id === c.id)
+                        if (!r) return null
+                        return (
+                          <p className="text-xs text-[var(--color-surface-300)] mt-0.5">
+                            📊 {r.orders} pedido(s) · {brl(r.revenue)} faturado ·{' '}
+                            <span className={r.profit >= 0 ? 'text-emerald-400' : 'text-red-400'}>
+                              {brl(r.profit)} lucro
+                            </span>
+                            {r.roi !== null && <> · ROI {(r.roi * 100).toFixed(0)}%</>}
+                            {' · '}
+                            {r.ongoing ? (
+                              <span className="text-blue-300">em andamento</span>
+                            ) : (
+                              <span className="text-[var(--color-surface-400)]">janela encerrada</span>
+                            )}
+                          </p>
+                        )
+                      })()}
                     </div>
                     <button
                       onClick={() => handleDelete(c)}

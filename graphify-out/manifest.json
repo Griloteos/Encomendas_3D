@@ -31416,9 +31416,9 @@
     "semantic_hash": ""
   },
   "src/lib/central.ts": {
-    "mtime": 1798673567.60699,
-    "seen": 1798673685.9794595,
-    "ast_hash": "1a07a62572cca895866c3c0009fbb3ca",
+    "mtime": 1798676090.2579088,
+    "seen": 1798676242.1460626,
+    "ast_hash": "fe72ad26bcd42abef18ef9442490ee3f",
     "semantic_hash": ""
   },
   "src/pages/DashboardPage.tsx": {
@@ -31434,9 +31434,9 @@
     "semantic_hash": ""
   },
   "src/pages/central/CampaignsPage.tsx": {
-    "mtime": 1798667826.1916838,
-    "seen": 1798668188.9477572,
-    "ast_hash": "e9b3023b4b9d942c84f3521d2314e02f",
+    "mtime": 1798676166.933265,
+    "seen": 1798676242.1495686,
+    "ast_hash": "8a27bf0e61174f99c086b13148c3cc36",
     "semantic_hash": ""
   },
   "src/pages/central/CentralOverview.tsx": {
@@ -31458,9 +31458,9 @@
     "semantic_hash": ""
   },
   "docs/CENTRAL_INTELIGENTE.md": {
-    "mtime": 1798673658.9521286,
-    "seen": 1798673685.9966276,
-    "ast_hash": "76207636ed3ea5aff9bc2d540131f3eb",
+    "mtime": 1798676207.3348014,
+    "seen": 1798676242.1647146,
+    "ast_hash": "68c6882d64f5c6ad755dc4fca1d5ac50",
     "semantic_hash": ""
   },
   "supabase/functions/central-analyze/index.ts": {

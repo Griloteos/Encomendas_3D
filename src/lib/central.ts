@@ -459,6 +459,145 @@ export async function generateCampaignFromOpportunity(
 }
 
 // ------------------------------------------------------------
+// Fase 8 — Aprendizado com resultados e relatório de campanhas
+// ------------------------------------------------------------
+
+export interface CampaignResult {
+  campaign: Campaign
+  /** pedidos criados dentro da janela da campanha */
+  orders: number
+  revenue: number
+  cost: number
+  profit: number
+  ticket: number
+  /** lucro / orçamento — null quando sem orçamento definido */
+  roi: number | null
+  /** score da oportunidade, extraído de goals ("score 85/100") */
+  score: number | null
+  /** true enquanto a janela ainda não terminou */
+  ongoing: boolean
+}
+
+function brl(v: number): string {
+  return v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })
+}
+
+/**
+ * Relatório por campanha: soma os `orders` criados dentro da janela
+ * [start_date, end_date] — §10.6/Fase 8 (campanha × vendas reais).
+ */
+export async function getCampaignResults(): Promise<CampaignResult[]> {
+  const [campaigns, orders] = await Promise.all([
+    getCampaigns(),
+    supabase.from('orders').select('cost_price, sale_price, created_at')
+  ])
+  if (orders.error) throw orders.error
+
+  const rows = (orders.data ?? []) as Array<{
+    cost_price: number | null
+    sale_price: number | null
+    created_at: string
+  }>
+  const today = new Date().toISOString().split('T')[0]
+
+  return campaigns.map((c) => {
+    const inWindow = rows.filter((o) => {
+      const d = o.created_at.slice(0, 10)
+      return d >= c.start_date && d <= c.end_date
+    })
+    const revenue = inWindow.reduce((s, o) => s + (Number(o.sale_price) || 0), 0)
+    const cost = inWindow.reduce((s, o) => s + (Number(o.cost_price) || 0), 0)
+    const profit = revenue - cost
+    const budget = Number(c.budget) || 0
+    const scoreMatch = /score\s+(\d{1,3})\s*\/\s*100/i.exec(c.goals ?? '')
+
+    return {
+      campaign: c,
+      orders: inWindow.length,
+      revenue,
+      cost,
+      profit,
+      ticket: inWindow.length ? revenue / inWindow.length : 0,
+      roi: budget > 0 ? profit / budget : null,
+      score: scoreMatch ? Number(scoreMatch[1]) : null,
+      ongoing: today <= c.end_date
+    }
+  })
+}
+
+export interface LearningOutcome {
+  campaignId: string
+  name: string
+  summary: string
+  /** nível de interesse 0–100 gravado em trend_observations */
+  interest: number
+}
+
+/**
+ * Aprendizado (Fase 8): compara cada campanha com as vendas reais do período e
+ * grava o resultado em `automation_logs` (histórico) + `trend_observations`
+ * (sinal de procura que alimenta o score de oportunidades futuras — o loop de
+ * aprendizado do §5.1). Idempotente: atualiza a observação anterior da campanha.
+ */
+export async function learnFromCampaigns(
+  results: CampaignResult[]
+): Promise<LearningOutcome[]> {
+  const { data: auth } = await supabase.auth.getUser()
+  const userId = auth.user?.id
+  if (!userId) throw new Error('Sessão expirada — faça login novamente')
+
+  const outcomes: LearningOutcome[] = []
+
+  for (const r of results) {
+    const summary = `${r.orders} pedido(s), faturamento ${brl(r.revenue)}, lucro ${brl(r.profit)}`
+    const profit = r.profit
+
+    // Interesse 0–100: sem vendas → 35 (fraco); vendas sem lucro → 50 (neutro);
+    // lucro positivo → 60 + R$1 por R$50 de lucro, teto 95.
+    const interest =
+      r.orders === 0 ? 35 : profit <= 0 ? 50 : Math.min(95, 60 + Math.round(profit / 50))
+
+    const subject = r.campaign.name.replace(/^Campanha\s+/i, '').trim()
+    const evidence = `Aprendizado: ${summary}`
+
+    // Dedup por (tema, fonte 'aprendizado') — atualiza se já existir
+    const { data: existing } = await supabase
+      .from('trend_observations')
+      .select('id')
+      .eq('subject', subject)
+      .eq('source', 'aprendizado')
+      .limit(1)
+
+    if (existing && existing.length > 0) {
+      const { error } = await supabase
+        .from('trend_observations')
+        .update({ interest_level: interest, evidence })
+        .eq('id', existing[0].id)
+      if (error) throw error
+    } else {
+      const { error } = await supabase.from('trend_observations').insert({
+        user_id: userId,
+        subject,
+        source: 'aprendizado',
+        interest_level: interest,
+        evidence
+      })
+      if (error) throw error
+    }
+
+    await logAutomation('aprendizado', `${r.campaign.name}: ${summary}`)
+    outcomes.push({
+      campaignId: r.campaign.id,
+      name: r.campaign.name,
+      summary,
+      interest
+    })
+  }
+
+  return outcomes
+}
+
+// ------------------------------------------------------------
 // Logs de automação
 // ------------------------------------------------------------
 

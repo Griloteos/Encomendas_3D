@@ -321,7 +321,7 @@ ferramentas: Início, Encomendas, Lembretes, Orçamento, Relatório, Notificaç�
 
 ---
 
-## 10. Backend de automação (Fase 5 + 6) — implementado
+## 10. Backend de automação (Fases 5 a 8) — implementado
 
 ### 10.1 `central-scan` (Edge Function — coleta) ✅
 
@@ -373,14 +373,29 @@ e definir `CRON_SECRET`.
 
 Sem nenhum segredo, feriados e tendências já funcionam.
 
-### 10.6 Pendências do backend
+### 10.6 Aprendizado com resultados (Fase 8) ✅
+
+Implementado no app (`getCampaignResults()` + `learnFromCampaigns()` em
+`src/lib/central.ts`; botão **"📈 Atualizar aprendizado"** na página Campanhas):
+
+- **Relatório:** para cada campanha, soma os `orders` criados dentro da janela
+  [início, fim] → pedidos, faturamento, lucro, ticket, ROI (lucro/orçamento) e
+  indicador "em andamento" vs "janela encerrada". Totais aparecem no cartão
+  "📊 Resultados & Aprendizado".
+- **Aprendizado (o loop do §5.1):** cada resultado vira uma `trend_observations`
+  com `source = 'aprendizado'` — interesse 0–100 (sem vendas → 35; vendas sem
+  lucro → 50; lucro positivo → 60 + R$1 a cada R$50 de lucro, teto 95) e
+  `evidence` com o resumo. É esse sinal que passa a alimentar o critério de
+  **procura** do score em eventos futuros parecidos: o que vendeu bem sobe, o que
+  não vendeu desce. Idempotente — atualiza a observação anterior da campanha.
+- **Histórico:** toda avaliação grava `automation_logs` (`aprendizado`).
+
+### 10.7 Pendências do backend
 
 1. **Recálculo de campanhas geradas:** quando a data de um evento muda depois de a
    campanha existir, recalcula as tarefas futuras preservando as concluídas (§3.1).
 2. **Reavaliação semanal:** recalcula score de campanhas ativas e sugere ajustes.
-3. **Aprendizado:** compara `campaigns` × vendas (`orders` criadas no período) e grava
-   `trend_observations`/`automation_logs` com o que funcionou.
-4. **CBF/FIFA:** adicionar quando houver RSS/API estável.
+3. **CBF/FIFA:** adicionar quando houver RSS/API estável.
 
 ---
 
@@ -396,7 +411,7 @@ Sem nenhum segredo, feriados e tendências já funcionam.
 | 5 | Edge functions de coleta (fontes externas) | ✅ Concluído (`central-scan`) |
 | 6 | Análise de IA (score + justificativas) | ✅ Concluído (`central-analyze` — heurística + LLM opcional) |
 | 7 | Gerador automático de campanhas/tarefas | ✅ Concluído (`central-plan` → `generateCampaignFromOpportunity()` no app) |
-| 8 | Aprendizado com resultados e relatório de campanhas | ⏳ Pendente |
+| 8 | Aprendizado com resultados e relatório de campanhas | ✅ Concluído (`getCampaignResults()` + `learnFromCampaigns()` no app) |
 
 ### Banco de dados (já aplicado)
 
