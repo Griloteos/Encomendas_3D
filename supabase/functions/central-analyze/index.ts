@@ -291,6 +291,8 @@ async function analyzeWithLLM(
   const res = await fetch(`${baseUrl}/chat/completions`, {
     method: 'POST',
     headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' },
+    // Timeout: se a LLM demorar demais, aborta e o chamador cai na heurística
+    signal: AbortSignal.timeout(20_000),
     body: JSON.stringify({
       model,
       response_format: { type: 'json_object' },
@@ -301,7 +303,10 @@ async function analyzeWithLLM(
       ],
     }),
   })
-  if (!res.ok) throw new Error(`LLM respondeu ${res.status}`)
+  if (!res.ok) {
+    const errText = await res.text().catch(() => '')
+    throw new Error(`LLM respondeu ${res.status}: ${errText.slice(0, 300)}`)
+  }
 
   const data = (await res.json()) as {
     choices?: Array<{ message?: { content?: string } }>
@@ -484,6 +489,7 @@ async function testLlmForUser(
   userId: string
 ): Promise<Record<string, unknown>> {
   const model = Deno.env.get('LLM_MODEL') ?? 'gpt-4o-mini'
+  const baseUrl = (Deno.env.get('LLM_BASE_URL') ?? 'https://api.openai.com/v1').replace(/\/$/, '')
   if (!Deno.env.get('LLM_API_KEY')) {
     return { configured: false, message: 'LLM_API_KEY não configurada no Supabase' }
   }
@@ -542,12 +548,18 @@ async function testLlmForUser(
       configured: true,
       ok: true,
       model,
+      baseUrl,
       score: a.score,
       event: event.title,
       notes: a.notes,
     }
   } catch (err) {
-    const msg = err instanceof Error ? err.message : 'erro desconhecido'
+    const msg =
+      err instanceof Error
+        ? err.name === 'TimeoutError'
+          ? 'LLM excedeu 20s sem responder (timeout)'
+          : err.message
+        : 'erro desconhecido'
     try {
       await service.from('automation_logs').insert({
         user_id: userId,
@@ -557,7 +569,7 @@ async function testLlmForUser(
     } catch {
       // log best-effort
     }
-    return { configured: true, ok: false, error: msg }
+    return { configured: true, ok: false, model, baseUrl, error: msg }
   }
 }
 

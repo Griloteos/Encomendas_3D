@@ -660,6 +660,7 @@ export interface LlmTestResult {
   configured: boolean
   ok?: boolean
   model?: string
+  baseUrl?: string
   score?: number
   event?: string
   notes?: string[]

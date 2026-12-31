@@ -371,6 +371,19 @@ e definir `CRON_SECRET`.
 | `LLM_API_KEY` (+ `LLM_BASE_URL`, `LLM_MODEL`) | opcional | score via IA em vez da heurística |
 | `CRON_SECRET` | opcional | execução programada fora do app |
 
+**Exemplo com Gemini** (testado em 2026-12-31, funcionando):
+
+| Segredo | Valor |
+|---|---|
+| `LLM_API_KEY` | chave da Google AI Studio (`AIza...`) |
+| `LLM_BASE_URL` | `https://generativelanguage.googleapis.com/v1beta/openai` |
+| `LLM_MODEL` | `gemini-4-hydrogen` (modelos `gemini-2.5-*` foram descontinuados para novas chaves) |
+
+A função testa com `GET/POST central-analyze?test=llm` (botão "🧪 LLM" na página
+Oportunidades): chama a LLM com 1 evento real, **sem gravar análises**, e registra
+`teste_llm`/`teste_llm_erro` em `automation_logs`. Timeout de 20s — se a LLM demorar,
+o score cai na heurística automaticamente.
+
 Sem nenhum segredo, feriados e tendências já funcionam.
 
 ### 10.6 Aprendizado com resultados (Fase 8) ✅
