@@ -14,8 +14,11 @@ import sys
 
 from playwright.async_api import async_playwright
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from create_test_user import ensure_test_user  # noqa: E402
+
 BASE = os.environ.get("SMOKE_BASE", "http://localhost:5173")
-EMAIL = os.environ.get("SMOKE_EMAIL", "smoke-teste@axiom3d.local")
+EMAIL = os.environ.get("SMOKE_EMAIL", "smoke-teste@axiom3dteste.com")
 PASSWORD = os.environ.get("SMOKE_PASSWORD", "SmokeTeste#2026")
 SHOTS = os.path.join(os.path.dirname(__file__), "shots")
 
@@ -31,6 +34,9 @@ ROTAS = [
 async def main() -> int:
     os.makedirs(SHOTS, exist_ok=True)
     console_errors: list[str] = []
+
+    # Usuário de teste garantido via Admin API (SUPABASE_SERVICE_KEY no .env)
+    print(f"usuário de teste: {ensure_test_user()}")
 
     async with async_playwright() as p:
         browser = await p.chromium.launch()

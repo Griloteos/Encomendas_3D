@@ -31458,9 +31458,9 @@
     "semantic_hash": ""
   },
   "docs/CENTRAL_INTELIGENTE.md": {
-    "mtime": 1798681850.3073878,
-    "seen": 1798681900.7484527,
-    "ast_hash": "79f5a45b69319ac1ad780cffaf913d76",
+    "mtime": 1798758970.1599522,
+    "seen": 1798759304.7820382,
+    "ast_hash": "d5dc0d4cb65298fe4356048ed03a5cc9",
     "semantic_hash": ""
   },
   "supabase/functions/central-analyze/index.ts": {
@@ -31476,15 +31476,75 @@
     "semantic_hash": ""
   },
   "tests/smoke_central.py": {
-    "mtime": 1798680439.6112974,
-    "seen": 1798680724.6005828,
-    "ast_hash": "5c5e006571432a374140e13d735022fe",
+    "mtime": 1798758930.371013,
+    "seen": 1798759304.7736073,
+    "ast_hash": "bb6f3a6c787afd7b275bad9e918e674f",
     "semantic_hash": ""
   },
   "tests/e2e_central.py": {
-    "mtime": 1798681742.989722,
-    "seen": 1798681900.740449,
-    "ast_hash": "a8f74fe589ba8ac66a4a6c7d87eccbfe",
+    "mtime": 1798759171.677858,
+    "seen": 1798759304.7736073,
+    "ast_hash": "930b20f4e499f939679b2b134601bc94",
+    "semantic_hash": ""
+  },
+  "src/lib/budgetEngine.js": {
+    "mtime": 1798759059.5039403,
+    "seen": 1798759304.7676096,
+    "ast_hash": "62918d3d9dceecae0df0bd12452c7e47",
+    "semantic_hash": ""
+  },
+  "src/lib/central.js": {
+    "mtime": 1798759058.9926267,
+    "seen": 1798759304.7676096,
+    "ast_hash": "5d1a5b4820d209de850d9ad29afff337",
+    "semantic_hash": ""
+  },
+  "src/lib/push.js": {
+    "mtime": 1798759058.4825292,
+    "seen": 1798759304.768607,
+    "ast_hash": "18ca0590136e4ef266f3ebdb0c440a67",
+    "semantic_hash": ""
+  },
+  "src/lib/storage.js": {
+    "mtime": 1798759055.5606468,
+    "seen": 1798759304.768607,
+    "ast_hash": "b58706da4d568cec95dcc4a16a11c288",
+    "semantic_hash": ""
+  },
+  "src/lib/supabase.js": {
+    "mtime": 1798759054.340858,
+    "seen": 1798759304.768607,
+    "ast_hash": "31b721a0680dba617b2e3d1e3cca4d54",
+    "semantic_hash": ""
+  },
+  "src/services/NotificationService.js": {
+    "mtime": 1798759053.891687,
+    "seen": 1798759304.7716107,
+    "ast_hash": "51585332a33dd7eec611c2b9fb30363e",
+    "semantic_hash": ""
+  },
+  "src/sw.js": {
+    "mtime": 1798759053.4083457,
+    "seen": 1798759304.7726073,
+    "ast_hash": "816e4e004a3f5968babc168f6ff0ede5",
+    "semantic_hash": ""
+  },
+  "src/utils/deadline.js": {
+    "mtime": 1798759052.4440534,
+    "seen": 1798759304.7726073,
+    "ast_hash": "2d2a8373e490eb9d38fcc9ab202db964",
+    "semantic_hash": ""
+  },
+  "src/utils/format.js": {
+    "mtime": 1798759051.8684375,
+    "seen": 1798759304.7726073,
+    "ast_hash": "6b35b8bdcc1577575dc6b530b3f4d0c0",
+    "semantic_hash": ""
+  },
+  "tests/create_test_user.py": {
+    "mtime": 1798758910.6692765,
+    "seen": 1798759304.7736073,
+    "ast_hash": "d9bdb12341d89f58a5fc5e902bc0b508",
     "semantic_hash": ""
   },
   "package-lock.json": {

@@ -16,15 +16,16 @@ import sys
 
 from playwright.async_api import async_playwright
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from create_test_user import ensure_test_user  # noqa: E402
+
 BASE = os.environ.get("SMOKE_BASE", "http://localhost:5173")
-EMAIL = os.environ.get("SMOKE_EMAIL", "smoke-teste@axiom3d.local")
+EMAIL = os.environ.get("SMOKE_EMAIL", "smoke-teste@axiom3dteste.com")
 PASSWORD = os.environ.get("SMOKE_PASSWORD", "SmokeTeste#2026")
 SHOTS = os.path.join(os.path.dirname(__file__), "shots")
 
 OPP_DESC = "Canecas temáticas de Oktoberfest"
 EVT_TITLE = "Oktoberfest 2027 (teste e2e)"
-OPP_ID = "286f7e7c-7af6-4ba9-ab99-bdd3e0117e76"
-EVT_ID = "6c1f3193-ea97-4e93-9ac4-43a0413b7c58"
 ORIG_DATE = "2027-10-15"
 NEW_DATE = "2027-10-25"
 PROJECT = "https://bernydtcfrekudwcegvy.supabase.co"
@@ -32,7 +33,7 @@ ANON_KEY = "sb_publishable_RJZq5-O1yXkijswHzSxf2Q_-s0oIDXx"
 
 
 async def reset_state(page) -> None:
-    """Devolve evento/oportunidade ao estado inicial e apaga campanhas prévias."""
+    """Garante evento/oportunidade e devolve tudo ao estado inicial."""
     # Token do usuário recém-logado (supabase-js salva no localStorage)
     keys = await page.evaluate(
         "() => Object.keys(localStorage).filter((k) => k.includes('auth-token'))"
@@ -42,10 +43,68 @@ async def reset_state(page) -> None:
 
     token = json.loads(raw)["access_token"]
     h = {"Authorization": f"Bearer {token}", "apikey": ANON_KEY}
+    hdr = {**h, "Content-Type": "application/json"}
+
+    # Evento (cria se não existir)
+    r = await page.request.get(
+        f"{PROJECT}/rest/v1/commercial_events?select=id&title=eq.{EVT_TITLE}", headers=h
+    )
+    rows = await r.json()
+    if rows:
+        evt_id = rows[0]["id"]
+        await page.request.patch(
+            f"{PROJECT}/rest/v1/commercial_events?id=eq.{evt_id}",
+            headers=hdr,
+            data=json.dumps({"start_date": ORIG_DATE}),
+        )
+    else:
+        r = await page.request.post(
+            f"{PROJECT}/rest/v1/commercial_events",
+            headers={**hdr, "Prefer": "return=representation"},
+            data=json.dumps(
+                {
+                    "title": EVT_TITLE,
+                    "category": "regional",
+                    "start_date": ORIG_DATE,
+                    "source": "seed",
+                    "date_confidence": "alta",
+                }
+            ),
+        )
+        evt_id = (await r.json())[0]["id"]
+
+    # Oportunidade (cria se não existir)
+    r = await page.request.get(
+        f"{PROJECT}/rest/v1/opportunities?select=id&description=eq.{OPP_DESC}",
+        headers=h,
+    )
+    rows = await r.json()
+    if rows:
+        opp_id = rows[0]["id"]
+    else:
+        r = await page.request.post(
+            f"{PROJECT}/rest/v1/opportunities",
+            headers={**hdr, "Prefer": "return=representation"},
+            data=json.dumps(
+                {
+                    "event_id": evt_id,
+                    "description": OPP_DESC,
+                    "score": 78,
+                    "score_breakdown": {
+                        "procura": 26, "margem": 19, "producao": 11,
+                        "alcance": 11, "tempo": 11,
+                    },
+                    "suggested_products": ["caneca", "chaveiro"],
+                    "status": "analise",
+                    "origin": "manual",
+                }
+            ),
+        )
+        opp_id = (await r.json())[0]["id"]
 
     # Campanhas da oportunidade → apaga tarefas e depois as campanhas
     r = await page.request.get(
-        f"{PROJECT}/rest/v1/campaigns?select=id&opportunity_id=eq.{OPP_ID}", headers=h
+        f"{PROJECT}/rest/v1/campaigns?select=id&opportunity_id=eq.{opp_id}", headers=h
     )
     ids = [c["id"] for c in await r.json()]
     if ids:
@@ -54,19 +113,14 @@ async def reset_state(page) -> None:
             f"{PROJECT}/rest/v1/tasks?campaign_id=in.({csv})", headers=h
         )
         await page.request.delete(
-            f"{PROJECT}/rest/v1/campaigns?opportunity_id=eq.{OPP_ID}", headers=h
+            f"{PROJECT}/rest/v1/campaigns?opportunity_id=eq.{opp_id}", headers=h
         )
     await page.request.patch(
-        f"{PROJECT}/rest/v1/opportunities?id=eq.{OPP_ID}",
-        headers={**h, "Content-Type": "application/json"},
+        f"{PROJECT}/rest/v1/opportunities?id=eq.{opp_id}",
+        headers=hdr,
         data=json.dumps({"status": "analise"}),
     )
-    await page.request.patch(
-        f"{PROJECT}/rest/v1/commercial_events?id=eq.{EVT_ID}",
-        headers={**h, "Content-Type": "application/json"},
-        data=json.dumps({"start_date": ORIG_DATE}),
-    )
-    print("reset: estado inicial restaurado")
+    print("reset: estado inicial garantido/restaurado")
 
 
 async def main() -> int:
@@ -89,6 +143,9 @@ async def main() -> int:
             else None,
         )
         page.on("pageerror", lambda e: console_errors.append(f"[pageerror] {e}"))
+
+        # Usuário de teste garantido via Admin API (SUPABASE_SERVICE_KEY no .env)
+        print(f"usuário de teste: {ensure_test_user()}")
 
         # Login
         await page.goto(BASE, wait_until="domcontentloaded")
