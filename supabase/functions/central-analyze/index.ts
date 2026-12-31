@@ -479,6 +479,88 @@ async function analyzeUser(service: SupabaseClient, userId: string): Promise<num
   return rows.length
 }
 
+async function testLlmForUser(
+  service: SupabaseClient,
+  userId: string
+): Promise<Record<string, unknown>> {
+  const model = Deno.env.get('LLM_MODEL') ?? 'gpt-4o-mini'
+  if (!Deno.env.get('LLM_API_KEY')) {
+    return { configured: false, message: 'LLM_API_KEY não configurada no Supabase' }
+  }
+
+  try {
+    const today = new Date().toISOString().split('T')[0]
+    const { data: events } = await service
+      .from('commercial_events')
+      .select('id, title, category, start_date, source')
+      .eq('user_id', userId)
+      .gte('start_date', today)
+      .order('start_date')
+      .limit(1)
+    const event = (events ?? [])[0] as EventRow | undefined
+    if (!event) {
+      return { configured: true, ok: false, error: 'Nenhum evento futuro para testar' }
+    }
+
+    const [trendsRes, ordersCount, tasksCount] = await Promise.all([
+      service
+        .from('trend_observations')
+        .select('subject, interest_level, observed_at')
+        .eq('user_id', userId)
+        .order('observed_at', { ascending: false })
+        .limit(10),
+      service
+        .from('orders')
+        .select('id', { count: 'exact', head: true })
+        .eq('user_id', userId)
+        .neq('status', 'entregue'),
+      service
+        .from('tasks')
+        .select('id', { count: 'exact', head: true })
+        .eq('user_id', userId)
+        .in('status', ['pendente', 'em_andamento'])
+    ])
+
+    const analyses = await analyzeWithLLM([event], {
+      trends: (trendsRes.data ?? []) as TrendRow[],
+      openOrders: ordersCount.count ?? 0,
+      openProductionTasks: tasksCount.count ?? 0,
+    })
+    const a = analyses[0]
+
+    try {
+      await service.from('automation_logs').insert({
+        user_id: userId,
+        action: 'teste_llm',
+        result: `ok — ${model}, score ${a.score} em "${event.title}"`,
+      })
+    } catch {
+      // log best-effort
+    }
+
+    return {
+      configured: true,
+      ok: true,
+      model,
+      score: a.score,
+      event: event.title,
+      notes: a.notes,
+    }
+  } catch (err) {
+    const msg = err instanceof Error ? err.message : 'erro desconhecido'
+    try {
+      await service.from('automation_logs').insert({
+        user_id: userId,
+        action: 'teste_llm_erro',
+        result: `${model}: ${msg}`,
+      })
+    } catch {
+      // log best-effort
+    }
+    return { configured: true, ok: false, error: msg }
+  }
+}
+
 // ------------------------------------------------------------
 // Handler
 // ------------------------------------------------------------
@@ -504,6 +586,16 @@ serve(async (req) => {
       userIds = [data.user.id]
     } else {
       return json({ error: 'Unauthorized' }, 401)
+    }
+
+    // Modo teste (?test=llm): valida a LLM com 1 evento real, sem gravar análises
+    const url = new URL(req.url)
+    if (url.searchParams.get('test') === 'llm') {
+      const tests: Array<Record<string, unknown>> = []
+      for (const userId of userIds) {
+        tests.push(await testLlmForUser(service, userId))
+      }
+      return json({ success: true, test: tests })
     }
 
     const created: Array<{ user: string; opportunities: number }> = []

@@ -8,6 +8,7 @@ import {
   runCentralAnalyze,
   generateCampaignFromOpportunity,
   getCampaigns,
+  testCentralLlm,
   type Opportunity,
   type OpportunityStatus
 } from '../../lib/central'
@@ -55,13 +56,38 @@ export default function OpportunitiesPage() {
       setAnalyzeMsg(
         created > 0
           ? `${created} nova(s) oportunidade(s) encontrada(s)`
-          : 'Nada novo — todos os eventos já foram analisados'
+          : 'Nada novo — todos os eventos já foram analisados (use 🧪 LLM para validar o modelo)'
       )
       await loadOpps()
     } catch (err: unknown) {
       setAnalyzeMsg(err instanceof Error ? err.message : 'Erro ao analisar')
     } finally {
       setAnalyzing(false)
+    }
+  }
+
+  const [testingLlm, setTestingLlm] = useState(false)
+
+  async function handleTestLlm() {
+    try {
+      setTestingLlm(true)
+      setAnalyzeMsg('')
+      const t = await testCentralLlm()
+      if (!t.configured) {
+        setAnalyzeMsg('❌ LLM não configurada — crie o segredo LLM_API_KEY no Supabase')
+      } else if (t.ok) {
+        setAnalyzeMsg(
+          `✅ LLM OK (${t.model}) — score ${t.score}/100 em "${t.event}". ${
+            t.notes?.[0] ?? ''
+          }`.trim()
+        )
+      } else {
+        setAnalyzeMsg(`⚠️ LLM configurada mas falhou: ${t.error}`)
+      }
+    } catch (err: unknown) {
+      setAnalyzeMsg(err instanceof Error ? err.message : 'Erro ao testar a LLM')
+    } finally {
+      setTestingLlm(false)
     }
   }
 
@@ -208,6 +234,14 @@ export default function OpportunitiesPage() {
           </p>
         </div>
         <div className="flex gap-2 shrink-0">
+          <button
+            onClick={handleTestLlm}
+            disabled={testingLlm}
+            className="btn-secondary text-xs py-2 px-3 disabled:opacity-50"
+            title="Testa a conexão com a LLM (Gemini/OpenAI) usando 1 evento real"
+          >
+            {testingLlm ? '⏳ Testando…' : '🧪 LLM'}
+          </button>
           <button
             onClick={handleAnalyze}
             disabled={analyzing}

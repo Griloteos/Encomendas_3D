@@ -656,6 +656,24 @@ export async function runCentralAnalyze(): Promise<number> {
   return (data?.created?.[0]?.opportunities ?? 0) as number
 }
 
+export interface LlmTestResult {
+  configured: boolean
+  ok?: boolean
+  model?: string
+  score?: number
+  event?: string
+  notes?: string[]
+  error?: string
+  message?: string
+}
+
+/** Testa a conexão com a LLM configurada (?test=llm) — 1 evento, sem gravar análises. */
+export async function testCentralLlm(): Promise<LlmTestResult> {
+  const { data, error } = await supabase.functions.invoke('central-analyze?test=llm')
+  if (error) throw new Error(error.message || 'Falha ao testar a LLM')
+  return (data?.test?.[0] ?? { configured: false }) as LlmTestResult
+}
+
 // ------------------------------------------------------------
 // Seeds padrão (executados uma única vez, do cliente)
 // ------------------------------------------------------------
