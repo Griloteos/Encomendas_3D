@@ -482,6 +482,9 @@ function brl(v: number): string {
   return v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })
 }
 
+/** Extraído de goals ("score 85/100") — criado uma vez, não por iteração (js-hoist-regexp). */
+const SCORE_RE = /score\s+(\d{1,3})\s*\/\s*100/i
+
 /**
  * Relatório por campanha: soma os `orders` criados dentro da janela
  * [start_date, end_date] — §10.6/Fase 8 (campanha × vendas reais).
@@ -509,7 +512,7 @@ export async function getCampaignResults(): Promise<CampaignResult[]> {
     const cost = inWindow.reduce((s, o) => s + (Number(o.cost_price) || 0), 0)
     const profit = revenue - cost
     const budget = Number(c.budget) || 0
-    const scoreMatch = /score\s+(\d{1,3})\s*\/\s*100/i.exec(c.goals ?? '')
+    const scoreMatch = SCORE_RE.exec(c.goals ?? '')
 
     return {
       campaign: c,

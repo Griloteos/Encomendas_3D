@@ -1,7 +1,7 @@
 # Graph Report - encomendas-3d  (2026-12-30)
 
 ## Corpus Check
-- 5239 files · ~371,776 words
+- 5240 files · ~371,892 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 4 file(s) not represented in the graph (top: (none) 2, .example 1, .canvas 1)
 
@@ -11,7 +11,7 @@
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `a976db11`
+- Built from commit: `80178a22`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -1433,15 +1433,15 @@
 
 ## God Nodes (most connected - your core abstractions)
 1. `react` - 24 edges
-2. `OpportunitiesPage()` - 20 edges
-3. `App()` - 20 edges
+2. `App()` - 20 edges
+3. `OpportunitiesPage()` - 20 edges
 4. `CampaignsPage()` - 19 edges
 5. `compilerOptions` - 18 edges
 6. `getCampaigns()` - 17 edges
 7. `logAutomation()` - 16 edges
 8. `TasksPage()` - 16 edges
 9. `OrderDetail()` - 15 edges
-10. `getOrders()` - 15 edges
+10. `OrderForm()` - 15 edges
 
 ## Surprising Connections (you probably didn't know these)
 - `3.1 Geração a partir de oportunidades` --references--> `generateCampaignFromOpportunity()`  [INFERRED]
@@ -5275,11 +5275,9 @@ Nodes (11): Connections, Connections, Connections, GramsFields.tsx, Connections,
 _Questions this graph is uniquely positioned to answer:_
 
 - **Why does `react` connect `App.tsx` to `logAutomation`, `NotificationService.ts`, `ModelFileUpload.tsx`, `_COMMUNITY_supabase.md`, `central.ts`, `package.json`, `_COMMUNITY_Community 7.md`, `PhotoUpload.tsx`, `_COMMUNITY__COMMUNITY_Community 13.md`, `OpportunitiesPage.tsx`, `TasksPage.tsx`, `OrderDetail.tsx`, `budgetEngine.ts`, `DashboardPage.tsx`?**
-  _High betweenness centrality (0.034) - this node is a cross-community bridge._
+  _High betweenness centrality (0.024) - this node is a cross-community bridge._
 - **Should `App.tsx` be split into smaller, more focused modules?**
   _Cohesion score 0.030149158997143762 - nodes in this community are weakly interconnected._
-- **Why does `@supabase/supabase-js` connect `steps` to `App.tsx`, `_COMMUNITY_supabase.md`, `package.json`?**
-  _High betweenness centrality (0.005) - this node is a cross-community bridge._
 - **Should `_COMMUNITY__COMMUNITY_Community 12.md` be split into smaller, more focused modules?**
   _Cohesion score 0.021468441391155002 - nodes in this community are weakly interconnected._
 - **Should `_COMMUNITY__COMMUNITY_Community 16.md` be split into smaller, more focused modules?**
@@ -5288,3 +5286,5 @@ _Questions this graph is uniquely positioned to answer:_
   _Cohesion score 0.022391732283464565 - nodes in this community are weakly interconnected._
 - **Should `_COMMUNITY_Community 2.md` be split into smaller, more focused modules?**
   _Cohesion score 0.025210084033613446 - nodes in this community are weakly interconnected._
+- **Should `run-evals.js_2.md` be split into smaller, more focused modules?**
+  _Cohesion score 0.03327596098680436 - nodes in this community are weakly interconnected._
