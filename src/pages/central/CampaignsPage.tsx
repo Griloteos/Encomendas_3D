@@ -8,9 +8,11 @@ import {
   logAutomation,
   getCampaignResults,
   learnFromCampaigns,
+  reevaluateActiveCampaigns,
   type Campaign,
   type CampaignStatus,
   type CampaignResult,
+  type CampaignSuggestion,
   type Task
 } from '../../lib/central'
 
@@ -35,6 +37,8 @@ export default function CampaignsPage() {
   const [results, setResults] = useState<CampaignResult[]>([])
   const [learning, setLearning] = useState(false)
   const [learnMsg, setLearnMsg] = useState<{ tone: 'ok' | 'warn'; text: string } | null>(null)
+  const [reevaling, setReevaling] = useState(false)
+  const [reeval, setReeval] = useState<CampaignSuggestion[] | null>(null)
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
   const [showForm, setShowForm] = useState(false)
@@ -144,6 +148,19 @@ export default function CampaignsPage() {
     }
   }
 
+  async function handleReevaluate() {
+    setReevaling(true)
+    setReeval(null)
+    try {
+      const suggestions = await reevaluateActiveCampaigns()
+      setReeval(suggestions)
+    } catch (err: unknown) {
+      setError(err instanceof Error ? err.message : 'Erro ao reavaliar campanhas')
+    } finally {
+      setReevaling(false)
+    }
+  }
+
   function progressOf(campaignId: string) {
     const list = tasks.filter((t) => t.campaign_id === campaignId)
     const done = list.filter((t) => t.status === 'concluida').length
@@ -161,12 +178,22 @@ export default function CampaignsPage() {
             Produtos, produção, marketing e resultados de cada campanha comercial.
           </p>
         </div>
-        <button
-          onClick={() => setShowForm(!showForm)}
-          className="btn-primary text-xs py-2 px-3 shrink-0"
-        >
-          {showForm ? 'Cancelar' : '+ Nova'}
-        </button>
+        <div className="flex items-center gap-2 shrink-0">
+          <button
+            onClick={handleReevaluate}
+            disabled={reevaling || loading}
+            className="btn-secondary text-xs py-2 px-3 disabled:opacity-50"
+            title="Recalcula atrasos, ritmo e vendas das campanhas ativas (§10.7.2)"
+          >
+            {reevaling ? '⏳ Reavaliando…' : '🔄 Reavaliar'}
+          </button>
+          <button
+            onClick={() => setShowForm(!showForm)}
+            className="btn-primary text-xs py-2 px-3"
+          >
+            {showForm ? 'Cancelar' : '+ Nova'}
+          </button>
+        </div>
       </header>
 
       <div className="max-w-4xl mx-auto px-4 sm:px-6 space-y-5 mt-4">
@@ -177,6 +204,35 @@ export default function CampaignsPage() {
             className="p-3 bg-amber-500/10 border border-amber-500/30 rounded-lg text-sm text-amber-300"
           >
             {error}
+          </div>
+        )}
+
+        {/* Resultado da reavaliação (§10.7.2) */}
+        {reeval !== null && (
+          <div
+            role="status"
+            aria-live="polite"
+            className={`card p-4 space-y-2 ${
+              reeval.length > 0 ? 'border-blue-500/30' : 'border-emerald-500/30'
+            }`}
+          >
+            <p className="text-xs font-bold uppercase tracking-wider text-blue-300">
+              🔄 Reavaliação — {reeval.length > 0 ? `${reeval.length} campanha(s) com sugestões` : 'tudo saudável'}
+            </p>
+            {reeval.length === 0 ? (
+              <p className="text-sm text-[var(--color-surface-300)]">
+                Nenhuma ação necessária: sem tarefas atrasadas e sem riscos nas campanhas ativas.
+              </p>
+            ) : (
+              reeval.map((r) => (
+                <div key={r.campaignId} className="text-sm">
+                  <span className="font-semibold text-white">{r.name}:</span>{' '}
+                  <span className="text-[var(--color-surface-300)]">
+                    {r.suggestions.join(' · ')}
+                  </span>
+                </div>
+              ))
+            )}
           </div>
         )}
 

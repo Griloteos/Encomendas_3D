@@ -18,9 +18,9 @@
     "semantic_hash": "068659c8b90b912a9e7562140ad2a5a3"
   },
   "package.json": {
-    "mtime": 1798680521.854787,
-    "seen": 1798680724.592584,
-    "ast_hash": "4dcc8ce378b83003ddf4a07e9356ee09",
+    "mtime": 1798681807.65283,
+    "seen": 1798681900.7314517,
+    "ast_hash": "c6fde73768f76757302d9349e966cfdf",
     "semantic_hash": ""
   },
   "src/App.tsx": {
@@ -31416,9 +31416,9 @@
     "semantic_hash": ""
   },
   "src/lib/central.ts": {
-    "mtime": 1798679531.182423,
-    "seen": 1798679589.9397547,
-    "ast_hash": "4a8cd73c94a8e5ba07f6e5ce33d6966c",
+    "mtime": 1798681333.742741,
+    "seen": 1798681900.7344494,
+    "ast_hash": "00c081007c4718b288c745a8fbaf6d23",
     "semantic_hash": ""
   },
   "src/pages/DashboardPage.tsx": {
@@ -31428,21 +31428,21 @@
     "semantic_hash": ""
   },
   "src/pages/central/CalendarPage.tsx": {
-    "mtime": 1798679941.2678096,
-    "seen": 1798680724.5985832,
-    "ast_hash": "48ce81eca9b7a26c9a0fe4c2f9fe4bb2",
+    "mtime": 1798680991.6505704,
+    "seen": 1798681900.7374492,
+    "ast_hash": "ecd4d36d4e140e3a99aa014b6f1af83a",
     "semantic_hash": ""
   },
   "src/pages/central/CampaignsPage.tsx": {
-    "mtime": 1798680004.7142236,
-    "seen": 1798680724.5985832,
-    "ast_hash": "c285b9eacb62e6f5d595b41f7c2159eb",
+    "mtime": 1798681067.8017492,
+    "seen": 1798681900.7374492,
+    "ast_hash": "cc42853745a2fb640552c36682dc715a",
     "semantic_hash": ""
   },
   "src/pages/central/CentralOverview.tsx": {
-    "mtime": 1798679941.2678096,
-    "seen": 1798680724.5985832,
-    "ast_hash": "8889fb12297f78f009f10a31a743b6d9",
+    "mtime": 1798681025.0727892,
+    "seen": 1798681900.7374492,
+    "ast_hash": "becc3dba99835a1d2ce5d90ce9709d25",
     "semantic_hash": ""
   },
   "src/pages/central/OpportunitiesPage.tsx": {
@@ -31458,9 +31458,9 @@
     "semantic_hash": ""
   },
   "docs/CENTRAL_INTELIGENTE.md": {
-    "mtime": 1798678825.6585069,
-    "seen": 1798678921.9148724,
-    "ast_hash": "8a6fdc608b6ea07b6b8b8967e9d22307",
+    "mtime": 1798681850.3073878,
+    "seen": 1798681900.7484527,
+    "ast_hash": "79f5a45b69319ac1ad780cffaf913d76",
     "semantic_hash": ""
   },
   "supabase/functions/central-analyze/index.ts": {
@@ -31479,6 +31479,12 @@
     "mtime": 1798680439.6112974,
     "seen": 1798680724.6005828,
     "ast_hash": "5c5e006571432a374140e13d735022fe",
+    "semantic_hash": ""
+  },
+  "tests/e2e_central.py": {
+    "mtime": 1798681742.989722,
+    "seen": 1798681900.740449,
+    "ast_hash": "a8f74fe589ba8ac66a4a6c7d87eccbfe",
     "semantic_hash": ""
   },
   "package-lock.json": {

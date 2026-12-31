@@ -2,6 +2,8 @@ import { useEffect, useMemo, useState } from 'react'
 import {
   getEvents,
   ensureDefaultEvents,
+  updateEvent,
+  recalculateCampaignsForEvent,
   type CommercialEvent,
   type EventCategory
 } from '../../lib/central'
@@ -31,10 +33,37 @@ export default function CalendarPage() {
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
   const [category, setCategory] = useState<EventCategory | 'todas'>('todas')
+  // Edição de data (§10.7.1 — muda a data e recalcula campanhas vinculadas)
+  const [editingId, setEditingId] = useState<string | null>(null)
+  const [editingDate, setEditingDate] = useState('')
+  const [saving, setSaving] = useState(false)
+  const [notice, setNotice] = useState('')
 
   useEffect(() => {
     loadEvents()
   }, [])
+
+  async function handleSaveDate(id: string) {
+    if (!editingDate) return
+    setSaving(true)
+    setError('')
+    setNotice('')
+    try {
+      await updateEvent(id, { start_date: editingDate })
+      const recalc = await recalculateCampaignsForEvent(id)
+      setNotice(
+        recalc
+          ? `Data atualizada — ${recalc.detail}`
+          : 'Data do evento atualizada (sem campanha vinculada para recalcular).'
+      )
+      setEditingId(null)
+      await loadEvents()
+    } catch (err: unknown) {
+      setError(err instanceof Error ? err.message : 'Erro ao atualizar o evento.')
+    } finally {
+      setSaving(false)
+    }
+  }
 
   async function loadEvents() {
     try {
@@ -92,6 +121,15 @@ export default function CalendarPage() {
             className="p-3 bg-amber-500/10 border border-amber-500/30 rounded-lg text-sm text-amber-300"
           >
             {error}
+          </div>
+        )}
+        {notice && (
+          <div
+            role="status"
+            aria-live="polite"
+            className="p-3 bg-emerald-500/10 border border-emerald-500/30 rounded-lg text-sm text-emerald-300"
+          >
+            {notice}
           </div>
         )}
 
@@ -173,19 +211,60 @@ export default function CalendarPage() {
                           </span>
                         </div>
                       </div>
-                      <div className="text-right shrink-0">
-                        {days < 0 ? (
-                          <span className="text-[11px] text-[var(--color-surface-400)]">passou</span>
-                        ) : days === 0 ? (
-                          <span className="text-xs font-bold text-emerald-400">hoje!</span>
-                        ) : (
-                          <span
-                            className={`text-xs font-semibold ${
-                              days <= 7 ? 'text-amber-400' : 'text-[var(--color-surface-300)]'
-                            }`}
-                          >
-                            {days} dia(s)
+                      <div className="text-right shrink-0 flex items-center gap-2 justify-end">
+                        {editingId === e.id ? (
+                          <span className="flex items-center gap-1">
+                            <input
+                              type="date"
+                              value={editingDate}
+                              onChange={(ev) => setEditingDate(ev.target.value)}
+                              aria-label="Nova data do evento"
+                              className="input-field !w-auto !py-1 text-xs"
+                            />
+                            <button
+                              onClick={() => handleSaveDate(e.id)}
+                              disabled={saving || !editingDate}
+                              aria-label="Salvar nova data"
+                              className="text-[11px] font-semibold px-2 py-1 rounded-lg bg-blue-600 hover:bg-blue-700 text-white transition-colors disabled:opacity-50"
+                            >
+                              {saving ? '…' : 'Salvar'}
+                            </button>
+                            <button
+                              onClick={() => setEditingId(null)}
+                              aria-label="Cancelar edição da data"
+                              className="text-[11px] px-2 py-1 rounded-lg text-[var(--color-surface-300)] hover:bg-[var(--color-surface-700)] transition-colors"
+                            >
+                              ✕
+                            </button>
                           </span>
+                        ) : (
+                          <>
+                            <button
+                              onClick={() => {
+                                setEditingId(e.id)
+                                setEditingDate(e.start_date)
+                                setNotice('')
+                              }}
+                              aria-label={`Editar data de ${e.title}`}
+                              title="Editar data"
+                              className="text-[11px] px-2 py-1 rounded-lg text-[var(--color-surface-300)] hover:bg-[var(--color-surface-700)] hover:text-white transition-colors"
+                            >
+                              ✏️
+                            </button>
+                            {days < 0 ? (
+                              <span className="text-[11px] text-[var(--color-surface-400)]">passou</span>
+                            ) : days === 0 ? (
+                              <span className="text-xs font-bold text-emerald-400">hoje!</span>
+                            ) : (
+                              <span
+                                className={`text-xs font-semibold ${
+                                  days <= 7 ? 'text-amber-400' : 'text-[var(--color-surface-300)]'
+                                }`}
+                              >
+                                {days} dia(s)
+                              </span>
+                            )}
+                          </>
                         )}
                       </div>
                     </div>

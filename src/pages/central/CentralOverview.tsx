@@ -9,7 +9,10 @@ import {
   getLastScanAt,
   runCentralScan,
   runCentralAnalyze,
+  reevaluateActiveCampaigns,
+  getLastReevaluateAt,
   type ScanOutcome,
+  type CampaignSuggestion,
   type Opportunity,
   type Task,
   type Campaign,
@@ -34,11 +37,25 @@ export default function CentralOverview() {
     detail?: string
     outcomes?: ScanOutcome[]
   }>({ status: 'idle' })
+  const [reeval, setReeval] = useState<CampaignSuggestion[]>([])
 
   useEffect(() => {
-    loadAll().then(() => maybeAutomate(false))
+    loadAll().then(() => maybeAutomate(false)).then(() => maybeReevaluate())
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
+
+  // §10.7.2: reavaliação semanal de campanhas (no máximo 1x por semana, falha graciosa)
+  async function maybeReevaluate() {
+    try {
+      const last = await getLastReevaluateAt()
+      if (last && Date.now() - new Date(last).getTime() < 6.5 * 86_400_000) return
+      const suggestions = await reevaluateActiveCampaigns()
+      setReeval(suggestions)
+      await loadAll()
+    } catch {
+      // silencioso: reavaliação é assistente, não bloqueia a visão geral
+    }
+  }
 
   // Fase 5/6: coleta + análise automática (no máximo 1x por dia, §2.3)
   async function maybeAutomate(force: boolean) {
@@ -168,6 +185,27 @@ export default function CentralOverview() {
             className="p-3 bg-amber-500/10 border border-amber-500/30 rounded-lg text-sm text-amber-300"
           >
             {error}
+          </div>
+        )}
+
+        {/* Sugestões da reavaliação semanal (§10.7.2) */}
+        {reeval.length > 0 && (
+          <div
+            role="status"
+            aria-live="polite"
+            className="card border-blue-500/30 p-4 space-y-2"
+          >
+            <p className="text-xs font-bold text-blue-300 uppercase tracking-wider">
+              🔄 Reavaliação semanal — {reeval.length} campanha(s)
+            </p>
+            {reeval.map((r) => (
+              <div key={r.campaignId} className="text-sm">
+                <span className="font-semibold text-white">{r.name}:</span>{' '}
+                <span className="text-[var(--color-surface-300)]">
+                  {r.suggestions.join(' · ')}
+                </span>
+              </div>
+            ))}
           </div>
         )}
 

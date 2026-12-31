@@ -601,6 +601,176 @@ export async function learnFromCampaigns(
 }
 
 // ------------------------------------------------------------
+// Roadmap §10.7 — recálculo de campanhas e reavaliação semanal
+// ------------------------------------------------------------
+
+/** Atualiza um evento comercial (ex.: corrigir data de um feriado). */
+export async function updateEvent(
+  id: string,
+  updates: Partial<CommercialEvent>
+): Promise<CommercialEvent> {
+  const { data, error } = await supabase
+    .from('commercial_events')
+    .update({ ...updates, updated_at: new Date().toISOString() })
+    .eq('id', id)
+    .select()
+    .single()
+  if (error) throw error
+  return data as CommercialEvent
+}
+
+export interface RecalcOutcome {
+  campaigns: number
+  tasks: number
+  anchor: string
+  detail: string
+}
+
+/**
+ * Recalcula as campanhas vinculadas a um evento cuja data mudou (§3.3.1):
+ * só tarefas **pendentes** (não iniciadas) do plano são reagendadas —
+ * `em_andamento`/`concluída` nunca são tocadas. Tudo vai para automation_logs.
+ */
+export async function recalculateCampaignsForEvent(
+  eventId: string
+): Promise<RecalcOutcome | null> {
+  const [{ data: ev }, { data: opps }] = await Promise.all([
+    supabase.from('commercial_events').select('title, start_date').eq('id', eventId).single(),
+    supabase.from('opportunities').select('id').eq('event_id', eventId)
+  ])
+  if (!ev || !opps || opps.length === 0) return null
+
+  const { data: campaigns } = await supabase
+    .from('campaigns')
+    .select('*')
+    .in('opportunity_id', opps.map((o) => o.id))
+    .in('status', ['planejada', 'ativa'])
+  if (!campaigns || campaigns.length === 0) return null
+
+  const today = new Date().toISOString().split('T')[0]
+  const anchor = ev.start_date
+  let tasksUpdated = 0
+
+  for (const campaign of campaigns) {
+    // Janela da campanha termina no novo âncora
+    await updateCampaign(campaign.id, {
+      end_date: anchor,
+      start_date: campaign.start_date < anchor ? campaign.start_date : anchor
+    })
+
+    const { data: tasks } = await supabase
+      .from('tasks')
+      .select('*')
+      .eq('campaign_id', campaign.id)
+      .eq('status', 'pendente')
+      .eq('origin', 'ia')
+    if (!tasks || tasks.length === 0) continue
+
+    // Mesma compressão proporcional da geração original (§3.1)
+    const daysToEvent = Math.max(daysBetweenISO(today, anchor), 1)
+    const scale = Math.min(1, daysToEvent / PLAN_TEMPLATE[0].offsetDays)
+
+    for (const task of tasks) {
+      const tpl = PLAN_TEMPLATE.find((t) => t.title === task.title)
+      if (!tpl) continue // tarefa avulsa criada pelo usuário — não mexe
+      const offset = Math.max(1, Math.round(tpl.offsetDays * scale))
+      const due = addDaysISO(anchor, -offset)
+      const newDue = due < today ? today : due
+      if (newDue !== task.due_date || newDue !== task.start_date) {
+        await updateTask(task.id, { due_date: newDue, start_date: newDue })
+        tasksUpdated++
+      }
+    }
+  }
+
+  const detail = `${campaigns.length} campanha(s), ${tasksUpdated} tarefa(s) reagendada(s) — "${ev.title}" agora em ${anchor}`
+  await logAutomation('campanha_recalculada', detail)
+  return { campaigns: campaigns.length, tasks: tasksUpdated, anchor, detail }
+}
+
+export interface CampaignSuggestion {
+  campaignId: string
+  name: string
+  suggestions: string[]
+}
+
+/**
+ * Reavaliação semanal das campanhas ativas/planejadas (§10.7.2): detecta
+ * atrasos, ritmo insuficiente e falta de vendas — e devolve sugestões.
+ */
+export async function reevaluateActiveCampaigns(): Promise<CampaignSuggestion[]> {
+  const [campaigns, tasks, ordersRes] = await Promise.all([
+    getCampaigns(),
+    getTasks(),
+    supabase.from('orders').select('created_at, sale_price')
+  ])
+  const orders = ordersRes.data ?? []
+  const today = new Date().toISOString().split('T')[0]
+  const results: CampaignSuggestion[] = []
+
+  for (const c of campaigns) {
+    if (c.status !== 'ativa' && c.status !== 'planejada') continue
+
+    const mine = tasks.filter((t) => t.campaign_id === c.id && t.status !== 'cancelada')
+    const overdue = mine.filter(
+      (t) => (t.status === 'pendente' || t.status === 'em_andamento') && (t.due_date ?? '') < today
+    )
+    const done = mine.filter((t) => t.status === 'concluida').length
+    const daysLeft = daysBetweenISO(today, c.end_date)
+    const windowOrders = orders.filter(
+      (o) => o.created_at.slice(0, 10) >= c.start_date && o.created_at.slice(0, 10) <= c.end_date
+    )
+    const revenue = windowOrders.reduce((s, o) => s + (Number(o.sale_price) || 0), 0)
+
+    const suggestions: string[] = []
+    if (overdue.length > 0) {
+      suggestions.push(
+        `${overdue.length} tarefa(s) atrasada(s) — reagendar ou priorizar "${overdue[0].title}"`
+      )
+    }
+    if (mine.length > 0 && done === mine.length && windowOrders.length === 0 && daysLeft > 0) {
+      suggestions.push('Plano concluído sem vendas na janela — avaliar divulgação extra ou extensão')
+    }
+    if (daysLeft > 0 && daysLeft <= 3 && windowOrders.length === 0) {
+      suggestions.push(`Encerra em ${daysLeft} dia(s) sem vendas — fechar prazos ou estender a janela`)
+    }
+    if (daysLeft > 3 && done < mine.length && mine.length > 0) {
+      const progress = Math.round((done / mine.length) * 100)
+      if (progress < 30 && daysLeft < daysBetweenISO(c.start_date, c.end_date) / 2) {
+        suggestions.push(`Ritmo baixo: ${progress}% do plano concluído com ${daysLeft} dias restantes`)
+      }
+    }
+    if (windowOrders.length > 0 && revenue > 0) {
+      suggestions.push(`Saudável: ${windowOrders.length} pedido(s), ${brl(revenue)} na janela — manter`)
+    }
+
+    if (suggestions.length > 0) {
+      results.push({ campaignId: c.id, name: c.name, suggestions })
+    }
+  }
+
+  await logAutomation(
+    'reevaluate',
+    results.length > 0
+      ? `${results.length} campanha(s): ${results.reduce((s, r) => s + r.suggestions.length, 0)} sugestão(ões)`
+      : 'nenhuma sugestão — campanhas saudáveis'
+  )
+  return results
+}
+
+/** Última reavaliação semanal (ação `reevaluate`), ou null se nunca rodou. */
+export async function getLastReevaluateAt(): Promise<string | null> {
+  const { data, error } = await supabase
+    .from('automation_logs')
+    .select('executed_at')
+    .eq('action', 'reevaluate')
+    .order('executed_at', { ascending: false })
+    .limit(1)
+  if (error) throw error
+  return data?.[0]?.executed_at ?? null
+}
+
+// ------------------------------------------------------------
 // Logs de automação
 // ------------------------------------------------------------
 
@@ -719,10 +889,20 @@ export async function ensureDefaultEvents(): Promise<boolean> {
     source: 'seed'
   }))
 
-  const { error: insertError } = await supabase.from('commercial_events').insert(rows)
+  // Idempotente: duplo mount (StrictMode) ou reentrada não duplica — a unique
+  // (user_id, source, title, start_date) absorve os conflitos (§3.3.2).
+  const { data: inserted, error: insertError } = await supabase
+    .from('commercial_events')
+    .upsert(rows, {
+      onConflict: 'user_id,source,title,start_date',
+      ignoreDuplicates: true
+    })
+    .select('id')
   if (insertError) throw insertError
-  await logAutomation('seed_eventos_padrao', `${rows.length} eventos inseridos`)
-  return true
+  if ((inserted?.length ?? 0) > 0) {
+    await logAutomation('seed_eventos_padrao', `${inserted.length} eventos inseridos`)
+  }
+  return (inserted?.length ?? 0) > 0
 }
 
 /** Checklist semanal de rotina (16 tarefas) — docs/CENTRAL_INTELIGENTE.md §4 */
@@ -777,8 +957,20 @@ export async function ensureWeeklyRoutine(): Promise<boolean> {
     }
   })
 
-  const { error: insertError } = await supabase.from('tasks').insert(rows)
+  // Idempotente: revalida os títulos logo antes de inserir (corrige corrida
+  // do duplo mount — §3.3.2, sem duplicação de tarefas recorrentes).
+  const { data: existing, error: checkError } = await supabase
+    .from('tasks')
+    .select('title')
+    .eq('recurrence', 'semanal')
+    .eq('origin', 'manual')
+  if (checkError) throw checkError
+  const have = new Set((existing ?? []).map((t) => t.title))
+  const missing = rows.filter((r) => !have.has(r.title))
+  if (missing.length === 0) return false
+
+  const { error: insertError } = await supabase.from('tasks').insert(missing)
   if (insertError) throw insertError
-  await logAutomation('seed_rotina_semanal', `${rows.length} tarefas recorrentes criadas`)
+  await logAutomation('seed_rotina_semanal', `${missing.length} tarefas recorrentes criadas`)
   return true
 }

@@ -403,12 +403,33 @@ Implementado no app (`getCampaignResults()` + `learnFromCampaigns()` em
   não vendeu desce. Idempotente — atualiza a observação anterior da campanha.
 - **Histórico:** toda avaliação grava `automation_logs` (`aprendizado`).
 
-### 10.7 Pendências do backend
+### 10.7 Recálculo e reavaliação (roadmap — implementado)
 
-1. **Recálculo de campanhas geradas:** quando a data de um evento muda depois de a
-   campanha existir, recalcula as tarefas futuras preservando as concluídas (§3.1).
-2. **Reavaliação semanal:** recalcula score de campanhas ativas e sugere ajustes.
-3. **CBF/FIFA:** adicionar quando houver RSS/API estável.
+1. **Recálculo de campanhas geradas ✅:** ao editar a data de um evento no
+   Calendário (botão ✏️), `recalculateCampaignsForEvent()` atualiza a janela da
+   campanha e **reagenda apenas as tarefas `pendente`** do plano (§3.3.1) —
+   `em_andamento`/`concluída` nunca são tocadas, e tarefas avulsas (origem
+   `manual`) são preservadas. Usa a mesma compressão proporcional da geração
+   (§3.1) e grava `campanha_recalculada` em `automation_logs`.
+2. **Reavaliação semanal ✅:** `reevaluateActiveCampaigns()` cruza tarefas,
+   janela da campanha e pedidos reais para sugerir: tarefas atrasadas, ritmo
+   baixo, plano concluído sem vendas, encerramento iminente sem vendas ou
+   "saudável — manter". Roda **automaticamente na Visão Geral** (no máximo 1x
+   por semana) e tem botão **"🔄 Reavaliar"** em Campanhas; toda avaliação grava
+   `reevaluate` em `automation_logs`. Falha graciosa: erro não bloqueia a página.
+3. **CBF/FIFA:** adicionar quando houver RSS/API estável (sem fonte pública
+   confiável até o momento).
+
+### 10.8 Testes E2E (skill webapp-testing)
+
+| Script | Comando | Cobre |
+|---|---|---|
+| `tests/smoke_central.py` | `npm run test:smoke` | login + as 5 páginas da Central + erros de console/HTTP + screenshots |
+| `tests/e2e_central.py` | `npm run test:e2e` | aprovar oportunidade → campanha + 7 tarefas → editar data do evento → banner de recálculo → tarefas reagendadas → reavaliação |
+
+Requisitos: `npm run dev` (porta 5173), `pip install playwright` +
+`playwright install chromium`, e um usuário de teste (o E2E é idempotente —
+reseta evento/oportunidade/campanhas sozinho via REST antes de rodar).
 
 ---
 
@@ -425,6 +446,7 @@ Implementado no app (`getCampaignResults()` + `learnFromCampaigns()` em
 | 6 | Análise de IA (score + justificativas) | ✅ Concluído (`central-analyze` — heurística + LLM opcional) |
 | 7 | Gerador automático de campanhas/tarefas | ✅ Concluído (`central-plan` → `generateCampaignFromOpportunity()` no app) |
 | 8 | Aprendizado com resultados e relatório de campanhas | ✅ Concluído (`getCampaignResults()` + `learnFromCampaigns()` no app) |
+| 9 | Recálculo de campanhas + reavaliação semanal + testes E2E | ✅ Concluído (`recalculateCampaignsForEvent()` + `reevaluateActiveCampaigns()` + Playwright) |
 
 ### Banco de dados (já aplicado)
 
