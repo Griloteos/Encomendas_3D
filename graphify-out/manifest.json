@@ -31428,9 +31428,9 @@
     "semantic_hash": ""
   },
   "src/pages/central/CalendarPage.tsx": {
-    "mtime": 1798760627.8478148,
-    "seen": 1798760710.762025,
-    "ast_hash": "96b41d36f2d5383dd5f0f679e7b164f1",
+    "mtime": 1798763783.2833972,
+    "seen": 1798764099.5317786,
+    "ast_hash": "3618f905ffb703ac0ef8647dae5a4f2e",
     "semantic_hash": ""
   },
   "src/pages/central/CampaignsPage.tsx": {
@@ -31458,9 +31458,9 @@
     "semantic_hash": ""
   },
   "docs/CENTRAL_INTELIGENTE.md": {
-    "mtime": 1798758970.1599522,
-    "seen": 1798759304.7820382,
-    "ast_hash": "d5dc0d4cb65298fe4356048ed03a5cc9",
+    "mtime": 1798764049.9931922,
+    "seen": 1798764099.54278,
+    "ast_hash": "165402f5e95e3e2f03dff468764a84ac",
     "semantic_hash": ""
   },
   "supabase/functions/central-analyze/index.ts": {
@@ -31470,9 +31470,9 @@
     "semantic_hash": ""
   },
   "supabase/functions/central-scan/index.ts": {
-    "mtime": 1798672906.2003613,
-    "seen": 1798673685.9859848,
-    "ast_hash": "c08b555ff13e9898e0b73b63315a12e2",
+    "mtime": 1798763658.3775995,
+    "seen": 1798764099.5327785,
+    "ast_hash": "862396a56f793b6d1616eaaf0aea867b",
     "semantic_hash": ""
   },
   "tests/smoke_central.py": {
@@ -31491,6 +31491,12 @@
     "mtime": 1798758910.6692765,
     "seen": 1798759304.7736073,
     "ast_hash": "d9bdb12341d89f58a5fc5e902bc0b508",
+    "semantic_hash": ""
+  },
+  "tests/shot_calendar.py": {
+    "mtime": 1798763910.5214288,
+    "seen": 1798764099.5347786,
+    "ast_hash": "9e612d534f2896ff2f0ad226686d6bfd",
     "semantic_hash": ""
   },
   "package-lock.json": {

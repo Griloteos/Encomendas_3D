@@ -54,6 +54,8 @@ function dateFromKey(key: string): Date {
   return new Date(key + 'T12:00:00')
 }
 
+type DayItem = { kind: 'encomenda' | 'tarefa' | 'evento'; label: string }
+
 export default function CalendarPage() {
   const [events, setEvents] = useState<CommercialEvent[]>([])
   const [tasks, setTasks] = useState<Task[]>([])
@@ -158,6 +160,33 @@ export default function CalendarPage() {
     return m
   }, [orders])
 
+  // Índice combinado para as células do grid: o item de maior prioridade
+  // (encomenda > tarefa > evento) define a cor do contorno e o texto do dia
+  const itemsByDay = useMemo(() => {
+    const m = new Map<string, DayItem[]>()
+    const push = (key: string, item: DayItem) => {
+      if (!m.has(key)) m.set(key, [])
+      m.get(key)!.push(item)
+    }
+    for (const o of orders) {
+      if (!o.delivery_date || o.status === 'entregue') continue
+      push(o.delivery_date, {
+        kind: 'encomenda',
+        label: o.title || o.customer_name || 'Encomenda'
+      })
+    }
+    for (const t of tasks) {
+      if (!t.due_date || t.status === 'concluida' || t.status === 'cancelada') continue
+      push(t.due_date, { kind: 'tarefa', label: t.title })
+    }
+    for (const e of filtered) {
+      push(e.start_date, { kind: 'evento', label: e.title })
+    }
+    const order: Record<DayItem['kind'], number> = { encomenda: 0, tarefa: 1, evento: 2 }
+    for (const list of m.values()) list.sort((a, b) => order[a.kind] - order[b.kind])
+    return m
+  }, [orders, tasks, filtered])
+
   // Grade do mês: células nulas no início/final para alinhar na semana
   const gridCells = useMemo(() => {
     const year = cursor.getFullYear()
@@ -223,14 +252,14 @@ export default function CalendarPage() {
 
   return (
     <div className="min-h-screen pb-24">
-      <header className="px-4 sm:px-6 pt-6 pb-1 max-w-4xl mx-auto">
+      <header className="px-4 sm:px-6 pt-6 pb-1 max-w-5xl mx-auto">
         <h1 className="text-2xl sm:text-3xl font-black text-white tracking-tight">📅 Calendário</h1>
         <p className="text-sm text-[var(--color-surface-300)] mt-1">
           Datas comemorativas, lançamentos, eventos esportivos e oportunidades sazonais.
         </p>
       </header>
 
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 space-y-5 mt-4">
+      <div className="max-w-5xl mx-auto px-4 sm:px-6 space-y-5 mt-4">
         {error && (
           <div
             role="status"
@@ -316,12 +345,30 @@ export default function CalendarPage() {
           </div>
         ) : view === 'mes' ? (
           /* ---------- VISÃO MÊS ---------- */
-          <section className="card p-3 sm:p-4" aria-label="Calendário mensal">
+          <section
+            className="card p-3 sm:p-4"
+            aria-label="Calendário mensal"
+            tabIndex={0}
+            onKeyDown={(ev) => {
+              // Setas direcionais navegam os meses quando o calendário está focado
+              if (ev.key === 'ArrowLeft') {
+                ev.preventDefault()
+                moveMonth(-1)
+              } else if (ev.key === 'ArrowRight') {
+                ev.preventDefault()
+                moveMonth(1)
+              } else if (ev.key === 'Home') {
+                ev.preventDefault()
+                goToday()
+              }
+            }}
+          >
             <div className="flex items-center justify-between gap-2 mb-3">
               <button
                 onClick={() => moveMonth(-1)}
                 aria-label="Mês anterior"
-                className="px-2.5 py-1.5 rounded-lg text-sm text-[var(--color-surface-200)] hover:bg-[var(--color-surface-700)] transition-colors"
+                title="Mês anterior (←)"
+                className="px-3 py-2 rounded-lg text-base text-[var(--color-surface-200)] hover:bg-[var(--color-surface-700)] hover:text-white transition-colors"
               >
                 ◀
               </button>
@@ -345,7 +392,8 @@ export default function CalendarPage() {
               <button
                 onClick={() => moveMonth(1)}
                 aria-label="Próximo mês"
-                className="px-2.5 py-1.5 rounded-lg text-sm text-[var(--color-surface-200)] hover:bg-[var(--color-surface-700)] transition-colors"
+                title="Próximo mês (→)"
+                className="px-3 py-2 rounded-lg text-base text-[var(--color-surface-200)] hover:bg-[var(--color-surface-700)] hover:text-white transition-colors"
               >
                 ▶
               </button>
@@ -362,67 +410,69 @@ export default function CalendarPage() {
               ))}
             </div>
 
-            <div className="grid grid-cols-7 gap-1">
+            <div className="grid grid-cols-7 gap-1.5">
               {gridCells.map((key, i) => {
                 if (key === null) return <div key={`e${i}`} aria-hidden="true" />
-                const dayEvents = eventsByDay.get(key) ?? []
-                const dayOrders = ordersByDay.get(key) ?? []
-                const dayTasks = tasksByDay.get(key) ?? []
-                const hasItems =
-                  dayEvents.length + dayOrders.length + dayTasks.length > 0
+                const items = itemsByDay.get(key) ?? []
+                const top = items[0]
                 const isToday = key === todayKey
                 const isSelected = key === selected
+                // Contorno colorido pelo tipo principal do dia (§ visual pedido)
+                const edge = isSelected
+                  ? 'border-blue-500 bg-blue-600/15'
+                  : !top
+                    ? 'border-transparent hover:bg-[var(--color-surface-800)]'
+                    : top.kind === 'encomenda'
+                      ? 'border-orange-500/70 bg-orange-500/[0.06] hover:border-orange-400'
+                      : top.kind === 'tarefa'
+                        ? 'border-emerald-500/70 bg-emerald-500/[0.06] hover:border-emerald-400'
+                        : 'border-blue-500/70 bg-blue-500/[0.06] hover:border-blue-400'
                 return (
                   <button
                     key={key}
                     onClick={() => setSelected(isSelected ? null : key)}
+                    title={items.map((it) => `${it.kind}: ${it.label}`).join('\n')}
                     aria-label={describeDay(key)}
                     aria-pressed={isSelected}
-                    className={`relative min-h-[52px] sm:min-h-[60px] rounded-lg border p-1 flex flex-col items-center justify-start gap-1 transition-colors ${
-                      isSelected
-                        ? 'border-blue-500 bg-blue-600/20'
-                        : isToday
-                          ? 'border-blue-500/60 bg-blue-600/10'
-                          : hasItems
-                            ? 'border-[var(--color-surface-600)] bg-[var(--color-surface-800)] hover:border-blue-500/40'
-                            : 'border-transparent hover:bg-[var(--color-surface-800)]'
-                    }`}
+                    className={`min-h-[84px] sm:min-h-[96px] rounded-lg border p-1.5 flex flex-col gap-1 transition-colors ${edge}`}
                   >
                     <span
-                      className={`text-xs leading-none ${
+                      className={`text-sm leading-none ${
                         isToday
                           ? 'font-black text-blue-300'
-                          : 'font-semibold text-[var(--color-surface-200)]'
+                          : 'font-bold text-[var(--color-surface-200)]'
                       }`}
                     >
                       {dateFromKey(key).getDate()}
                     </span>
-                    <span className="flex gap-0.5" aria-hidden="true">
-                      {dayEvents.length > 0 && (
-                        <i className="w-1.5 h-1.5 rounded-full bg-blue-500" />
-                      )}
-                      {dayOrders.length > 0 && (
-                        <i className="w-1.5 h-1.5 rounded-full bg-orange-500" />
-                      )}
-                      {dayTasks.length > 0 && (
-                        <i className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
-                      )}
-                    </span>
+                    {top && (
+                      <span className="text-[10px] leading-tight text-left text-[var(--color-surface-300)] line-clamp-2 break-words">
+                        {top.label}
+                      </span>
+                    )}
+                    {items.length > 1 && (
+                      <span className="text-[9px] font-semibold text-[var(--color-surface-400)] text-left mt-auto">
+                        +{items.length - 1}
+                      </span>
+                    )}
                   </button>
                 )
               })}
             </div>
 
-            {/* Legenda */}
+            {/* Legenda — a cor do contorno do dia indica o tipo */}
             <div className="flex flex-wrap items-center gap-x-4 gap-y-1 mt-3 text-[11px] text-[var(--color-surface-300)]">
               <span className="flex items-center gap-1.5">
-                <i className="w-2 h-2 rounded-full bg-blue-500" /> Eventos
+                <i className="w-3 h-2.5 rounded-sm border-2 border-blue-500" /> Eventos
               </span>
               <span className="flex items-center gap-1.5">
-                <i className="w-2 h-2 rounded-full bg-orange-500" /> Encomendas
+                <i className="w-3 h-2.5 rounded-sm border-2 border-orange-500" /> Encomendas
               </span>
               <span className="flex items-center gap-1.5">
-                <i className="w-2 h-2 rounded-full bg-emerald-500" /> Tarefas
+                <i className="w-3 h-2.5 rounded-sm border-2 border-emerald-500" /> Tarefas
+              </span>
+              <span className="text-[var(--color-surface-400)]">
+                · clique no dia para ver tudo · setas ← → mudam o mês
               </span>
             </div>
 

@@ -51,12 +51,15 @@ Em resumo, o sistema:
 
 ### 2.2 Fontes de informação
 
-| Fonte | Uso | Tipo de acesso | Status (2026-12-30) |
+| Fonte | Uso | Tipo de acesso | Status (2027-01-01) |
 |---|---|---|---|
-| Google Trends | Crescimento de pesquisas e interesse | API diária | ✅ implementada (sem chave, pode bloquear) |
+| Google Trends | Crescimento de pesquisas e interesse | API diária | ⚠️ fora do ar (404) — substituída por Wikipedia |
+| Wikipedia Pageviews | Tendências do dia (artigos mais vistos pt-BR) | API aberta | ✅ implementada (sem chave, com fallback de até 3 dias) |
 | TMDB | Filmes, séries, estreias | API REST (chave própria) | ✅ implementada (requer `TMDB_API_KEY`) |
 | RAWG | Lançamentos de videogames | API REST (chave própria) | ✅ implementada (requer `RAWG_API_KEY`) |
-| CBF | Calendário do futebol brasileiro | Fonte oficial / RSS | ⏳ sem API pública estável |
+| AniList | Estreias de anime com data | GraphQL aberta | ✅ implementada (sem chave) |
+| ESPN (bra.1) | Jogos do Brasileirão/Série A | API pública não oficial | ✅ implementada (sem chave) — cobre parcialmente CBF/FIFA |
+| CBF | Calendário do futebol brasileiro | Fonte oficial / RSS | ⏳ oficial ainda sem API estável (ESPN cobre os jogos) |
 | FIFA | Competições internacionais | Fonte oficial / RSS | ⏳ sem API pública estável |
 | Feriados nacionais (nager.at) | Datas oficiais BR (substitui INR) | API aberta | ✅ implementada (sem chave) |
 
@@ -69,8 +72,8 @@ para rastreabilidade e revalidação.
 | Processo | Frequência |
 |---|---|
 | Novos lançamentos de cultura pop | Diariamente |
-| Notícias e tendências | Diariamente |
-| Calendários esportivos | Diariamente |
+| Notícias e tendências (Wikipedia) | Diariamente |
+| Calendários esportivos (ESPN) e animes (AniList) | Semanalmente |
 | Feriados e datas comemorativas | Semanalmente |
 | Análise de novas oportunidades | Diariamente |
 | Reavaliação de campanhas | Semanalmente |
@@ -326,7 +329,8 @@ ferramentas: Início, Encomendas, Lembretes, Orçamento, Relatório, Notificaç�
 ### 10.1 `central-scan` (Edge Function — coleta) ✅
 
 - **Fontes:** feriados BR (`nager.at`, sem chave), TMDB (filmes/séries), RAWG (games),
-  Google Trends (tendências). CBF/FIFA ficam para iteração futura (RSS oficial).
+  Wikipedia Pageviews (tendências), AniList (animes) e ESPN (Brasileirão) — todas
+  com falha graciosa. Google Trends segue implementado mas fora do ar (404).
 - **Frequência (§2.3):** feriados semanalmente; demais fontes diariamente — controlada
   pela última execução registrada em `automation_logs` (`scan:<fonte>`).
 - **Deduplicação:** índice único `(user_id, source, title, start_date)` + comparação com
@@ -418,7 +422,8 @@ Implementado no app (`getCampaignResults()` + `learnFromCampaigns()` em
    por semana) e tem botão **"🔄 Reavaliar"** em Campanhas; toda avaliação grava
    `reevaluate` em `automation_logs`. Falha graciosa: erro não bloqueia a página.
 3. **CBF/FIFA:** adicionar quando houver RSS/API estável (sem fonte pública
-   confiável até o momento).
+   oficial até o momento) — **a ESPN (`bra.1`) já cobre os jogos do Brasileirão**
+   via fonte `espn` implementada em2027-01.
 
 ### 10.8 Testes E2E (skill webapp-testing)
 
@@ -439,7 +444,7 @@ também rodam **sem abrir o app**, às4h da manhã (horário de Brasília):
 
 | Job | Horário (UTC) | Função |
 |---|---|---|
-| `central-scan-daily` | `0 7 * * *` (04:00 BRT) | coleta feriados/TMDB/tendências para **todos** os usuários |
+| `central-scan-daily` | `0 7 * * *` (04:00 BRT) | coleta feriados/TMDB/games/tendências/animes/futebol para **todos** os usuários |
 | `central-analyze-daily` | `5 7 * * *` (04:05 BRT) | gera oportunidades (com Gemini, se configurada) |
 
 - Autenticação: `Authorization: Bearer <CRON_SECRET>` — as funções já

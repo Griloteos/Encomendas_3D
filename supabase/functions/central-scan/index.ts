@@ -6,11 +6,14 @@
 //   • Usuário: Authorization: Bearer <JWT do usuário> → varre só esse usuário
 //
 // Fontes (todas com falha graciosa — uma fonte fora do ar não derruba o scan):
-//   • holidays — feriados nacionais BR via nager.at (sem chave) → semanal   (§2.3)
-//   • tmdb     — filmes e séries via TMDB_API_KEY (opcional)     → diário
-//   • rawg     — lançamentos de games via RAWG_API_KEY (opcional)→ diário
-//   • trends   — tendências Google (sem chave, pode bloquear)    → diário
-// CBF/FIFA: sem API pública estável — ficam para iteração futura (RSS oficial).
+//   • holidays  — feriados nacionais BR via nager.at (sem chave)      → semanal  (§2.3)
+//   • tmdb      — filmes e séries via TMDB_API_KEY (opcional)         → diário
+//   • rawg      — lançamentos de games via RAWG_API_KEY (opcional)    → diário
+//   • trends    — tendências Google (sem chave, pode bloquear)        → diário
+//   • wikipedia — tendências via pageviews pt.wiki (sem chave)        → diário
+//   • anilist   — estreias de anime via AniList (sem chave)           → semanal
+//   • espn      — jogos do Brasileirão via ESPN (sem chave)           → semanal
+// CBF/FIFA: a ESPN cobre o campeonato brasileiro (fonte espn); oficial segue pendente.
 //
 // Deduplicação: índice único (user_id, source, title, start_date) + comparação com
 // eventos já existentes de qualquer fonte (evita duplicar o seed manual de datas).
@@ -32,6 +35,9 @@ const FREQUENCY_HOURS: Record<string, number> = {
   tmdb: 24,
   rawg: 24,
   trends: 24,
+  wikipedia: 24,
+  anilist: 168,
+  espn: 168,
 }
 
 type NewEvent = {
@@ -114,6 +120,9 @@ async function scanUser(service: SupabaseClient, userId: string): Promise<ScanOu
     ['tmdb', scanTmdb],
     ['rawg', scanRawg],
     ['trends', scanTrends],
+    ['wikipedia', scanWikipedia],
+    ['anilist', scanAnilist],
+    ['espn', scanEspn],
   ]
 
   for (const [name, run] of sources) {
@@ -474,5 +483,224 @@ async function scanTrends(service: SupabaseClient, userId: string): Promise<Scan
     source: 'trends',
     status: 'error',
     detail: `Google Trends indisponível (${failures.join('; ')})`
+  }
+}
+
+// ------------------------------------------------------------
+// Fonte 5 — Wikipedia Pageviews: tendências do dia (sem chave)
+// Substituto do Google Trends: ranqueia os artigos mais vistos da
+// Wikipédia em português e registra o interesse em trend_observations,
+// alimentando o critério de "procura" do score (§4.1).
+// ------------------------------------------------------------
+
+// Páginas institucionais/auxiliares não são tendências de mercado
+const WIKI_EXCLUDE =
+  /^(Especial:|Wikipédia:|Categoria:|Ficheiro:|Módulo:|Portal:|Anexo:|Template:|Predefinição:|File:|Category:|Help:|Talk:)/i
+
+function wikiRankToInterest(rank: number): number {
+  // rank 1 → 100, 10 → 87, 100 → 73, 1000 → 60 (escala logarítmica)
+  return Math.max(
+    10,
+    Math.min(100, Math.round(60 + (40 * Math.log10(1000 / Math.max(rank, 1))) / 3))
+  )
+}
+
+async function scanWikipedia(service: SupabaseClient, userId: string): Promise<ScanOutcome> {
+  // A API tem ~1 dia de atraso — tenta ontem e volta até3 dias até achar dados
+  let data: { items?: Array<{ articles?: Array<{ article: string; rank: number }> }> } | null = null
+  let used: { yyyy: string; mm: string; dd: string } | null = null
+  let lastStatus = 0
+  for (let back = 1; back <= 3 && !data; back++) {
+    const d = new Date()
+    d.setDate(d.getDate() - back)
+    const yyyy = d.getFullYear()
+    const mm = String(d.getMonth() + 1).padStart(2, '0')
+    const dd = String(d.getDate()).padStart(2, '0')
+    const res = await fetch(
+      `https://wikimedia.org/api/rest_v1/metrics/pageviews/top/pt.wikipedia/all-access/${yyyy}/${mm}/${dd}`,
+      { headers: { 'User-Agent': 'Encomendas3D/central-scan (contato via supabase)' } }
+    )
+    lastStatus = res.status
+    if (res.ok) {
+      data = (await res.json()) as typeof data
+      used = { yyyy, mm, dd }
+    }
+  }
+  if (!data || !used) throw new Error(`Wikipedia respondeu ${lastStatus}`)
+
+  const articles = data.items?.[0]?.articles ?? []
+
+  // Dedup: não repete assunto observado nas últimas 26h
+  const since = new Date(Date.now() - 26 * HOUR_MS).toISOString()
+  const { data: recent } = await service
+    .from('trend_observations')
+    .select('subject')
+    .eq('user_id', userId)
+    .gte('observed_at', since)
+  const seen = new Set((recent ?? []).map((t) => normalize(t.subject)))
+
+  const rows: Array<{
+    user_id: string
+    subject: string
+    source: string
+    interest_level: number
+    evidence: string | null
+  }> = []
+  for (const a of articles) {
+    const title = String(a.article ?? '').replace(/_/g, ' ').trim()
+    if (title.length < 4 || WIKI_EXCLUDE.test(title)) continue
+    if (seen.has(normalize(title))) continue
+    rows.push({
+      user_id: userId,
+      subject: title,
+      source: 'wikipedia',
+      interest_level: wikiRankToInterest(a.rank),
+      evidence: `top ${a.rank} pageviews pt.wiki (${used.yyyy}-${used.mm}-${used.dd})`,
+    })
+    if (rows.length >= 50) break
+  }
+
+  if (rows.length > 0) {
+    const { error } = await service.from('trend_observations').insert(rows)
+    if (error) throw error
+  }
+
+  return {
+    source: 'wikipedia',
+    status: 'ok',
+    inserted: rows.length,
+    detail: `${articles.length} artigos ranqueados, ${rows.length} tendências novas`,
+  }
+}
+
+// ------------------------------------------------------------
+// Fonte 6 — AniList: estreias de anime (sem chave)
+// ------------------------------------------------------------
+
+async function scanAnilist(service: SupabaseClient, userId: string): Promise<ScanOutcome> {
+  const from = dayISO(0)
+  const to = dayISO(120)
+  const fromCompact = from.replace(/-/g, '')
+  const toCompact = to.replace(/-/g, '')
+
+  const query = `query {
+    Page(page: 1, perPage: 50) {
+      media(type: ANIME, sort: START_DATE, status: NOT_YET_RELEASED,
+            startDate_greater: ${fromCompact}, startDate_lesser: ${toCompact}) {
+        title { romaji }
+        startDate { year month day }
+        siteUrl
+      }
+    }
+  }`
+
+  const res = await fetch('https://graphql.anilist.co', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+    body: JSON.stringify({ query }),
+  })
+  if (!res.ok) throw new Error(`AniList respondeu ${res.status}`)
+
+  const payload = (await res.json()) as {
+    data?: {
+      Page?: {
+        media?: Array<{
+          title?: { romaji?: string }
+          startDate?: { year?: number; month?: number; day?: number }
+          siteUrl?: string
+        }>
+      }
+    }
+    errors?: Array<{ message?: string }>
+  }
+  if (payload.errors?.length) {
+    throw new Error(`AniList: ${payload.errors[0].message ?? 'erro'}`)
+  }
+
+  const media = payload.data?.Page?.media ?? []
+  const rows: NewEvent[] = []
+  for (const m of media) {
+    const title = m.title?.romaji?.trim()
+    const { year, month, day } = m.startDate ?? {}
+    if (!title || !year || !month || !day) continue
+    const date = `${year}-${String(month).padStart(2, '0')}-${String(day).padStart(2, '0')}`
+    if (date < from || date > to) continue
+    rows.push({
+      title,
+      category: 'anime_manga',
+      start_date: date,
+      end_date: null,
+      source: 'anilist',
+      source_url: m.siteUrl ?? 'https://anilist.co',
+      date_confidence: 'alta',
+    })
+  }
+
+  const inserted = await insertEvents(service, userId, rows)
+  return {
+    source: 'anilist',
+    status: 'ok',
+    inserted,
+    detail: `${media.length} animes verificados`,
+  }
+}
+
+// ------------------------------------------------------------
+// Fonte 7 — ESPN: jogos do Brasileirão (sem chave)
+// Resolve parcialmente o bloqueio CBF/FIFA (§10.7.3): a ESPN expõe
+// o calendário público do campeonato brasileiro (slug bra.1).
+// ------------------------------------------------------------
+
+async function scanEspn(service: SupabaseClient, userId: string): Promise<ScanOutcome> {
+  const from = dayISO(0)
+  const to = dayISO(120)
+
+  const res = await fetch(
+    `https://site.api.espn.com/apis/site/v2/sports/soccer/bra.1/scoreboard?dates=${new Date().getFullYear()}`,
+    { headers: { 'User-Agent': 'Encomendas3D/central-scan' } }
+  )
+  if (!res.ok) throw new Error(`ESPN respondeu ${res.status}`)
+
+  const data = (await res.json()) as {
+    events?: Array<{
+      id?: string
+      name?: string
+      date?: string
+      competitions?: Array<{
+        competitors?: Array<{ homeAway?: string; team?: { displayName?: string } }>
+      }>
+    }>
+  }
+
+  const events = data.events ?? []
+  const rows: NewEvent[] = []
+  for (const e of events) {
+    if (!e.date || !e.name) continue
+    const date = e.date.split('T')[0]
+    if (date < from || date > to) continue
+    // Título amigável: "Santos x Athletico-PR" quando possível
+    const comps = e.competitions?.[0]?.competitors ?? []
+    const home = comps.find((c) => c.homeAway === 'home')?.team?.displayName
+    const away = comps.find((c) => c.homeAway === 'away')?.team?.displayName
+    const title = home && away ? `${home} x ${away}` : e.name
+    rows.push({
+      title,
+      category: 'futebol',
+      start_date: date,
+      end_date: null,
+      source: 'espn',
+      source_url: e.id
+        ? `https://www.espn.com.br/futebol/_/jogo/${e.id}`
+        : 'https://www.espn.com.br',
+      date_confidence: 'alta',
+    })
+  }
+
+  const inserted = await insertEvents(service, userId, rows)
+  return {
+    source: 'espn',
+    status: 'ok',
+    inserted,
+    detail: `${events.length} jogos verificados`,
   }
 }
